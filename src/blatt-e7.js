@@ -91,7 +91,7 @@ blatt({
           ["»Das ist Propaganda. Darüber rede ich nicht.«", "kaum", "Ein Abbruch ohne Fakten bestätigt oft das Gefühl, nicht gehört zu werden. Abbrechen ist richtig, wenn weiter abgewertet wird – hier gibt es noch eine Brücke."],
           ["»Die Leute dort sind eben so.«", "kaum", "Damit werten Sie selbst eine Gruppe pauschal ab – genau das, dem Sie widersprechen wollen."]], platz: "Wir antworten so, weil …" });
       } },
-    { id: "a6", nr: "6", kurz: "Fünf Schritte", phase: "Sichern und üben", name: "Antworten in fünf Schritten", form: "Rollenspiel zu dritt", min: 20, frei: "antwort", nach: "a4", fehlt: "Die fünf Schritte öffnen sich, wenn die Grenze geklärt ist (Auftrag 4).", prinzip: "Verdecken – erst die eigene Antwort, dann der Vorschlag", raum: "Rollenspiel: sprechen, antworten, beobachten",
+    { id: "a6", nr: "6", kurz: "Fünf Schritte", phase: "Konsolidierung", name: "Antworten in fünf Schritten", form: "Rollenspiel zu dritt", min: 20, frei: "antwort", nach: "a4", fehlt: "Die fünf Schritte öffnen sich, wenn die Grenze geklärt ist (Auftrag 4).", prinzip: "Verdecken – erst die eigene Antwort, dann der Vorschlag", raum: "Rollenspiel: sprechen, antworten, beobachten",
       fertig: function () { return umformenZahl("e7.karte", D.e7.karten) >= 2; },
       seite: function (box) {
         box.appendChild(kasten("wissen", "Ein Gespräch in fünf Schritten", h("ol", { class: "schritte" }, D.e7.schritte.map(function (s, i) { return h("li", {}, h("span", { class: "schritte__nr", "aria-hidden": "true", text: String(i + 1) }), h("b", { text: s[0] }), h("span", { text: s[1] })); })), p("Gesprächsmodell aus dem Curriculum des Wahlfachs", "quelle")));
@@ -99,7 +99,7 @@ blatt({
         umformen(box, "e7.karte", D.e7.karten, { ziel: 2, titel: "Fünf Sätze", label: "Meine Antwort:", platz: "»…«", kopf: "Eine mögliche Antwort", frage: "Steckt in Ihrer Antwort eine klare Grenze und eine Brücke?", min: 6 });
         box.appendChild(p("Die Sätze und die Antworten stammen aus den Gesprächskarten des Curriculums, leicht angepasst.", "meta"));
       } },
-    { id: "a7", nr: "7", kurz: "Fünf Sätze", phase: "Übertragen und Ausblick", name: "Ihre Antwort in fünf Sätzen", form: "allein", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Dieser Auftrag öffnet sich nach dem Rollenspiel (Auftrag 6).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen",
+    { id: "a7", nr: "7", kurz: "Fünf Sätze", phase: "Transfer", name: "Ihre Antwort in fünf Sätzen", form: "allein", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Dieser Auftrag öffnet sich nach dem Rollenspiel (Auftrag 6).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen",
       fertig: function () { return mehrfeldFertig("e7.fuenf"); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachte Szene"), p("Zurück an die Garderobe. Die Kinder sind versorgt. Sie bitten den Großvater kurz zur Seite.", "falltext__text")));

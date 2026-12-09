@@ -93,14 +93,14 @@ blatt({
         kartenRunde(box, "e2.grund", D.e2.gruende, { titel: "Vier Gründe", feld: ["Ihr Satz für die Stammgruppe (freiwillig):", "Dieser Grund heißt: …"] });
         box.appendChild(kasten("raum", null, p("In der Stammgruppe: Welcher Grund würde Eltern am ehesten überzeugen – und welcher das Team?")));
       } },
-    { id: "a5", nr: "5", kurz: "Einwände", phase: "Sichern und üben", name: "Einwände beantworten", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Einwände öffnen sich, wenn Sie bei allen vier Gründen festgelegt sind (Auftrag 4).", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "Zu zweit: die überzeugendste Antwort laut sprechen",
+    { id: "a5", nr: "5", kurz: "Einwände", phase: "Konsolidierung", name: "Einwände beantworten", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Einwände öffnen sich, wenn Sie bei allen vier Gründen festgelegt sind (Auftrag 4).", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "Zu zweit: die überzeugendste Antwort laut sprechen",
       fertig: function () { return kartenFest("e2.einwand", D.e2.einwaende) >= 3; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Drei Einwände, wie Fachkräfte sie hören. Wählen Sie zu zweit die Antwort, die am ehesten überzeugt, und begründen Sie Ihre Wahl in einem Satz.")));
         kartenRunde(box, "e2.einwand", D.e2.einwaende, { titel: "Drei Einwände", platz: "Diese Antwort überzeugt, weil …" });
         box.appendChild(p("Die Einwände und die Antworten sind ausgedacht. Welche Antwort »zentral« ist, ist ein Vorschlag.", "meta"));
       } },
-    { id: "a6", nr: "6", kurz: "Ihre Antwort", phase: "Übertragen und Ausblick", name: "Ihre Antwort beim Elternabend", form: "allein", min: 14, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihre Antwort öffnet sich nach den Einwänden (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen; die Klasse spielt den Vater",
+    { id: "a6", nr: "6", kurz: "Ihre Antwort", phase: "Transfer", name: "Ihre Antwort beim Elternabend", form: "allein", min: 14, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihre Antwort öffnet sich nach den Einwänden (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen; die Klasse spielt den Vater",
       fertig: function () { return !!(S.w["e2.antwort"] && S.w["e2.antwort"].zu); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachte Situation"), p("Elternabend im Herbst. Sie stellen vor, wie die Kinder in Ihrer Gruppe mitentscheiden. Ein Vater meldet sich: »Warum machen Sie mit Vierjährigen Demokratie? Die sollen spielen.«", "falltext__text")));

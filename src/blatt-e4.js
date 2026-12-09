@@ -68,7 +68,7 @@ blatt({
           ["Er zeigt vor allem, dass die Fachkraft keine Zeit hat.", "kaum", "Zeitdruck erklärt den Satz vielleicht. Er ändert nicht, was das Kind dabei lernt."]],
           danach: function () { return [kasten("sicherung", "Die Verantwortung bleibt – der Ton ändert sich", p("»Ich sehe, du willst die Mütze nicht. Draußen ist es kalt, deshalb bleibt sie heute auf. Magst du sie selbst aufsetzen?«"), p("Ein Vorschlag – es gibt viele gute Sätze.", "quelle")), kasten("raum", null, p("Zu zweit: Woher kommt die Macht der Fachkraft in dieser Szene? Nennen Sie alle drei Wege."))]; } });
       } },
-    { id: "a5", nr: "5", kurz: "Sätze", phase: "Sichern und üben", name: "Einladend oder verschließend?", form: "zu zweit", min: 18, frei: "antwort", nach: "a4", fehlt: "Die Sätze öffnen sich nach Auftrag 4.", prinzip: "Verdecken – erst der eigene Satz, dann der Vorschlag", raum: "Zwei Paare spielen einen Satz vor – verschließend und einladend",
+    { id: "a5", nr: "5", kurz: "Sätze", phase: "Konsolidierung", name: "Einladend oder verschließend?", form: "zu zweit", min: 18, frei: "antwort", nach: "a4", fehlt: "Die Sätze öffnen sich nach Auftrag 4.", prinzip: "Verdecken – erst der eigene Satz, dann der Vorschlag", raum: "Zwei Paare spielen einen Satz vor – verschließend und einladend",
       fertig: function () { return umformenZahl("e4.satz", D.e4.saetze) >= 4; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Neun Alltagssätze, die Kinder zu oft hören. Formulieren Sie zu zweit einen Satz so um, dass das Kind mitentscheiden kann – wo etwas feststeht, sagen Sie ehrlich, was und warum. Erst dann sehen Sie einen Vorschlag."), p("<b>Fertig sind Sie mit vier Sätzen.</b> Schnelle nehmen mehr.")));
@@ -92,7 +92,7 @@ blatt({
             p("Ziele in der Fassung aus dem Workshop »Stell dich nicht so an« (Fachtag 2026)", "quelle"));
         } });
       } },
-    { id: "a7", nr: "7", kurz: "Ihre Leitlinie", phase: "Übertragen und Ausblick", name: "Ihre Handlungsleitlinie", form: "allein", min: 14, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihre Leitlinie öffnet sich nach Auftrag 6.", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zu zweit vorlesen: Würde ein Kind den Unterschied merken?",
+    { id: "a7", nr: "7", kurz: "Ihre Leitlinie", phase: "Transfer", name: "Ihre Handlungsleitlinie", form: "allein", min: 14, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihre Leitlinie öffnet sich nach Auftrag 6.", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zu zweit vorlesen: Würde ein Kind den Unterschied merken?",
       fertig: function () { return !!(S.w["e4.leit"] && S.w["e4.leit"].zu); },
       seite: function (box) {
         var w = W("e4.leit");

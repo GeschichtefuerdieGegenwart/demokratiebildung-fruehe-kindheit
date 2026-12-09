@@ -2,7 +2,7 @@
 
 Digitaler Leitfaden für das Wahlfach »Demokratie, jetzt und in Zukunft: Demokratiebildung in der frühen Kindheit« (Fachschule für Sozialpädagogik, Abschlussklasse, Tablet-Klasse).
 
-**Stand:** Version 5.2.1 vom 09.12.2026 – Quellen im Esstisch-Input am Original geprüft; Version 5.2: Etappe 1 neu gegliedert (Zeichnung zur Szene, Grundbestandteile und Hypothese, Fachtext mit Lesewerkstatt, Demokratie am Esstisch mit Dewey, Urteil); dazu seit 5.1 Lehrkraftansicht mit verschlüsselten Erwartungshorizonten und Erinnerung ans Sichern. Etappe 1 ist in Fassung 5.0 erprobt, die übrigen Blätter sind Entwurf. Was sich geändert hat und warum: [`docs/version-5.2.md`](docs/version-5.2.md), [`docs/version-5.1.md`](docs/version-5.1.md), [`docs/version-5.0.md`](docs/version-5.0.md) und [`docs/version-4.0.md`](docs/version-4.0.md).
+**Stand:** Version 5.3 vom 09.12.2026 – Phasen als Band an jedem Auftrag (alle Blätter), in Etappe 1 Fachtext in Stufen, Wörterhilfe und Leseweg; 5.2.1: Quellen im Esstisch-Input am Original geprüft; Version 5.2: Etappe 1 neu gegliedert (Zeichnung zur Szene, Grundbestandteile und Hypothese, Fachtext mit Lesewerkstatt, Demokratie am Esstisch mit Dewey, Urteil); dazu seit 5.1 Lehrkraftansicht mit verschlüsselten Erwartungshorizonten und Erinnerung ans Sichern. Etappe 1 ist in Fassung 5.0 erprobt, die übrigen Blätter sind Entwurf. Was sich geändert hat und warum: [`docs/version-5.3.md`](docs/version-5.3.md), [`docs/version-5.2.md`](docs/version-5.2.md), [`docs/version-5.1.md`](docs/version-5.1.md), [`docs/version-5.0.md`](docs/version-5.0.md) und [`docs/version-4.0.md`](docs/version-4.0.md).
 
 ## Was hier liegt
 
@@ -83,12 +83,12 @@ Leitfrage: *Was ist Demokratie – und wo beginnt sie?* Fassung 5.2 (09.12.2026)
 | --- | --- | --- | --- |
 | 1 | Drei Kinder am Fenster – mit Zeichnung: Position 0–10, dann Deutung der Szene | 7 | offen |
 | 2 | Was gehört alles zur Demokratie? Kurz erinnert (Herrschaft, Demokratie), Lesetext markieren (»mehr als der Wille der Mehrheit«), Grundbestandteile auswählen; Überleitung: Wie sollen Kinder Demokratie lernen? – eigene Hypothese A · B · C, ohne Rückmeldung | 9 | nach Auftrag 1 |
-| 3 | Fachtext »Drei Formen der Demokratie« nach dem Vortrag, wie in der Lesewerkstatt: Leseziel, Stifte H · G · L · ?, Text zuklappen, Vergleichstabelle aus dem Kopf, Sicherheit einschätzen, dann der Vorschlag | 18 | auf Ansage |
+| 3 | Fachtext »Drei Formen der Demokratie« nach dem Vortrag, wie in der Lesewerkstatt: Leseziel und Leseweg in vier Schritten, Stifte H · G · L · ?, Grundtext mit Wörterhilfe (erst vermuten, dann Erklärung), Vertiefung freiwillig, Text zuklappen, Vergleichstabelle aus dem Kopf, Sicherheit einschätzen, dann der Vorschlag | 18 | auf Ansage |
 | 4 | Zwölf Begriffe legen (Festigung), die drei Definitionen über der Matte | 8 | nach Auftrag 3 |
 | 5 | Welche Demokratie sollen Kinder lernen? Eigene Hypothese sichtbar, selbst festlegen, dann Input »Demokratie lernen Kinder am Esstisch« (Dewey, Erbsen-Szene, Wickeln, Kinderkonferenz als Deckmantel, § 45) und Abgleich; erst danach die Rückmeldung | 12 | auf Ansage |
 | 6 | Was zählt in der Kita? Brücke von den Grundbestandteilen zu sechs Prinzipien, sieben Fälle beachtet · verletzt, Bild aus den Fällen – ohne Formfrage | 15 | nach Auftrag 5 |
 | 7 | Ihr Satz: »Demokratie beginnt in der Kita, wenn …« – das Bild aus Auftrag 6 darüber | 6 | auf Ansage |
-| 8 | Ihr Urteil (Schlussplädoyer): Um welche Form geht es? Mit zwei Beispielen, Abgrenzung und Dewey | 9 | nach Auftrag 7 |
+| 8 | Ihr Urteil (Schlussplädoyer): Um welche Form geht es? Mit zwei Beispielen, Abgrenzung und Dewey; Vertiefung freiwillig: die Kontroverse Erfahrung oder Unterricht (Beutel 2025) | 9 | nach Auftrag 7 |
 | 9 | Rückblick, Selbsteinschätzung, freiwillig: die eigene Praxisstelle mit den sechs Prinzipien | 5 | nach Auftrag 8 |
 | Z | Zusammenfassung zum Abheften | 3 | nach Auftrag 9 |
 
@@ -113,6 +113,7 @@ Wo die Klasse gerade steht, legt `hier` in `src/daten-jahr.js` fest (0 = Etappe 
 
 ## Entscheidungen
 
+- **Phasen als Band** (09.12.2026, Fassung 5.3, wie im GGK-Labor): Einstieg · Erarbeitung · Konsolidierung · Transfer – als Farbband an jeder Registerzeile, als Wort über jedem Auftrag und als Zwischenzeile im Ablauf des Deckblatts. Die Zusammenfassung ist der Abschluss ohne Band. Zuordnung in Etappe 1 von der Lehrkraft: 1 Einstieg · 2–3 Erarbeitung · 4–7 Konsolidierung · 8–9 Transfer. Die übrigen Blätter behalten ihre Zuordnung aus 5.0, nur umbenannt (»Sichern und üben« → Konsolidierung, »Übertragen und Ausblick« → Transfer) – beim nächsten Einsatz je Blatt prüfen. Kompetenz-Ziele je Auftrag sind bewusst noch nicht dabei: Dafür fehlt ein Kompetenzmodell.
 - **Blatt-Standard für alle Blätter** (17.11.2026). Die Etappenfenster von Version 2.1 sind in Deckblatt und Register aufgegangen; »Ihr Weg durch diese Etappe« steht jetzt im Kompass und auf dem Deckblatt.
 - **Umfang:** Die Arbeitsblätter tragen eine ganze Doppelstunde, gemeinsam geführt am Smartboard. Positionslinie, Rundgang im Plenum und Stimmkarten bleiben im Raum; jeder Auftrag nennt in »Zurück in den Raum«, wann das Gerät beiseitegelegt wird.
 - **Anrede:** »Sie« (erwachsene Lernende).
@@ -131,7 +132,8 @@ Wo die Klasse gerade steht, legt `hier` in `src/daten-jahr.js` fest (0 = Etappe 
 - **Ausgedacht und so gekennzeichnet:** die Kita-Fälle A–G in Etappe 1 (G neu, angelehnt an die Erbsen-Szene), der Fall in Etappe 3, Auftrag 4, die sechs Szenen und sechs Alltagskarten der Ausstellung, die Szenen der Etappen 2, 4 und 7.
 - **Aus dem Vortrag übernommen, am Original noch zu prüfen:** Bürgermeister-Szene, Korczak-Zitat (Korczak 1999, S. 273), Fröbel-Leitbild, Mopslied (nach Sturzenhecker; Quelle: Sturzenhecker 2019, Soziale Passagen 11, S. 139–154 – Nacherzählung noch abzugleichen), Mülleimer-Szene (Film 2008), Himmelmann 2004, Hansen/Knauer 2015; Lesetext der ersten Stunde (Schmidt 2010, Schultze 2015).
 - **Am Original geprüft (09.12.2026, PDFs aus dem Materialordner):** BilDe-Befund »… noch kein Garant für Beteiligungserfahrungen …« bei Birnbacher, Durand, Költsch, Mielke, Spielhaus und Stadler (2023): Bildung und Demokratie. Empirische Perspektiven auf Kita und Schule. Beltz Juventa, S. 272 – im Vortrag als »Nentwig-Gesemann u. a. 2024, S. 134« und mit anderem Wortlaut angegeben. Erbsen-Szene bei Doll, Herrmann u. a. (2020, nifbe), S. 24 f. – Annas Alter und die drei Reaktionen sind im Vortrag ergänzt. Dewey deutsch (2000, S. 121) im zweiten Teil, abgeglichen am Zitat bei Birnbacher u. a. (2023, S. 11).
-- **Herkunft offen:** Kinderzitat »In unserer Kita darf man alles sagen. Auch Nein.« (Etappen 1 und 3) – im Vortrag dem BilDe-Projekt zugeschrieben, in Buch (2023) und Studienreport (2025) nicht gefunden.
+- **Herkunft offen:** Kinderzitat »In unserer Kita darf man alles sagen. Auch Nein.« (Etappen 1 und 3) – im Vortrag dem BilDe-Projekt zugeschrieben, in Buch (2023) und Studienreport (2025) nicht gefunden. Es bleibt auf Entscheidung der Lehrkraft (09.12.2026) mit dieser Kennzeichnung.
+- **Am Original geprüft (09.12.2026), neu in 5.3:** Vertiefung in Etappe 1, Auftrag 3, nach Beutel (2023): Demokratie und Schule. In: Bokelmann (Hrsg.): Demokratiepädagogik, Springer VS, S. 42 f.; Kontroverse in Auftrag 8 nach Beutel (2025), DDS 117 (1+2), S. 95 f. Himmelmanns Studienbuch (2001) und Massing (2002) sind nicht selbst gelesen. Die Erklärungen der Wörterhilfe sind für dieses Wahlfach geschrieben (Vorschlag).
 - **Am Wortlaut der amtlichen deutschen Übersetzung abgeglichen (17.11.2026):** UN-Kinderrechtskonvention, Präambel und Artikel 2, 12, 19, 31.
 - **Am Gesetzestext geprüft:** § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII und § 8 Abs. 1 SGB VIII (01.11.2026), § 1631 Abs. 2 BGB (11.11.2026), Art. 1 Abs. 1, Art. 3 Abs. 3 und Art. 79 Abs. 3 GG (18.11.2026).
 - **Aktuelle Daten mit Stand (Etappe 7, Auftrag 5):** Landtagswahlen Baden-Württemberg (8.3.2026) und Sachsen-Anhalt (6.9.2026), Einstufung der AfD und Beschluss des VG Köln vom 26.02.2026 – Stand 18.11.2026, je mit Quelle; vor jeder Stunde neu prüfen. Daten zu Korczak: socialnet-Lexikon und Jüdische Allgemeine (01.08.2022), abgeglichen 17.11.2026.
@@ -144,7 +146,7 @@ Gemessen am vollen Stand (alle Festlegungen getroffen), 150 Wörter pro Minute f
 | Blatt | geplant | Wörter | Lesezeit | engste Stellen |
 | --- | --- | --- | --- | --- |
 | Etappe 3 | 82 Min. + 3 Zusammenfassung | 3.316 (mit drei Plakaten) | etwa 22 Min. | Auftrag 4 (533 Wörter, 12 Min.) und Rundgang (664 Wörter mit einem Plakat, 934 mit drei; 25 Min. mit Plenum) – Kürzungen K1 bis K3 in den Hinweisen |
-| Etappe 1 (5.2) | 89 Min. + 3 Zusammenfassung | 5.784 (alle sieben Fälle mit Vorschlag) | etwa 39 Min. | sehr dicht: Fälle (1.813 Wörter, 12 Min. Lesezeit in 15 Min.), Fachtext (854) und Input (716) – Kürzungen K1 bis K3 oder auf zwei Doppelstunden verteilen (Aufträge 1–4, dann 5–9) |
+| Etappe 1 (5.3) | 89 Min. + 3 Zusammenfassung | 5.900 (alle sieben Fälle mit Vorschlag; Vertiefungen eingeklappt, Erklärungen der Wörterhilfe zu) | etwa 39 Min. | sehr dicht: Fälle (1.813 Wörter, 12 Min. Lesezeit in 15 Min.), Fachtext (854) und Input (716) – Kürzungen K1 bis K3 oder auf zwei Doppelstunden verteilen (Aufträge 1–4, dann 5–9) |
 | Etappe 2 | 70 Min. + 3 | 2.416 | etwa 16 Min. | Gruppenpuzzle (671 Wörter mit allen vier Karten, 22 Min.) |
 | Etappe 4 | 76 Min. + 3 | 2.858 | etwa 19 Min. | Sätze (545 Wörter mit allen neun) und vier Merkmale (564 mit Vorschlag) |
 | Etappe 5 | 78 Min. + 3 | 3.038 | etwa 20 Min. | Drei Verfahren (638 Wörter mit allen drei Karten, 20 Min.) |

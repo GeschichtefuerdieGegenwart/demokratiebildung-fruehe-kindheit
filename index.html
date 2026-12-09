@@ -951,6 +951,70 @@ table.zf-pruef{width:100%;table-layout:fixed}
 .bruecke th[scope=row]{background:var(--eis-hell)}
 @media print{.stifte-rahmen{display:none}.satz[data-stift]::after,.ft .satz[data-vor]::after{color:#000;background:none;border:1px solid #000}}
 @media print{body[data-druck=sb] .sb-weg{display:none!important}}
+
+/* ===== Fassung 5.3: Phasen als Band und Wort (wie GGK-Labor, Grundstruktur 6.3) =====
+   Farben aus dem GGK-Labor übernommen und hier nachgerechnet: Band ab 4,3 : 1, Schrift ab 7,7 : 1 auf Papier, Sand und Register.
+   Die Farbe gehört nur der Phase und trägt nie allein – das Wort steht immer dabei. */
+:root{--ph-ein:#915F08;--ph-ein-t:#5F3D00;--ph-erar:#253C56;--ph-erar-t:#253C56;--ph-kons:#2F6F3A;--ph-kons-t:#1F4A24;--ph-trans:#9A3E92;--ph-trans-t:#6A2463}
+.ph-ein{--phb:var(--ph-ein);--pht:var(--ph-ein-t)}.ph-erar{--phb:var(--ph-erar);--pht:var(--ph-erar-t)}.ph-kons{--phb:var(--ph-kons);--pht:var(--ph-kons-t)}.ph-trans{--phb:var(--ph-trans);--pht:var(--ph-trans-t)}
+.reg__knopf.ph-ein,.reg__knopf.ph-erar,.reg__knopf.ph-kons,.reg__knopf.ph-trans{box-shadow:inset 4px 0 0 var(--phb)}
+.reg__knopf .ph-wort{color:var(--pht);font-weight:600}
+.ph-marke{color:var(--pht);white-space:nowrap}
+.ph-marke::before{content:"■";color:var(--phb);margin:0 .35em 0 .6em}
+.ablauf li.ph-ein,.ablauf li.ph-erar,.ablauf li.ph-kons,.ablauf li.ph-trans{border-left:4px solid var(--phb);padding-left:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ablauf li.ablauf__phase{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border-bottom:0;padding-top:12px;padding-bottom:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--phb) 10%,transparent),transparent 70%)}
+.ablauf li.ablauf__phase>b{font:600 1rem/1.2 var(--sans);color:var(--pht)}
+.ablauf li.ablauf__phase>span{color:var(--leise);font-size:1rem}
+@media (max-width:899px){
+  .reg__knopf.ph-ein,.reg__knopf.ph-erar,.reg__knopf.ph-kons,.reg__knopf.ph-trans{box-shadow:inset 0 -4px 0 var(--phb)}
+}
+@media print{
+  .ablauf li.ablauf__phase{padding-top:.8mm;padding-bottom:0;font-size:9pt;background:none}
+  .ablauf li.ablauf__phase>b{font-size:9pt}
+  .ablauf li.ablauf__phase>span{display:none}
+}
+
+/* ===== Fassung 5.3: Leseweg, Grundtext und Vertiefung, Wörterhilfe ===== */
+.leseweg{counter-reset:lw;list-style:none;padding-left:0}
+.leseweg li{counter-increment:lw;position:relative;padding:6px 10px 6px 2.6rem;border-radius:var(--r-klein);border:2px solid transparent}
+.leseweg li::before{content:counter(lw);position:absolute;left:8px;top:6px;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--tuerkis);color:var(--tuerkis);font:600 .9rem/1.3rem var(--sans);text-align:center;box-sizing:border-box}
+.leseweg li.ist-fertig{color:var(--leise)}
+.leseweg li.ist-fertig::before{content:"✓";background:var(--tuerkis);color:#fff}
+.leseweg li.ist-hier{background:var(--flaeche);border-color:var(--petrol)}
+.leseweg li.ist-hier::before{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.stufe{font-size:1rem;color:var(--leise);margin:.4rem 0 .2rem}
+.wort-mark{text-decoration:underline;text-decoration-color:var(--kuli);text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-style:dotted}
+.wort-mark.ist-aktiv{background:var(--kuli-hell);text-decoration-style:solid;border-radius:3px}
+.wh-rahmen{margin:.3rem 0 .6rem}
+.wh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wh__titel{font:600 .95rem/1.2 var(--sans);color:var(--leise)}
+.wh__knopf{font:500 1rem/1.2 var(--sans);color:var(--kuli);background:var(--flaeche);border:1.5px solid var(--kuli);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.wh__knopf[aria-expanded="true"]{background:var(--kuli);color:#fff}
+.wh__karte{margin-top:8px;padding:10px 14px;border-left:4px solid var(--kuli);background:var(--kuli-hell);border-radius:0 var(--r-klein) var(--r-klein) 0;display:grid;gap:8px;justify-items:start}
+.wh__frage,.wh__erkl{margin:0}
+.wh__erkl{font-weight:500}
+.vertiefung{margin:1rem 0;border:1.5px dashed var(--rand);border-radius:var(--r);padding:0 14px;background:var(--flaeche)}
+.vertiefung>summary{padding:12px 0;cursor:pointer;font-weight:600;min-height:44px}
+.vertiefung__marke{display:inline-block;font:600 .85rem/1.2 var(--sans);letter-spacing:.02em;color:var(--leise);border:1px solid var(--rand);border-radius:999px;padding:2px 8px;margin-right:4px}
+.vertiefung__in{padding-bottom:12px}
+.vertiefung__auftrag{font-style:italic}
+.nur-papier{display:none}
+@media print{
+  .nur-papier{display:block}
+  .wh-rahmen,.vertiefung{display:none}
+  .wort-mark{text-decoration-style:solid}
+  .leseweg li{padding:0 0 0 7mm;border:0}
+  .leseweg li::before{width:5mm;height:5mm;font-size:8pt;line-height:4mm;top:0}
+}
+.vertiefung__in p{margin:0 0 .6rem}.vertiefung__in p.quelle{margin-top:.8rem}
+@media print{
+  dl.woerter.nur-papier{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 6mm;font-size:8.5pt;line-height:1.3;margin:2mm 0}
+  dl.woerter.nur-papier::before{content:"Wörterhilfe";grid-column:1/-1;font-weight:600;font-size:9pt}
+  dl.woerter.nur-papier>div{break-inside:avoid;display:block;margin:0;padding:0;border:0}
+  dl.woerter.nur-papier dt{display:inline;font-weight:600}
+  dl.woerter.nur-papier dt::after{content:": "}
+  dl.woerter.nur-papier dd{display:inline;margin:0}
+}
 </style>
 </head>
 <body>
@@ -1636,6 +1700,18 @@ function extraSeite(box, key, c) {
 var BLAETTER = {};
 var AKT = { blatt: null, seite: null };
 function blatt(def) { BLAETTER[def.id] = def; def.auftraege.forEach(function (a) { a.blatt = def; }); }
+/* Phasen wie im GGK-Labor (Grundstruktur 6.3): Band und Wort, nie eine Leiste oder ein Klick.
+   Die Zusammenfassung ist der Abschluss und hat kein Band (Entscheidung der Lehrkraft, 09.12.2026). */
+var PHASEN = {
+  "Einstieg": { k: "ein", satz: "Eine Frage entsteht, Sie legen sich fest." },
+  "Erarbeitung": { k: "erar", satz: "Sie erarbeiten Neues aus dem Material." },
+  "Konsolidierung": { k: "kons", satz: "Sie ordnen das Neue, wenden es an und sichern es." },
+  "Transfer": { k: "trans", satz: "Sie übertragen es – auf sich, auf die Kita oder auf eine neue Aufgabe." },
+  "Abschluss": { k: "absch", satz: "Sie heften das Wichtigste ab." }
+};
+function phaseVon(a) { return a && PHASEN[a.phase] ? a.phase : null; }
+function phaseKlasse(a) { var ph = phaseVon(a); return ph ? " ph-" + PHASEN[ph].k : ""; }
+function phaseNeu(def, a) { var l = def.auftraege.filter(function (x) { return !x.zusatz; }), i = l.indexOf(a); return i === 0 || (i > 0 && l[i - 1].phase !== a.phase); }
 function AUF(def, id) { return def.auftraege.filter(function (a) { return a.id === id; })[0]; }
 function istFertig(a) { if (!a) return false; try { return a.fertig ? !!a.fertig() : !!BS(a.blatt.id).durch[a.id]; } catch (e) { return false; } }
 function istOffen(a) {
@@ -1704,8 +1780,8 @@ function register(def, immer) {
     h("span", { class: "reg__nr reg__nr--deck", "aria-hidden": "true", text: "◇" }), h("span", {}, h("b", { text: "Deckblatt" }), h("span", { class: "reg__unter", text: "Worum es geht" })))));
   def.auftraege.forEach(function (a) {
     var z = zustand(a), fertig = istFertig(a);
-    ol.appendChild(h("li", {}, h("button", { type: "button", class: "reg__knopf " + z[1] + (fertig ? " ist-fertig" : "") + (a.zusatz ? " zusatz" : ""), "data-geh": a.id, "aria-current": z[1] === "hier" ? "step" : null,
-      "aria-label": (a.zusatz ? "Extra, freiwillig: " + a.name + ", " : "Auftrag " + a.nr + ": " + a.kurz + ", " + a.form + ", " + a.min + " Minuten, ") + z[0] + (fertig && z[1] === "hier" ? ", fertig" : ""), on: { click: function () { geh(def.id, a.id); } } },
+    ol.appendChild(h("li", {}, h("button", { type: "button", class: "reg__knopf " + z[1] + (fertig ? " ist-fertig" : "") + (a.zusatz ? " zusatz" : "") + phaseKlasse(a), "data-geh": a.id, "aria-current": z[1] === "hier" ? "step" : null,
+      "aria-label": (a.zusatz ? "Extra, freiwillig: " + a.name + ", " : "Auftrag " + a.nr + ": " + a.kurz + ", " + (phaseVon(a) ? a.phase + ", " : "") + a.form + ", " + a.min + " Minuten, ") + z[0] + (fertig && z[1] === "hier" ? ", fertig" : ""), on: { click: function () { geh(def.id, a.id); } } },
       h("span", { class: "reg__nr", "aria-hidden": "true", text: fertig && z[1] !== "hier" ? "✓" : a.nr }),
       h("span", {}, h("b", { text: a.kurz }), a.zusatz ? null : h("span", { class: "reg__unter", text: a.min + " Min." }), h("span", { class: "reg__stand", text: (z[2] || z[0]) + (fertig && z[1] === "hier" ? " · fertig" : "") })))));
   });
@@ -1806,8 +1882,8 @@ function deckblatt(def, main) {
   var links = h("div", {}, h("h2", { class: "abschnitt", text: "Darum geht es" }), p(def.darum));
   if (def.ziele) haenge(links, [h("h2", { class: "abschnitt", text: "Am Ende können Sie" }), liste(def.ziele, "ziele")]);
   var rechts = h("div", {}, h("h2", { class: "abschnitt", text: "So läuft dieses Blatt" }),
-    h("ol", { class: "ablauf" }, def.auftraege.map(function (a) { return h("li", {}, h("b", { text: a.nr }), h("span", {}, a.name, h("small", { text: (a.zusatz ? "freiwillig · zählt nicht zur Zeit" : a.form + " · " + a.min + " Min.") + (a.frei === "ansage" ? " · öffnet auf Ansage" : "") }))); })),
-    liste(["Links stehen alle Aufträge. Sie sehen immer, wo Sie sind und was noch kommt.", "Jeder Auftrag ist eine Seite. Sie scrollen von oben nach unten.", "Manche Aufträge öffnen sich erst nach Ihrer Antwort, manche auf Ansage Ihrer Lehrkraft.", "Jedes Blatt lässt sich auf A4 drucken. Was Sie schreiben, steht im Ausdruck auf Linien – Schreibaufträge gibt es auch als leeres Schreibblatt für den Stift."], "so"));
+    h("ol", { class: "ablauf" }, def.auftraege.reduce(function (acc, a) { if (!a.zusatz && phaseVon(a) && phaseNeu(def, a)) acc.push(h("li", { class: "ablauf__phase" + phaseKlasse(a) }, h("b", { text: a.phase }), h("span", { text: PHASEN[a.phase].satz }))); acc.push(h("li", { class: phaseKlasse(a).trim() || null }, h("b", { text: a.nr }), h("span", {}, a.name, h("small", { text: (a.zusatz ? "freiwillig · zählt nicht zur Zeit" : a.form + " · " + a.min + " Min.") + (a.frei === "ansage" ? " · öffnet auf Ansage" : "") })))); return acc; }, [])),
+    liste(["Links stehen alle Aufträge. Sie sehen immer, wo Sie sind und was noch kommt.", "Jeder Auftrag ist eine Seite. Sie scrollen von oben nach unten.", "Manche Aufträge öffnen sich erst nach Ihrer Antwort, manche auf Ansage Ihrer Lehrkraft.", "Die Farbe an jedem Auftrag zeigt die Phase: Einstieg, Erarbeitung, Konsolidierung, Transfer. Die Phase steht auch als Wort über dem Auftrag.", "Jedes Blatt lässt sich auf A4 drucken. Was Sie schreiben, steht im Ausdruck auf Linien – Schreibaufträge gibt es auch als leeres Schreibblatt für den Stift."], "so"));
   main.appendChild(h("div", { class: "deck" }, links, rechts));
   if (def.hinweis) main.appendChild(kasten("hinweis", null, p(def.hinweis)));
   if (def.weg) main.appendChild(def.weg());
@@ -1835,7 +1911,7 @@ function minikompass(i) {
 function auftragSeite(def, a, main) {
   var offen = istOffen(a);
   main.appendChild(h("h1", { class: "ab-h", id: "seitentitel", tabindex: "-1" }, h("span", { class: "reg__nr ab-h__nr" + (a.zusatz ? " ab-h__nr--extra" : ""), "aria-hidden": "true", text: a.nr }),
-    h("span", { class: "ab-h__text" }, a.kopf ? null : h("span", { class: "ab-h__kicker", text: a.zusatz ? "Extra · freiwillig" : "Arbeitsauftrag " + a.nr }), h("span", { class: "ab-h__titel", text: a.name }))));
+    h("span", { class: "ab-h__text" }, a.kopf ? null : h("span", { class: "ab-h__kicker" }, a.zusatz ? "Extra · freiwillig" : "Arbeitsauftrag " + a.nr, !a.zusatz && phaseVon(a) ? h("span", { class: "ph-marke" + phaseKlasse(a), text: a.phase }) : null), h("span", { class: "ab-h__titel", text: a.name }))));
   main.appendChild(h("p", { class: "ab-meta" }, a.zusatz ? a.form + " · zählt nicht zur Zeit" : a.form + " · " + a.min + " Minuten", a.marke ? h("span", { class: "ab-marke", text: a.marke }) : null));
   var teil = h("section", { class: "ab-teil" });
   main.appendChild(teil);
@@ -1884,11 +1960,11 @@ function lehrkraft(def, main) {
   main.appendChild(h("div", { class: "reihe" },
     knopf(b.alle ? "Freigaben auf diesem Gerät zurücksetzen" : "Alle Aufträge auf diesem Gerät freigeben (Smartboard)", { art: b.alle ? "" : "dunkel", klick: function () { b.alle = !b.alle; if (!b.alle) b.frei = {}; speichere(); zeigeBlatt(def.id, "lk"); } }),
     h("span", { class: "meta", text: b.alle ? "Alle Aufträge sind auf diesem Gerät offen." : "Nur für das Gerät vorne – die Lernenden öffnen auf Ansage." })));
-  var tab = h("table", { class: "lk-tab" }, h("thead", {}, h("tr", {}, ["Nr.", "Auftrag", "Lehrfunktion", "Sozialform", "Min.", "Freigabe", "Was das Gerät tut", "Im Raum"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
+  var tab = h("table", { class: "lk-tab" }, h("thead", {}, h("tr", {}, ["Nr.", "Auftrag", "Phase", "Sozialform", "Min.", "Freigabe", "Was das Gerät tut", "Im Raum"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
     h("tbody", {}, def.auftraege.map(function (a) { return h("tr", {}, h("td", { text: a.nr }), h("td", { text: a.name }), h("td", { text: a.phase || "–" }), h("td", { text: a.form }), h("td", { text: a.zusatz ? "frei" : String(a.min) }), h("td", { text: a.frei === "ansage" ? "auf Ansage" : (a.frei === "antwort" ? "nach Antwort in " + AUF(def, a.nach).nr : "offen") }), h("td", { text: a.prinzip || "–" }), h("td", { text: a.raum || "–" })); })));
   var summe = def.auftraege.reduce(function (s, a) { return s + (a.zusatz ? 0 : a.min); }, 0);
   main.appendChild(h("div", { class: "tabelle-rahmen" }, tab));
-  main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Lehrfunktion« nach den Phasen aus Kidu: Einstieg · Erarbeitung · Sichern und üben · Übertragen und Ausblick. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
+  main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Phase« wie im GGK-Labor: Einstieg · Erarbeitung · Konsolidierung · Transfer; die Zusammenfassung ist der Abschluss ohne Phase. Wer das Neue der Stunde ordnet und an Fällen anwendet, konsolidiert; Transfer trägt es über die Stunde hinaus. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
   (def.lk || []).forEach(function (x) { main.appendChild(h("h2", { class: "abschnitt", text: x[0] })); haenge(main, Array.isArray(x[1]) ? liste(x[1]) : p(x[1])); });
   lkAlle(def, main);
   main.appendChild(h("div", { class: "ab-fuss" }, h("button", { type: "button", class: "btn", on: { click: function () { geh(def.id, "deck"); } } }, "‹ Deckblatt")));
@@ -2149,6 +2225,44 @@ D.e1 = {
       ["e5", "Wer Demokratie verstehen will, muss deshalb alle drei Ebenen im Blick haben.", ""]] }
   ],
   fachtextQuelle: "Fachtext für dieses Wahlfach, nach dem Impulsvortrag (Fachtag 29.04.2026), Teil I. Gerhard Himmelmann (2004; 2016); Negt (2010, S. 27); Richter u. a. (2016, S. 111); Hansen und Knauer (2015) – Zitate nach dem Vortrag, am Original noch zu prüfen. Art. 79 Abs. 3 GG am Gesetzestext geprüft (18.11.2026).",
+  /* Fassung 5.3: Wörterhilfe – erst vermuten, dann die Erklärung (Muster aus dem GGK-Labor, M22/M23, 07.12.2026).
+     [Satz, Wort genau wie im Satz, Erklärung im Satzzusammenhang]. Erklärungen für dieses Wahlfach geschrieben (Vorschlag). */
+  woerter: [
+    ["a3", "Politikdidaktiker", "Jemand, der erforscht, wie man Politik lernt und lehrt."],
+    ["a4", "Sozialphilosoph", "Jemand, der darüber nachdenkt, wie Menschen zusammenleben – und wie eine Gesellschaft gerecht sein kann."],
+    ["a4", "verfasste", "»Demokratisch verfasst« heißt: Die Grundordnung, die Verfassung, ist demokratisch."],
+    ["b2", "Gewalten", "»Gewalt« heißt hier nicht Schlagen, sondern Staatsmacht. Sie ist auf drei Stellen verteilt, die sich gegenseitig kontrollieren."],
+    ["b3", "Rechtsstaat", "Ein Staat, in dem auch Regierung und Behörden an Gesetze gebunden sind – und in dem man sich vor Gericht gegen sie wehren kann."],
+    ["b3", "Willkür", "Entscheiden nach Laune, ohne Regel und ohne Begründung."],
+    ["b4", "Art. 79 Abs. 3 GG", "Ein Absatz im Grundgesetz. Er verbietet, die Menschenwürde und die Grundsätze von Demokratie und Rechtsstaat abzuschaffen – auch mit großer Mehrheit. Man nennt ihn auch Ewigkeitsklausel."],
+    ["c3", "Initiativen", "Gruppen, die sich für ein bestimmtes Anliegen zusammentun – zum Beispiel eine Elterninitiative."],
+    ["c3", "Öffentlichkeit", "Der Raum, in dem alle mitbekommen und mitreden können, was in der Gesellschaft geschieht – etwa über Zeitungen, Radio und Internet."],
+    ["c4", "Pluralismus", "Das gleichberechtigte Nebeneinander verschiedener Gruppen, Meinungen und Lebensweisen."],
+    ["d3", "Kompromissbereitschaft", "Die Bereitschaft, nachzugeben und sich in der Mitte zu treffen, wenn nicht alle dasselbe wollen."],
+    ["d3", "Toleranz", "Andere Meinungen und Lebensweisen gelten lassen, auch wenn man sie selbst nicht teilt."],
+    ["e2", "Einrichtungen", "Hier: feste Formen wie Parlament und Gerichte – in der Kita zum Beispiel die Kinderkonferenz."]
+  ],
+  /* Fassung 5.3: Fachtext in Stufen – Grundtext für alle, Vertiefung freiwillig (Muster aus dem GGK-Labor, 07.12.2026). */
+  vertiefung: {
+    titel: "Woher kommt die Unterscheidung?",
+    absaetze: [
+      "Gerhard Himmelmann hat die drei Formen 2001 in einem Studienbuch beschrieben. Er wollte damit eine politische Bildung verändern, die sich vor allem mit dem Staat und seinen Einrichtungen beschäftigte. Sie sei zu »etatistisch« geworden – von französisch <i>état</i>, Staat. Wie Bürgerinnen und Bürger sich heute selbst organisieren und beteiligen, komme darin kaum vor.",
+      "Wolfgang Beutel fasst Himmelmanns drei Formen so zusammen: Als <b>Herrschaftsform</b> geht es um Macht und Kontrolle, um Menschenrechte, Rechtssicherheit, staatliche Entscheidungsverfahren und Beteiligung. Als <b>Gesellschaftsform</b> geht es darum, wie Menschen sich in Gruppen, Vereinen und anderen Zusammenschlüssen organisieren, um ihre Interessen geltend zu machen. Als <b>Lebensform</b> geht es um die persönlichen, sozialen und moralischen Voraussetzungen dafür: eine Haltung, die Vielfalt und Konflikte aushält, Streit ohne Gewalt aushandelt und Verantwortung übernimmt."
+    ],
+    quelle: "Beutel, Wolfgang (2023): Demokratie und Schule. In: Bokelmann, Oliver (Hrsg.): Demokratiepädagogik. Theorie und Praxis der Demokratiebildung in Jugendhilfe und Schule. Wiesbaden: Springer VS, S. 42 f. – am Original geprüft (09.12.2026). Himmelmanns Studienbuch selbst ist hier nicht gelesen."
+  },
+  /* Auftrag 8: Kontroverse als freiwillige Vertiefung (Beutelsbacher Konsens: Kontroverses kontrovers). */
+  kontroverse: {
+    titel: "Kontrovers: Erfahrung oder Unterricht?",
+    absaetze: [
+      "Seit fast drei Jahrzehnten wird Demokratiepädagogik diskutiert, entwickelt und erprobt. Wolfgang Beutel beschreibt zwei Antworten auf die Frage, warum sie bisher nicht den erhofften Erfolg hatte.",
+      "<b>Die erste Antwort:</b> Sie wurde zu wenig unterstützt. Lernen durch Erfahrung – Mitbestimmung, Selbstwirksamkeit, Engagement – hätte mehr Raum gebraucht.",
+      "<b>Die zweite Antwort:</b> Die Demokratiepädagogik konnte ihre Ansprüche nicht einlösen – und kann es vielleicht gar nicht. Nötig sei guter Fachunterricht, der Politik sozialwissenschaftlich fundiert erklärt. Beutel nennt das das »ewige fachdidaktische Argument« und verweist auf Peter Massing (2002).",
+      "<b>Beutels eigene Antwort:</b> »Keine der beiden Folgerungen ist richtig!« Beide enthalten Ansatzpunkte, um Demokratie besser zu lernen. Beutel schreibt über die Schule. Was davon für die Kita gilt, entscheiden Sie in Ihrem Urteil."
+    ],
+    auftrag: "Wenn Sie mögen: Nehmen Sie eine der beiden Antworten als Einwand in Ihr Plädoyer auf und antworten Sie darauf.",
+    quelle: "Beutel, Wolfgang (2025): Demokratiepädagogik und Demokratiebildung: Option oder Hoffnung? In: DDS – Die Deutsche Schule 117 (1+2), S. 94–102, hier S. 95 f. (CC BY-NC-ND 4.0) – am Original geprüft (09.12.2026). Massing (2002) nach Beutel."
+  },
   stifte: [["h", "H", "Herrschaftsform"], ["g", "G", "Gesellschaftsform"], ["l", "L", "Lebensform"], ["u", "?", "unklar"]],
   tabZeilen: [["frage", "Worum geht es? (Leitfrage)"], ["merkmale", "Woran erkennt man sie?"], ["kita", "Ein Beispiel aus der Kita"]],
   /* Auftrag 5: Welche Form soll die Kita vor allem anfassen? */
@@ -2220,9 +2334,10 @@ blatt({
   papier: "Digital ist der Kern dort, wo das Gerät verdeckt, aufdeckt und erklärt: die Szene vor der Festlegung, die Stifte im Fachtext mit dem Vergleich danach, die Matte mit Rückmeldung, die Fälle mit dem Vorschlag und das Bild aus den Fällen. Lesetext und Fachtext liegen auch auf Papier; Satz und Urteil schreiben die Lernenden auch von Hand (Schreibblatt).",
   lk: [
     ["Vor der Stunde", ["Lesetext und Fachtext als Kopie bereitlegen.", "Am Gerät vorne mit dem Passwort die Lehrkraftansicht öffnen: Alle Aufträge sind dann offen, und an jedem Auftrag steht oben eingeklappt der Erwartungshorizont."]],
+    ["Erst den Weg zeigen, dann arbeiten", ["Zu Beginn das Deckblatt am Beamer zeigen: »So läuft dieses Blatt« – vier Phasen, je ein Satz. Erst dann gehen die Geräte auf.", "Auftrag 3 gemeinsam führen: den Leseweg vorne einmal zeigen – Stift wählen, einen Satz markieren, ein Wort der Wörterhilfe antippen und erst vermuten. Dann lesen alle allein. »Zuklappen« und »Vergleichen« kündigen Sie an; der Leseweg oben zeigt jeder Person, bei welchem Schritt sie ist.", "Die Vertiefungen in Auftrag 3 (Herkunft der Unterscheidung) und Auftrag 8 (Kontroverse) sind freiwillig – für Schnelle und für alle, die mehr wissen wollen. Sie zählen nicht zur Zeit."]],
     ["Plenumsstellen", ["Nach Auftrag 1: Positionslinie 0–10, zwei bis drei Begründungen.", "Ende Auftrag 2: Handzeichen zur Hypothese (A · B · C) – das Klassenbild an die Tafel; es bleibt bis Auftrag 9 stehen.", "Auftrag 3: Den ersten Abschnitt des Fachtexts am Beamer vormachen – laut denkend mit den Stiften. Nach dem Vergleich die drei Leitfragen an die Tafel.", "Nach Auftrag 4: Bei welcher Karte waren Sie sich uneinig?", "Auftrag 5: nach dem Abgleich zwei Stimmen – wer hat seine Hypothese geändert, und warum?", "Auftrag 6: das Bild aus den Fällen am Smartboard.", "Auftrag 7 und 8: zwei Sätze, zwei Plädoyers vorlesen; danach den Vorschlag der Lehrkraft zeigen (Erwartungshorizont).", "Auftrag 9: Positionslinie noch einmal; Stimmkarte zählen."]],
     ["Wenn die Zeit knapp wird", ["Das Blatt ist dicht. Entscheidung vom 09.12.2026: Es bleibt ein Blatt; was in 90 Minuten nicht fertig wird, läuft in der nächsten Stunde weiter. Ein guter Schnitt liegt nach Auftrag 4.", "K1 · Auftrag 6: Paare teilen die Fälle – A bis D und D bis G; Fall D und G sollten alle haben. Fertig ist Auftrag 6 ab fünf verglichenen Fällen (– 6 Min.).", "K2 · Auftrag 4 ohne Zwischenstand: alle zwölf Karten legen, dann einmal vergleichen (– 3 Min.).", "K3 · Auftrag 8 als Hausaufgabe mit dem Schreibblatt (– 9 Min.)."]],
-    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen. Die Zeichnung ist ausgedacht.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Fachtext: für das Wahlfach geschrieben, nach dem Impulsvortrag, Teil I. Zitate (Negt 2010, Richter u. a. 2016) und Hansen/Knauer (2015) nach dem Vortrag, am Original zu prüfen. Merkmale der Formen nach Himmelmann (2016), abgeglichen am 09.12.2026.", "Input »Demokratie am Esstisch«: nach dem Impulsvortrag, Kapitel 2, 3, 11 und 12. Dewey (1916, Kap. 7) im englischen Wortlaut; deutsch im zweiten Teil nach der deutschen Ausgabe (2000, S. 121), abgeglichen am Zitat bei Birnbacher u. a. (2023, S. 11). Am Original geprüft (09.12.2026): Erbsen-Szene (Doll, Herrmann u. a. 2020, S. 24 f.) und BilDe-Befund (Birnbacher u. a. 2023, S. 272; im Vortrag als »Nentwig-Gesemann u. a. 2024« angegeben). Die Zuspitzung zu Selk und Jörke (2012) stammt aus dem Vortrag. Kinderzitat: Herkunft offen.", "Fälle A–F aus den Arbeitsblättern der ersten Stunde, Fall G ausgedacht. Vorschläge zu den Prinzipien und alle Rückmeldungen: Vorschlag der Lehrkraft.", "§ 45 SGB VIII wie in Etappe 3 am Gesetzestext geprüft (01.11.2026); Art. 79 Abs. 3 GG geprüft (18.11.2026); Art. 2 UN-KRK im Wortlaut der amtlichen Übersetzung abgeglichen (17.11.2026)."]]
+    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen. Die Zeichnung ist ausgedacht.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Fachtext: für das Wahlfach geschrieben, nach dem Impulsvortrag, Teil I. Zitate (Negt 2010, Richter u. a. 2016) und Hansen/Knauer (2015) nach dem Vortrag, am Original zu prüfen. Merkmale der Formen nach Himmelmann (2016), abgeglichen am 09.12.2026.", "Input »Demokratie am Esstisch«: nach dem Impulsvortrag, Kapitel 2, 3, 11 und 12. Dewey (1916, Kap. 7) im englischen Wortlaut; deutsch im zweiten Teil nach der deutschen Ausgabe (2000, S. 121), abgeglichen am Zitat bei Birnbacher u. a. (2023, S. 11). Am Original geprüft (09.12.2026): Erbsen-Szene (Doll, Herrmann u. a. 2020, S. 24 f.) und BilDe-Befund (Birnbacher u. a. 2023, S. 272; im Vortrag als »Nentwig-Gesemann u. a. 2024« angegeben). Die Zuspitzung zu Selk und Jörke (2012) stammt aus dem Vortrag. Kinderzitat: Herkunft offen.", "Fälle A–F aus den Arbeitsblättern der ersten Stunde, Fall G ausgedacht. Vorschläge zu den Prinzipien und alle Rückmeldungen: Vorschlag der Lehrkraft.", "§ 45 SGB VIII wie in Etappe 3 am Gesetzestext geprüft (01.11.2026); Art. 79 Abs. 3 GG geprüft (18.11.2026); Art. 2 UN-KRK im Wortlaut der amtlichen Übersetzung abgeglichen (17.11.2026).", "Vertiefung in Auftrag 3: nach Beutel (2023, S. 42 f.), am Original geprüft (09.12.2026); Himmelmanns Studienbuch (2001) selbst nicht gelesen. Kontroverse in Auftrag 8: nach Beutel (2025, S. 95 f.), am Original geprüft; Massing (2002) nach Beutel.", "Wörterhilfe in Auftrag 3: Erklärungen für dieses Wahlfach geschrieben (Vorschlag). Phasen: Zuordnung der Lehrkraft (09.12.2026)."]]
   ],
   auftraege: [
     { id: "a1", nr: "1", kurz: "Die Szene", phase: "Einstieg", name: "Drei Kinder am Fenster", form: "allein, dann Linie im Raum", min: 7, frei: "offen", prinzip: "Verdecken – erst festlegen, dann deuten", raum: "Positionslinie 0–10",
@@ -2245,7 +2360,7 @@ blatt({
         }
       } },
 
-    { id: "a2", nr: "2", kurz: "Bestandteile", phase: "Einstieg", name: "Was gehört alles zur Demokratie?", form: "allein · Text auch auf Papier", min: 9, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Rückmelden – erst markieren, dann der Vergleich", raum: "Handzeichen zur Hypothese",
+    { id: "a2", nr: "2", kurz: "Bestandteile", phase: "Erarbeitung", name: "Was gehört alles zur Demokratie?", form: "allein · Text auch auf Papier", min: 9, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Rückmelden – erst markieren, dann der Vergleich", raum: "Handzeichen zur Hypothese",
       fertig: function () { return !!(S.w["e1.lese"] && S.w["e1.lese"].zu && S.w["e1.bestand"] && S.w["e1.bestand"].fest && S.w["e1.hypo"] && S.w["e1.hypo"].fest); },
       seite: bestandteileSeite },
 
@@ -2253,19 +2368,19 @@ blatt({
       fertig: function () { return !!(S.w["e1.ft"] && S.w["e1.ft"].vgl); },
       seite: fachtextSeite },
 
-    { id: "a4", nr: "4", kurz: "Legen", phase: "Sichern und üben", name: "Zwölf Begriffe legen", form: "zu zweit an einem Gerät", min: 8, frei: "antwort", nach: "a3", fehlt: "Das Legen öffnet sich, wenn Sie den Fachtext verglichen haben (Auftrag 3).", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Bei welcher Karte waren Sie sich uneinig?",
+    { id: "a4", nr: "4", kurz: "Legen", phase: "Konsolidierung", name: "Zwölf Begriffe legen", form: "zu zweit an einem Gerät", min: 8, frei: "antwort", nach: "a3", fehlt: "Das Legen öffnet sich, wenn Sie den Fachtext verglichen haben (Auftrag 3).", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Bei welcher Karte waren Sie sich uneinig?",
       fertig: function () { var w = S.w["e1.legen"]; return !!(w && w.geprueft && Object.keys(w.lage || {}).length >= D.e1.begriffe.length); },
       seite: legenSeite },
 
-    { id: "a5", nr: "5", kurz: "Am Esstisch", phase: "Erarbeitung", name: "Welche Demokratie sollen Kinder lernen?", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie kommen auf Ihre Hypothese zurück: Welche Form soll die Kita anfassen? Danach ein Input mit John Dewey.", prinzip: "Verdecken – erst festlegen, dann der Input, dann der Abgleich", raum: "Wer hat seine Hypothese geändert?",
+    { id: "a5", nr: "5", kurz: "Am Esstisch", phase: "Konsolidierung", name: "Welche Demokratie sollen Kinder lernen?", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie kommen auf Ihre Hypothese zurück: Welche Form soll die Kita anfassen? Danach ein Input mit John Dewey.", prinzip: "Verdecken – erst festlegen, dann der Input, dann der Abgleich", raum: "Wer hat seine Hypothese geändert?",
       fertig: function () { return !!(S.w["e1.form1"] && S.w["e1.form1"].fest && S.w["e1.abgleich"] && S.w["e1.abgleich"].zu); },
       seite: esstischSeite },
 
-    { id: "a6", nr: "6", kurz: "Kita-Fälle", breit: true, phase: "Sichern und üben", name: "Was zählt in der Kita?", form: "zu zweit · sieben kurze Fälle", min: 15, frei: "antwort", nach: "a5", fehlt: "Die Fälle öffnen sich nach dem Abgleich in Auftrag 5.", prinzip: "Bündeln – aus sieben Fällen ein Bild", raum: "Das Bild aus den Fällen am Smartboard",
+    { id: "a6", nr: "6", kurz: "Kita-Fälle", breit: true, phase: "Konsolidierung", name: "Was zählt in der Kita?", form: "zu zweit · sieben kurze Fälle", min: 15, frei: "antwort", nach: "a5", fehlt: "Die Fälle öffnen sich nach dem Abgleich in Auftrag 5.", prinzip: "Bündeln – aus sieben Fällen ein Bild", raum: "Das Bild aus den Fällen am Smartboard",
       fertig: function () { return faelleVerglichen() >= D.e1.faelleZiel; },
       seite: faelleSeite },
 
-    { id: "a7", nr: "7", kurz: "Ihr Satz", schreib: true, phase: "Übertragen und Ausblick", name: "Demokratie beginnt in der Kita, wenn …", form: "allein, dann Plenum", min: 6, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
+    { id: "a7", nr: "7", kurz: "Ihr Satz", schreib: true, phase: "Konsolidierung", name: "Demokratie beginnt in der Kita, wenn …", form: "allein, dann Plenum", min: 6, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
       fertig: function () { return !!(S.w["e1.spur"] && S.w["e1.spur"].zu); },
       seite: function (box) {
         box.appendChild(h("h2", { class: "abschnitt", text: "Was Ihre Fälle gezeigt haben" }));
@@ -2276,11 +2391,11 @@ blatt({
           danach: function () { return [p("Überarbeiten Sie Ihren Satz, wenn etwas fehlt. Er erscheint im Kompass unter »Ihr roter Faden durch das Jahr«."), kasten("raum", null, p("Zwei oder drei Sätze werden im Plenum vorgelesen. Danach zeigt Ihre Lehrkraft einen Vorschlag."))]; } });
       } },
 
-    { id: "a8", nr: "8", kurz: "Ihr Urteil", schreib: true, phase: "Übertragen und Ausblick", name: "Um welche Form geht es?", form: "allein, dann Plenum", min: 9, frei: "antwort", nach: "a7", fehlt: "Ihr Urteil öffnet sich, wenn Sie Ihren Satz verglichen haben (Auftrag 7).", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei Plädoyers vorlesen",
+    { id: "a8", nr: "8", kurz: "Ihr Urteil", schreib: true, phase: "Transfer", name: "Um welche Form geht es?", form: "allein, dann Plenum", min: 9, frei: "antwort", nach: "a7", fehlt: "Ihr Urteil öffnet sich, wenn Sie Ihren Satz verglichen haben (Auftrag 7).", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei Plädoyers vorlesen",
       fertig: function () { return !!(S.w["e1.urteil"] && S.w["e1.urteil"].zu); },
       seite: urteilSeite },
 
-    { id: "a9", nr: "9", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick", form: "allein, dann Linie im Raum", min: 5, frei: "antwort", nach: "a8", fehlt: "Der Rückblick öffnet sich nach Ihrem Urteil (Auftrag 8).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+    { id: "a9", nr: "9", kurz: "Rückblick", phase: "Transfer", name: "Rückblick", form: "allein, dann Linie im Raum", min: 5, frei: "antwort", nach: "a8", fehlt: "Der Rückblick öffnet sich nach Ihrem Urteil (Auftrag 8).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e1.nach"] && S.w["e1.nach"].fest); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Zurück zum Satz vom Anfang. Wo stehen Sie jetzt – und warum?")));
@@ -2298,10 +2413,10 @@ blatt({
         ende(box);
       } },
 
-    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a9", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 9).", prinzip: "–", raum: "–",
+    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Abschluss", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a9", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 9).", prinzip: "–", raum: "–",
       fertig: function () { return !!BS("e1").durch.aZ || !!(S.w["e1.zf"] && S.w["e1.zf"].gesehen); },
       seite: function (box) { W("e1.zf").gesehen = true; speichereBald(); zfE1(box); frisch(); } },
-    { id: "aX", nr: "＋", kurz: "Extra", name: "Nachgefragt in Ihrer Praxisstelle", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
+    { id: "aX", nr: "＋", kurz: "Extra", name: "Nachgefragt in Ihrer Praxisstelle", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Transfer", prinzip: "–", raum: "im Gespräch zeigen",
       seite: function (box) { extraSeite(box, "e1.extra", {
         auftrag: "Freiwillig – nur wenn Sie möchten. Fragen Sie in Ihrer Praxisstelle eine Fachkraft: »Wo erleben Kinder bei uns, dass sie mitbestimmen?« Notieren Sie die Antwort in Stichworten – ohne Namen von Kindern, Eltern oder Kolleginnen und Kollegen.",
         felder: [["antwort", "Die Antwort in Stichworten", "Bei uns …"], ["form", "Ist das eher eine feste Form (Kinderkonferenz, Verfassung) oder Alltag? Welche Prinzipien aus Auftrag 6 zeigen sich darin?", "Eher …, weil … (Prinzipien: …)"], ["urteil", "Ein Satz: Hält Ihr Urteil aus Auftrag 8 dieser Antwort stand?", "Mein Urteil hält (nicht), weil …"]],
@@ -2451,11 +2566,57 @@ function bestandteileWahl(box) {
 }
 
 /* ---------- Auftrag 3: Fachtext – Lesewerkstatt: Leseziel · Stifte · zuklappen · aus dem Kopf · vergleichen ---------- */
+/* Fassung 5.3: Wörter im Satz markieren (nicht antippbar – der Satz ist der Knopf zum Markieren) */
+function satzTeile(s) {
+  var teile = [s[1]];
+  D.e1.woerter.filter(function (x) { return x[0] === s[0]; }).forEach(function (x) {
+    var neu = [];
+    teile.forEach(function (t) {
+      var i = typeof t === "string" ? t.indexOf(x[1]) : -1;
+      if (i < 0) { neu.push(t); return; }
+      neu.push(t.slice(0, i), h("span", { class: "wort-mark", "data-wort": x[1], text: x[1] }), t.slice(i + x[1].length));
+    });
+    teile = neu;
+  });
+  return teile;
+}
+/* Wörterhilfe unter jedem Abschnitt: erst die Frage »Was könnte … hier bedeuten?«, dann die Erklärung */
+function woerterHilfe(a, ab) {
+  var ids = a.saetze.map(function (s) { return s[0]; });
+  var ws = D.e1.woerter.filter(function (x) { return ids.indexOf(x[0]) >= 0; });
+  if (!ws.length) return null;
+  var feld = h("div", { class: "wh__feld", "aria-live": "polite" });
+  var leiste = h("div", { class: "wh", role: "group", "aria-label": "Wörterhilfe zu Abschnitt " + a.id }, h("span", { class: "wh__titel", text: "Wörterhilfe:" }));
+  ws.forEach(function (x) {
+    var kn = h("button", { type: "button", class: "wh__knopf", "aria-expanded": "false", text: x[1] });
+    kn.addEventListener("click", function () {
+      var war = kn.getAttribute("aria-expanded") === "true";
+      $$(".wh__knopf", leiste).forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+      $$(".wort-mark", ab).forEach(function (m) { m.classList.remove("ist-aktiv"); });
+      feld.textContent = "";
+      if (war) return;
+      kn.setAttribute("aria-expanded", "true");
+      $$(".wort-mark", ab).forEach(function (m) { if (m.getAttribute("data-wort") === x[1]) m.classList.add("ist-aktiv"); });
+      var erkl = h("p", { class: "wh__erkl", hidden: true, text: x[2] });
+      var zeig = knopf("Erklärung zeigen", { art: "klein", klick: function () { erkl.hidden = false; zeig.remove(); erkl.setAttribute("tabindex", "-1"); erkl.focus(); } });
+      feld.appendChild(h("div", { class: "wh__karte" }, p("Was könnte <b>»" + esc(x[1]) + "«</b> hier bedeuten? Lesen Sie den Satz noch einmal und überlegen Sie kurz.", "wh__frage"), zeig, erkl));
+    });
+    leiste.appendChild(kn);
+  });
+  return h("div", { class: "wh-rahmen" }, leiste, feld);
+}
+/* Vertiefung · freiwillig: eingeklappt, zählt nicht zur Zeit */
+function vertiefungKasten(v) {
+  return h("details", { class: "mehr vertiefung" }, h("summary", {}, h("span", { class: "vertiefung__marke", text: "Vertiefung · freiwillig" }), " " + v.titel),
+    h("div", { class: "vertiefung__in" }, v.absaetze.map(function (x) { return p(x); }), v.auftrag ? p(v.auftrag, "vertiefung__auftrag") : null, p(v.quelle, "quelle")));
+}
+
 function fachtextSeite(box) {
   var w = W("e1.ft", { m: {} }); w.m = w.m || {};
   var stift = w.stift || "h";
   box.appendChild(kasten("auftrag", "Leseziel", p("Sie lesen, um die drei Formen der Demokratie zu unterscheiden. Am Ende füllen Sie eine Vergleichstabelle – <b>aus dem Kopf</b>, bei zugeklapptem Text."),
-    h("ol", { class: "leseschritte" }, ["<b>Lesen und markieren:</b> Wählen Sie einen Stift und tippen Sie auf die Sätze, die zu einer Form gehören. Unklares bekommt das Fragezeichen. Sätze, die zu keiner Form passen, lassen Sie frei.", "<b>Zuklappen:</b> Wenn Sie durch sind, klappen Sie den Text zu.", "<b>Aus dem Kopf:</b> Notieren Sie in der Tabelle Stichwörter und schätzen Sie ein, wie sicher Sie sind.", "<b>Vergleichen:</b> Erst dann sehen Sie den Vorschlag."].map(function (t) { return h("li", { html: t }); }))));
+    p("<b>Ihr Leseweg in vier Schritten.</b> Ihre Lehrkraft zeigt ihn zuerst einmal vorne – dann gehen Sie ihn allein. Der Weg zeigt immer, bei welchem Schritt Sie sind."),
+    h("ol", { class: "leseschritte leseweg" }, ["<b>Lesen und markieren:</b> Wählen Sie einen Stift und tippen Sie auf die Sätze, die zu einer Form gehören. Unklares bekommt das Fragezeichen. Sätze, die zu keiner Form passen, lassen Sie frei.", "<b>Zuklappen:</b> Wenn Sie durch sind, klappen Sie den Text zu.", "<b>Aus dem Kopf:</b> Notieren Sie in der Tabelle Stichwörter und schätzen Sie ein, wie sicher Sie sind.", "<b>Vergleichen:</b> Erst dann sehen Sie den Vorschlag."].map(function (t) { return h("li", { html: t }); }))));
   var bereich = h("div", { class: "fluss" }); box.appendChild(bereich);
   var tabelle = h("div", { class: "fluss" }); box.appendChild(tabelle);
   var vergleich = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(vergleich);
@@ -2474,7 +2635,7 @@ function fachtextSeite(box) {
       var ab = h("section", { class: "ft__abschnitt" }, h("h3", { class: "ft__frage" }, h("span", { class: "ft__buchstabe", text: a.id }), document.createTextNode(a.frage)));
       var pp = h("p", { class: "lesetext ft__text" });
       a.saetze.forEach(function (s) {
-        var sp = h("span", { class: "satz", role: mitVorschlag ? null : "button", tabindex: mitVorschlag ? null : "0", "data-id": s[0], "data-stift": w.m[s[0]] || null, text: s[1] });
+        var sp = h("span", { class: "satz", role: mitVorschlag ? null : "button", tabindex: mitVorschlag ? null : "0", "data-id": s[0], "data-stift": w.m[s[0]] || null }, satzTeile(s));
         if (!mitVorschlag) {
           var tipp = function () { if (w.m[s[0]] === stift) delete w.m[s[0]]; else w.m[s[0]] = stift; if (w.m[s[0]]) sp.setAttribute("data-stift", w.m[s[0]]); else sp.removeAttribute("data-stift"); sp.setAttribute("aria-label", s[1] + (w.m[s[0]] ? " – markiert: " + stiftName(w.m[s[0]]) : "")); speichereBald(); stand(); };
           sp.addEventListener("click", tipp);
@@ -2486,27 +2647,31 @@ function fachtextSeite(box) {
         }
         pp.appendChild(sp); pp.appendChild(document.createTextNode(" "));
       });
-      ab.appendChild(pp); t.appendChild(ab);
+      ab.appendChild(pp); var wh = woerterHilfe(a, ab); if (wh) ab.appendChild(wh); t.appendChild(ab);
     });
     return t;
   }
   function stiftName(k) { return { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform", u: "unklar" }[k] || ""; }
   var zahl, zuKn;
   function stand() { var n = Object.keys(w.m).length; if (zahl) zahl.textContent = n + (n === 1 ? " Satz" : " Sätze") + " markiert" + (n < 6 ? " – ab 6 können Sie zuklappen." : "."); if (zuKn) zuKn.disabled = n < 6; }
+  function weg(n) { $$(".leseweg li", box).forEach(function (li, i) { li.className = i < n ? "ist-fertig" : (i === n ? "ist-hier" : ""); if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); }); }
   function lesen() {
+    weg(0);
     bereich.textContent = "";
     var leiste = stiftLeiste();
     bereich.appendChild(h("div", { class: "stifte-rahmen" }, leiste));
+    bereich.appendChild(p("<b>Grundtext</b> – er reicht für die Tabelle und für alle weiteren Aufträge. Die Vertiefung unter dem Text ist freiwillig. Farbig unterstrichene Wörter erklärt die Wörterhilfe unter jedem Abschnitt.", "stufe"));
     bereich.appendChild(textBauen(false));
     bereich.appendChild(p(D.e1.fachtextQuelle, "quelle"));
-    bereich.appendChild(h("details", { class: "mehr" }, h("summary", { text: "Schwierige Wörter erklärt" }), h("dl", { class: "woerter" },
-      [["Politikdidaktiker", "jemand, der erforscht, wie man Politik lernt und lehrt"], ["Gewaltenteilung", "Gesetzgebung, Regierung und Gerichte sind getrennt und kontrollieren sich gegenseitig"], ["Willkür", "Entscheiden nach Laune, ohne Regel und ohne Begründung"], ["Pluralismus", "das gleichberechtigte Nebeneinander verschiedener Gruppen, Meinungen und Lebensweisen"], ["Zivilgesellschaft", "Vereine, Initiativen und Verbände, in denen sich Menschen freiwillig engagieren"]].map(function (x) { return h("div", {}, h("dt", { text: x[0] }), h("dd", { text: x[1] })); }))));
+    bereich.appendChild(vertiefungKasten(D.e1.vertiefung));
+    bereich.appendChild(h("dl", { class: "woerter nur-papier" }, D.e1.woerter.map(function (x) { return h("div", {}, h("dt", { text: x[1] }), h("dd", { text: x[2] })); })));
     zahl = h("span", { class: "meta", "aria-live": "polite" });
     zuKn = knopf("Text zuklappen und aus dem Kopf notieren", { art: "primaer", aus: true, klick: function () { w.zu = true; speichere(); zuklappen(true); } });
     bereich.appendChild(h("div", { class: "reihe" }, zuKn, zahl));
     stand();
   }
   function zuklappen(neu) {
+    weg(2);
     bereich.textContent = "";
     bereich.appendChild(kasten("hinweis", null, p("Der Text ist zugeklappt. Er öffnet sich wieder, wenn Sie verglichen haben – so merken Sie, was Sie wirklich verstanden haben.")));
     tabelle.textContent = "";
@@ -2543,6 +2708,7 @@ function fachtextSeite(box) {
     frisch();
   }
   function vergleichen(neu) {
+    weg(4);
     $$("textarea", tabelle).forEach(function (t) { t.readOnly = true; });
     vergleich.textContent = "";
     vergleich.appendChild(h("h2", { class: "abschnitt", text: "Der Vorschlag" }));
@@ -2634,6 +2800,7 @@ function urteilSeite(box) {
   bisher.classList.add("sb-weg"); box.appendChild(bisher);
   box.appendChild(h("blockquote", { class: "zitat zitat--klein" }, p(D.e1.dewey.de), p("John Dewey (1916); deutsch im zweiten Teil nach der deutschen Ausgabe (2000, S. 121), im ersten sinngemäß.", "quelle")));
   box.appendChild(kasten("auftrag", "Ihr Schlussplädoyer", p("Beurteilen Sie: Um welche Form der Demokratie geht es in der Demokratiebildung der Kita letztlich – Herrschafts-, Gesellschafts- oder Lebensform?"), liste(["Begründen Sie mit mindestens <b>zwei konkreten Beispielen</b> aus den Fällen oder dem Input.", "Grenzen Sie ab: Was gehört <b>nicht</b> in die Kita – und warum?", "Ordnen Sie die festen Formen ein und beziehen Sie sich auf Dewey."])));
+  var kv = vertiefungKasten(D.e1.kontroverse); kv.classList.add("sb-weg"); box.appendChild(kv);
   produkt(box, "e1.urteil", { label: "Mein Urteil:", platz: "In der Kita geht es vor allem um … Das zeigt zum Beispiel … Es geht nicht darum, … Feste Formen wie … Mit Dewey gesagt: …", min: 40, rows: 8,
     kriterien: [["Grundlegend", "Ihr Urteil nennt eine Form und begründet sie mit zwei konkreten Beispielen aus dem Kita-Alltag."], ["Sicher", "Sie grenzen ab: Kinder lernen in der Kita nicht das föderale System, Mandate oder wie Gesetze entstehen – sie erleben Demokratie."], ["Souverän", "Sie ordnen feste Formen ein (Kinderkonferenz, Beschwerdeverfahren: Hilfe und Pflicht, kein Selbstzweck) und stützen sich auf Dewey oder den Fachtext."]],
     danach: function () { return [kasten("sicherung", null, p("Demokratiebildung in der Kita ist vor allem Demokratie als Lebensform: erfahrbar, im Alltag, für jedes Kind. Kinder lernen sie, indem sie sie leben.")), kasten("raum", null, p("Zwei Plädoyers werden vorgelesen. Passt das Klassenbild der Hypothesen an der Tafel noch?"))]; } });
@@ -3117,15 +3284,15 @@ blatt({
       fertig: function () { return plakateFest() >= 3; },
       seite: rundgang },
 
-    { id: "a6", nr: "6", kurz: "Ihr Plakat", phase: "Sichern und üben", name: "Ihr Plakat für die Kita", form: "allein", min: 12, frei: "antwort", nach: "a5", fehlt: "Ihr Plakat öffnet sich, sobald Sie sich bei drei Plakaten der Ausstellung festgelegt haben (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text und den Ausdruck", raum: "Plakate nebeneinander",
+    { id: "a6", nr: "6", kurz: "Ihr Plakat", phase: "Konsolidierung", name: "Ihr Plakat für die Kita", form: "allein", min: 12, frei: "antwort", nach: "a5", fehlt: "Ihr Plakat öffnet sich, sobald Sie sich bei drei Plakaten der Ausstellung festgelegt haben (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text und den Ausdruck", raum: "Plakate nebeneinander",
       fertig: function () { return !!(S.w["e3.plakat"] && S.w["e3.plakat"].zu); },
       seite: plakatSeite },
 
-    { id: "a7", nr: "7", kurz: "Ihre Kita", phase: "Übertragen und Ausblick", name: "Worüber dürfen Kinder bei Ihnen bestimmen?", form: "allein · freiwillig mit Praxisbezug", min: 8, frei: "offen", prinzip: "Ihr Bild auf einen Blick – Legen mit Spalten", raum: "Zu zweit: Wo verlangen die Kinderrechte eine andere Spalte?",
+    { id: "a7", nr: "7", kurz: "Ihre Kita", phase: "Transfer", name: "Worüber dürfen Kinder bei Ihnen bestimmen?", form: "allein · freiwillig mit Praxisbezug", min: 8, frei: "offen", prinzip: "Ihr Bild auf einen Blick – Legen mit Spalten", raum: "Zu zweit: Wo verlangen die Kinderrechte eine andere Spalte?",
       fertig: function () { var w = S.w["e3.kita"]; return !!(w && w.lage && Object.keys(w.lage).length >= 6); },
       seite: kitaSeite },
 
-    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: 6, frei: "antwort", nach: "a6", fehlt: "Der Rückblick öffnet sich, wenn Ihr Plakat fertig ist (Auftrag 6).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: 6, frei: "antwort", nach: "a6", fehlt: "Der Rückblick öffnet sich, wenn Ihr Plakat fertig ist (Auftrag 6).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e3.nach"] && S.w["e3.nach"].fest) && woerter(txt("e3.spur")) >= 8; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Zurück zum Satz vom Anfang. Wo stehen Sie jetzt – und warum?")));
@@ -3140,10 +3307,10 @@ blatt({
         ende(box);
       } },
 
-    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a8", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 8). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
+    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Abschluss", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a8", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 8). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
       fertig: function () { return !!BS("e3").durch.aZ || !!(S.w["e3.zf"] && S.w["e3.zf"].gesehen); },
       seite: function (box) { W("e3.zf").gesehen = true; speichereBald(); zfE3(box); frisch(); } },
-    { id: "aX", nr: "＋", kurz: "Extra", name: "Kinderrechte in Ihrer Praxisstelle finden", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
+    { id: "aX", nr: "＋", kurz: "Extra", name: "Kinderrechte in Ihrer Praxisstelle finden", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Transfer", prinzip: "–", raum: "im Gespräch zeigen",
       seite: function (box) { extraSeite(box, "e3.extra", {
         auftrag: "Freiwillig – nur wenn Sie möchten. Sehen Sie sich in Ihrer Praxisstelle um: Woran können Kinder und Eltern erkennen, welche Rechte Kinder haben und wo sie sich beschweren können – ein Aushang, ein fester Ablauf, ein Ritual? Notieren oder skizzieren Sie, was Sie finden. Keine Fotos von Kindern, keine Namen.",
         felder: [["fund", "Was ich gefunden habe – oder dass ich nichts gefunden habe", "Im Flur hängt … / Ich habe nichts gefunden."], ["saeule", "Wozu gehört das – Schutz, Förderung oder Beteiligung? Nennen Sie die Stelle auf diesem Blatt (Auftrag 4 oder Ihr Plakat).", "Beteiligung, weil … (Auftrag 4: …)"], ["urteil", "Ein Satz zu Ihrem Urteil: Wissen die Kinder dort, welche Rechte sie haben? Woran machen Sie das fest?", "Ich denke, die Kinder wissen (nicht) …, weil …"]],
@@ -3466,7 +3633,7 @@ function aufPosition(id, nr, these, c) {
 }
 function aufRueckblick(id, nr, these, nach, c) {
   c = c || {};
-  return { id: "a" + nr, nr: String(nr), kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: c.min || 6, frei: "antwort", nach: nach, fehlt: c.fehlt || "Der Rückblick öffnet sich, wenn Ihr Produkt fertig ist.", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+  return { id: "a" + nr, nr: String(nr), kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: c.min || 6, frei: "antwort", nach: nach, fehlt: c.fehlt || "Der Rückblick öffnet sich, wenn Ihr Produkt fertig ist.", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
     fertig: function () { return !!(S.w[id + ".nach"] && S.w[id + ".nach"].fest) && woerter(txt(id + ".spur")) >= 8; },
     seite: function (box) {
       var def = BLAETTER[id];
@@ -3484,12 +3651,12 @@ function aufRueckblick(id, nr, these, nach, c) {
     } };
 }
 function aufZf(id, nach, bau) {
-  return { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: nach, fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag " + nach.slice(1) + "). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
+  return { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Abschluss", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: nach, fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag " + nach.slice(1) + "). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
     fertig: function () { return !!(S.w[id + ".zf"] && S.w[id + ".zf"].gesehen); },
     seite: function (box) { W(id + ".zf").gesehen = true; speichereBald(); bau(box); frisch(); } };
 }
 function aufExtra(id, name, c) {
-  return { id: "aX", nr: "＋", kurz: "Extra", name: name, form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
+  return { id: "aX", nr: "＋", kurz: "Extra", name: name, form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Transfer", prinzip: "–", raum: "im Gespräch zeigen",
     seite: function (box) {
       extraSeite(box, id + ".extra", { auftrag: c.auftrag, felder: c.felder, schluss: "Bringen Sie Ihre Notizen ins Gespräch mit. Das Extra zählt nicht zur Zeit und nicht zum Stand des Blatts." });
       /* Bis Fassung 4.0 hatte diese Etappe ein Einstiegsblatt mit der Notiz »In Ihrer Kita« – sie geht nicht verloren. */
@@ -3812,14 +3979,14 @@ blatt({
         kartenRunde(box, "e2.grund", D.e2.gruende, { titel: "Vier Gründe", feld: ["Ihr Satz für die Stammgruppe (freiwillig):", "Dieser Grund heißt: …"] });
         box.appendChild(kasten("raum", null, p("In der Stammgruppe: Welcher Grund würde Eltern am ehesten überzeugen – und welcher das Team?")));
       } },
-    { id: "a5", nr: "5", kurz: "Einwände", phase: "Sichern und üben", name: "Einwände beantworten", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Einwände öffnen sich, wenn Sie bei allen vier Gründen festgelegt sind (Auftrag 4).", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "Zu zweit: die überzeugendste Antwort laut sprechen",
+    { id: "a5", nr: "5", kurz: "Einwände", phase: "Konsolidierung", name: "Einwände beantworten", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Einwände öffnen sich, wenn Sie bei allen vier Gründen festgelegt sind (Auftrag 4).", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "Zu zweit: die überzeugendste Antwort laut sprechen",
       fertig: function () { return kartenFest("e2.einwand", D.e2.einwaende) >= 3; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Drei Einwände, wie Fachkräfte sie hören. Wählen Sie zu zweit die Antwort, die am ehesten überzeugt, und begründen Sie Ihre Wahl in einem Satz.")));
         kartenRunde(box, "e2.einwand", D.e2.einwaende, { titel: "Drei Einwände", platz: "Diese Antwort überzeugt, weil …" });
         box.appendChild(p("Die Einwände und die Antworten sind ausgedacht. Welche Antwort »zentral« ist, ist ein Vorschlag.", "meta"));
       } },
-    { id: "a6", nr: "6", kurz: "Ihre Antwort", phase: "Übertragen und Ausblick", name: "Ihre Antwort beim Elternabend", form: "allein", min: 14, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihre Antwort öffnet sich nach den Einwänden (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen; die Klasse spielt den Vater",
+    { id: "a6", nr: "6", kurz: "Ihre Antwort", phase: "Transfer", name: "Ihre Antwort beim Elternabend", form: "allein", min: 14, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihre Antwort öffnet sich nach den Einwänden (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen; die Klasse spielt den Vater",
       fertig: function () { return !!(S.w["e2.antwort"] && S.w["e2.antwort"].zu); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachte Situation"), p("Elternabend im Herbst. Sie stellen vor, wie die Kinder in Ihrer Gruppe mitentscheiden. Ein Vater meldet sich: »Warum machen Sie mit Vierjährigen Demokratie? Die sollen spielen.«", "falltext__text")));
@@ -3923,7 +4090,7 @@ blatt({
           ["Er zeigt vor allem, dass die Fachkraft keine Zeit hat.", "kaum", "Zeitdruck erklärt den Satz vielleicht. Er ändert nicht, was das Kind dabei lernt."]],
           danach: function () { return [kasten("sicherung", "Die Verantwortung bleibt – der Ton ändert sich", p("»Ich sehe, du willst die Mütze nicht. Draußen ist es kalt, deshalb bleibt sie heute auf. Magst du sie selbst aufsetzen?«"), p("Ein Vorschlag – es gibt viele gute Sätze.", "quelle")), kasten("raum", null, p("Zu zweit: Woher kommt die Macht der Fachkraft in dieser Szene? Nennen Sie alle drei Wege."))]; } });
       } },
-    { id: "a5", nr: "5", kurz: "Sätze", phase: "Sichern und üben", name: "Einladend oder verschließend?", form: "zu zweit", min: 18, frei: "antwort", nach: "a4", fehlt: "Die Sätze öffnen sich nach Auftrag 4.", prinzip: "Verdecken – erst der eigene Satz, dann der Vorschlag", raum: "Zwei Paare spielen einen Satz vor – verschließend und einladend",
+    { id: "a5", nr: "5", kurz: "Sätze", phase: "Konsolidierung", name: "Einladend oder verschließend?", form: "zu zweit", min: 18, frei: "antwort", nach: "a4", fehlt: "Die Sätze öffnen sich nach Auftrag 4.", prinzip: "Verdecken – erst der eigene Satz, dann der Vorschlag", raum: "Zwei Paare spielen einen Satz vor – verschließend und einladend",
       fertig: function () { return umformenZahl("e4.satz", D.e4.saetze) >= 4; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Neun Alltagssätze, die Kinder zu oft hören. Formulieren Sie zu zweit einen Satz so um, dass das Kind mitentscheiden kann – wo etwas feststeht, sagen Sie ehrlich, was und warum. Erst dann sehen Sie einen Vorschlag."), p("<b>Fertig sind Sie mit vier Sätzen.</b> Schnelle nehmen mehr.")));
@@ -3947,7 +4114,7 @@ blatt({
             p("Ziele in der Fassung aus dem Workshop »Stell dich nicht so an« (Fachtag 2026)", "quelle"));
         } });
       } },
-    { id: "a7", nr: "7", kurz: "Ihre Leitlinie", phase: "Übertragen und Ausblick", name: "Ihre Handlungsleitlinie", form: "allein", min: 14, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihre Leitlinie öffnet sich nach Auftrag 6.", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zu zweit vorlesen: Würde ein Kind den Unterschied merken?",
+    { id: "a7", nr: "7", kurz: "Ihre Leitlinie", phase: "Transfer", name: "Ihre Handlungsleitlinie", form: "allein", min: 14, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihre Leitlinie öffnet sich nach Auftrag 6.", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Zu zweit vorlesen: Würde ein Kind den Unterschied merken?",
       fertig: function () { return !!(S.w["e4.leit"] && S.w["e4.leit"].zu); },
       seite: function (box) {
         var w = W("e4.leit");
@@ -4112,7 +4279,7 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Ihre Stammgruppe teilt die drei Karten auf. Lesen Sie Ihre Karte, beantworten Sie die Prüffrage zum Fall Matschhose und schreiben Sie einen Merksatz mit höchstens 20 Wörtern. Erklären Sie Ihre Karte dann der Stammgruppe – in höchstens 90 Sekunden. Danach legen sich alle auch bei den anderen Karten fest."), p("<b>Fertig sind Sie mit allen drei Karten.</b>")));
         kartenRunde(box, "e5.verf", D.e5.verfahren, { titel: "Drei Verfahren", feld: ["Ihr Merksatz (höchstens 20 Wörter):", "Vor der Abstimmung …"] });
       } },
-    { id: "a6", nr: "6", kurz: "Fall neu lösen", phase: "Sichern und üben", name: "Den Fall neu lösen", form: "in der Stammgruppe", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Fall öffnet sich, wenn Sie bei allen drei Verfahren festgelegt sind (Auftrag 5).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten an das Kind vorlesen",
+    { id: "a6", nr: "6", kurz: "Fall neu lösen", phase: "Konsolidierung", name: "Den Fall neu lösen", form: "in der Stammgruppe", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Fall öffnet sich, wenn Sie bei allen drei Verfahren festgelegt sind (Auftrag 5).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten an das Kind vorlesen",
       fertig: function () { return mehrfeldFertig("e5.fall"); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachter Fall"), p(esc(D.e5.fall), "falltext__text")));
@@ -4121,7 +4288,7 @@ blatt({
           { kriterien: [["Grundlegend", "Das Kind wird ernst genommen – die Abstimmung wird nicht kleingeredet."], ["Sicher", "Die Fachkraft übernimmt Verantwortung für den Fehler und nennt den Grund: Gesundheit."], ["Souverän", "Sie bietet eine echte Wahl im Rahmen an, und das Team hält in der Kita-Verfassung fest, was bei Regen gilt."]],
             danach: function () { return kasten("sicherung", "Ein Beispiel – eines von vielen", p("»Ihr habt recht, ihr habt abgestimmt – das war mein Fehler. Ich hätte euch vorher sagen müssen, dass das bei Regen nicht geht. Lasst uns jetzt abstimmen, was wir draußen machen.«"), p("Aus dem Erwartungshorizont zu DS 4", "quelle")); } });
       } },
-    { id: "a7", nr: "7", kurz: "Ihr Format", phase: "Übertragen und Ausblick", name: "Ihr Beteiligungsformat", form: "allein oder zu zweit · freiwillig mit Praxisbezug", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihr Format öffnet sich, wenn der Fall neu gelöst ist (Auftrag 6).", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Formate kurz vorstellen",
+    { id: "a7", nr: "7", kurz: "Ihr Format", phase: "Transfer", name: "Ihr Beteiligungsformat", form: "allein oder zu zweit · freiwillig mit Praxisbezug", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihr Format öffnet sich, wenn der Fall neu gelöst ist (Auftrag 6).", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Formate kurz vorstellen",
       fertig: function () { return ["situation", "offen", "wie"].every(function (k) { return woerter(txt("e5.format." + k)) >= 3; }) && ampelFertig("e5.ampel", D.e5.ampel.length); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Wählen Sie eine Situation aus Ihrer Praxisstelle oder eine ausgedachte, in der Kinder bisher nicht mitentscheiden. Entwerfen Sie ein Beteiligungsformat und prüfen Sie es mit der Ampel.")));
@@ -4132,7 +4299,7 @@ blatt({
         ampel(box, "e5.ampel", D.e5.ampel);
         box.appendChild(p("Ihre Notizen bleiben auf diesem Gerät. Schreiben Sie keine Namen auf.", "meta"));
       } },
-    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Ecken im Raum", min: 6, frei: "antwort", nach: "a7", fehlt: "Der Rückblick öffnet sich, wenn Ihr Format fertig ist (Auftrag 7).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Noch einmal in die Ecken; Stimmkarte zählen",
+    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Ecken im Raum", min: 6, frei: "antwort", nach: "a7", fehlt: "Der Rückblick öffnet sich, wenn Ihr Format fertig ist (Auftrag 7).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Noch einmal in die Ecken; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e5.ecke2"] && S.w["e5.ecke2"].fest) && woerter(txt("e5.spur")) >= 8; },
       seite: rueckblickE5 },
     aufZf("e5", "a8", function (box) {
@@ -4249,7 +4416,7 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Ihre Stammgruppe teilt die vier Orte auf. Lesen Sie Ihre Karte, legen Sie sich fest und begründen Sie in einem Satz. Erklären Sie Ihren Ort dann der Stammgruppe – in höchstens 90 Sekunden. Danach legen sich alle auch bei den anderen drei Orten fest."), p("<b>Fertig sind Sie mit allen vier Orten.</b>")));
         kartenRunde(box, "e6.ort", D.e6.orte, { titel: "Vier Orte", feld: ["Ihr Satz für die Stammgruppe (freiwillig):", "An diesem Ort lernen Kinder …"] });
       } },
-    { id: "a5", nr: "5", kurz: "Fassade oder Willkür", phase: "Sichern und üben", name: "Fassade oder Willkür?", form: "allein, dann zu zweit", min: 14, frei: "antwort", nach: "a4", fehlt: "Dieser Auftrag öffnet sich, wenn Sie bei allen vier Orten festgelegt sind (Auftrag 4).", prinzip: "Verdecken – erst legen, dann der Vorschlag", raum: "Stille Reflexion: Wo fehlt eher die Struktur, wo eher die Haltung?",
+    { id: "a5", nr: "5", kurz: "Fassade oder Willkür", phase: "Konsolidierung", name: "Fassade oder Willkür?", form: "allein, dann zu zweit", min: 14, frei: "antwort", nach: "a4", fehlt: "Dieser Auftrag öffnet sich, wenn Sie bei allen vier Orten festgelegt sind (Auftrag 4).", prinzip: "Verdecken – erst legen, dann der Vorschlag", raum: "Stille Reflexion: Wo fehlt eher die Struktur, wo eher die Haltung?",
       fertig: function () { return legenFertig("e6.art"); },
       seite: function (box) {
         box.appendChild(kasten("wissen", "Verfahren und Haltung brauchen einander",
@@ -4263,7 +4430,7 @@ blatt({
             kasten("raum", "Stille Reflexion", p("Wo fehlt in Ihrer Praxisstelle eher das Verfahren – und wo eher die Haltung? Denken Sie still nach. Teilen ist freiwillig."))];
         } });
       } },
-    { id: "a6", nr: "6", kurz: "Ihr Check", phase: "Übertragen und Ausblick", name: "Ihr Beteiligungscheck", form: "allein · freiwillig mit Praxisbezug", min: 18, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Check öffnet sich nach Auftrag 5.", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Veränderungen vorlesen: Fassade, Willkür – oder trägt es?",
+    { id: "a6", nr: "6", kurz: "Ihr Check", phase: "Transfer", name: "Ihr Beteiligungscheck", form: "allein · freiwillig mit Praxisbezug", min: 18, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Check öffnet sich nach Auftrag 5.", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Veränderungen vorlesen: Fassade, Willkür – oder trägt es?",
       fertig: function () { return ampelFertig("e6.check", D.e6.check.length) && !!(S.w["e6.veraend"] && S.w["e6.veraend"].zu); },
       seite: function (box) {
         var w = W("e6.sit");
@@ -4398,7 +4565,7 @@ blatt({
           ["»Das ist Propaganda. Darüber rede ich nicht.«", "kaum", "Ein Abbruch ohne Fakten bestätigt oft das Gefühl, nicht gehört zu werden. Abbrechen ist richtig, wenn weiter abgewertet wird – hier gibt es noch eine Brücke."],
           ["»Die Leute dort sind eben so.«", "kaum", "Damit werten Sie selbst eine Gruppe pauschal ab – genau das, dem Sie widersprechen wollen."]], platz: "Wir antworten so, weil …" });
       } },
-    { id: "a6", nr: "6", kurz: "Fünf Schritte", phase: "Sichern und üben", name: "Antworten in fünf Schritten", form: "Rollenspiel zu dritt", min: 20, frei: "antwort", nach: "a4", fehlt: "Die fünf Schritte öffnen sich, wenn die Grenze geklärt ist (Auftrag 4).", prinzip: "Verdecken – erst die eigene Antwort, dann der Vorschlag", raum: "Rollenspiel: sprechen, antworten, beobachten",
+    { id: "a6", nr: "6", kurz: "Fünf Schritte", phase: "Konsolidierung", name: "Antworten in fünf Schritten", form: "Rollenspiel zu dritt", min: 20, frei: "antwort", nach: "a4", fehlt: "Die fünf Schritte öffnen sich, wenn die Grenze geklärt ist (Auftrag 4).", prinzip: "Verdecken – erst die eigene Antwort, dann der Vorschlag", raum: "Rollenspiel: sprechen, antworten, beobachten",
       fertig: function () { return umformenZahl("e7.karte", D.e7.karten) >= 2; },
       seite: function (box) {
         box.appendChild(kasten("wissen", "Ein Gespräch in fünf Schritten", h("ol", { class: "schritte" }, D.e7.schritte.map(function (s, i) { return h("li", {}, h("span", { class: "schritte__nr", "aria-hidden": "true", text: String(i + 1) }), h("b", { text: s[0] }), h("span", { text: s[1] })); })), p("Gesprächsmodell aus dem Curriculum des Wahlfachs", "quelle")));
@@ -4406,7 +4573,7 @@ blatt({
         umformen(box, "e7.karte", D.e7.karten, { ziel: 2, titel: "Fünf Sätze", label: "Meine Antwort:", platz: "»…«", kopf: "Eine mögliche Antwort", frage: "Steckt in Ihrer Antwort eine klare Grenze und eine Brücke?", min: 6 });
         box.appendChild(p("Die Sätze und die Antworten stammen aus den Gesprächskarten des Curriculums, leicht angepasst.", "meta"));
       } },
-    { id: "a7", nr: "7", kurz: "Fünf Sätze", phase: "Übertragen und Ausblick", name: "Ihre Antwort in fünf Sätzen", form: "allein", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Dieser Auftrag öffnet sich nach dem Rollenspiel (Auftrag 6).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen",
+    { id: "a7", nr: "7", kurz: "Fünf Sätze", phase: "Transfer", name: "Ihre Antwort in fünf Sätzen", form: "allein", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Dieser Auftrag öffnet sich nach dem Rollenspiel (Auftrag 6).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten vorlesen",
       fertig: function () { return mehrfeldFertig("e7.fuenf"); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachte Szene"), p("Zurück an die Garderobe. Die Kinder sind versorgt. Sie bitten den Großvater kurz zur Seite.", "falltext__text")));
@@ -4519,14 +4686,14 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Vier Szenen aus Kitas. Legen Sie sich bei jeder fest, welche Fähigkeit die Kinder vor allem üben, und begründen Sie in einem Satz."), p("<b>Fertig sind Sie mit allen vier Szenen.</b>")));
         kartenRunde(box, "e8.faehig", D.e8.faehig, { titel: "Vier Szenen" });
       } },
-    { id: "a5", nr: "5", kurz: "Ideen prüfen", phase: "Sichern und üben", name: "Drei Projektideen prüfen", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Projektideen öffnen sich nach Auftrag 4.", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "An der Tafel: der Projekt-Check",
+    { id: "a5", nr: "5", kurz: "Ideen prüfen", phase: "Konsolidierung", name: "Drei Projektideen prüfen", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Projektideen öffnen sich nach Auftrag 4.", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "An der Tafel: der Projekt-Check",
       fertig: function () { return kartenFest("e8.idee", D.e8.ideen) >= 3; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Drei Projektideen, wie sie in Praxisstellen entstehen könnten. Was fehlt jeder Idee am meisten? Legen Sie sich zu zweit fest und begründen Sie.")));
         kartenRunde(box, "e8.idee", D.e8.ideen, { titel: "Drei Ideen", platz: "Am meisten fehlt …, weil …" });
         box.appendChild(kasten("sicherung", "Der Projekt-Check", liste(["Ist die Entscheidung wirklich offen?", "Kennen die Kinder den Rahmen?", "Sind die Leisen und die Jüngsten dabei?", "Erfahren die Kinder, was aus ihrer Entscheidung wurde – und was bleibt danach im Alltag?"])));
       } },
-    { id: "a6", nr: "6", kurz: "Ihr Steckbrief", phase: "Übertragen und Ausblick", name: "Der Steckbrief Ihres Projekts", form: "allein, dann kollegiale Beratung zu zweit", min: 28, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Steckbrief öffnet sich nach dem Projekt-Check (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Kollegiale Beratung: eine Frage, ein Tipp",
+    { id: "a6", nr: "6", kurz: "Ihr Steckbrief", phase: "Transfer", name: "Der Steckbrief Ihres Projekts", form: "allein, dann kollegiale Beratung zu zweit", min: 28, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Steckbrief öffnet sich nach dem Projekt-Check (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Kollegiale Beratung: eine Frage, ein Tipp",
       fertig: function () { return mehrfeldFertig("e8.steck"); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Planen Sie Ihr Praxisprojekt. Füllen Sie die Felder in Stichworten oder ganzen Sätzen. Die letzten beiden Felder dürfen Sie später ergänzen. Dokumentiert wird ohne Namen; Fotos von Kindern nur mit Zustimmung von Praxisstelle und Eltern. Stellen Sie danach Ihren Steckbrief einer anderen Person vor: Sie stellt eine Frage und gibt einen Tipp.")));

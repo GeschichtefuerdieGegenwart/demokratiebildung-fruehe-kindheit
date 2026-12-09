@@ -398,6 +398,18 @@ function extraSeite(box, key, c) {
 var BLAETTER = {};
 var AKT = { blatt: null, seite: null };
 function blatt(def) { BLAETTER[def.id] = def; def.auftraege.forEach(function (a) { a.blatt = def; }); }
+/* Phasen wie im GGK-Labor (Grundstruktur 6.3): Band und Wort, nie eine Leiste oder ein Klick.
+   Die Zusammenfassung ist der Abschluss und hat kein Band (Entscheidung der Lehrkraft, 09.12.2026). */
+var PHASEN = {
+  "Einstieg": { k: "ein", satz: "Eine Frage entsteht, Sie legen sich fest." },
+  "Erarbeitung": { k: "erar", satz: "Sie erarbeiten Neues aus dem Material." },
+  "Konsolidierung": { k: "kons", satz: "Sie ordnen das Neue, wenden es an und sichern es." },
+  "Transfer": { k: "trans", satz: "Sie übertragen es – auf sich, auf die Kita oder auf eine neue Aufgabe." },
+  "Abschluss": { k: "absch", satz: "Sie heften das Wichtigste ab." }
+};
+function phaseVon(a) { return a && PHASEN[a.phase] ? a.phase : null; }
+function phaseKlasse(a) { var ph = phaseVon(a); return ph ? " ph-" + PHASEN[ph].k : ""; }
+function phaseNeu(def, a) { var l = def.auftraege.filter(function (x) { return !x.zusatz; }), i = l.indexOf(a); return i === 0 || (i > 0 && l[i - 1].phase !== a.phase); }
 function AUF(def, id) { return def.auftraege.filter(function (a) { return a.id === id; })[0]; }
 function istFertig(a) { if (!a) return false; try { return a.fertig ? !!a.fertig() : !!BS(a.blatt.id).durch[a.id]; } catch (e) { return false; } }
 function istOffen(a) {
@@ -466,8 +478,8 @@ function register(def, immer) {
     h("span", { class: "reg__nr reg__nr--deck", "aria-hidden": "true", text: "◇" }), h("span", {}, h("b", { text: "Deckblatt" }), h("span", { class: "reg__unter", text: "Worum es geht" })))));
   def.auftraege.forEach(function (a) {
     var z = zustand(a), fertig = istFertig(a);
-    ol.appendChild(h("li", {}, h("button", { type: "button", class: "reg__knopf " + z[1] + (fertig ? " ist-fertig" : "") + (a.zusatz ? " zusatz" : ""), "data-geh": a.id, "aria-current": z[1] === "hier" ? "step" : null,
-      "aria-label": (a.zusatz ? "Extra, freiwillig: " + a.name + ", " : "Auftrag " + a.nr + ": " + a.kurz + ", " + a.form + ", " + a.min + " Minuten, ") + z[0] + (fertig && z[1] === "hier" ? ", fertig" : ""), on: { click: function () { geh(def.id, a.id); } } },
+    ol.appendChild(h("li", {}, h("button", { type: "button", class: "reg__knopf " + z[1] + (fertig ? " ist-fertig" : "") + (a.zusatz ? " zusatz" : "") + phaseKlasse(a), "data-geh": a.id, "aria-current": z[1] === "hier" ? "step" : null,
+      "aria-label": (a.zusatz ? "Extra, freiwillig: " + a.name + ", " : "Auftrag " + a.nr + ": " + a.kurz + ", " + (phaseVon(a) ? a.phase + ", " : "") + a.form + ", " + a.min + " Minuten, ") + z[0] + (fertig && z[1] === "hier" ? ", fertig" : ""), on: { click: function () { geh(def.id, a.id); } } },
       h("span", { class: "reg__nr", "aria-hidden": "true", text: fertig && z[1] !== "hier" ? "✓" : a.nr }),
       h("span", {}, h("b", { text: a.kurz }), a.zusatz ? null : h("span", { class: "reg__unter", text: a.min + " Min." }), h("span", { class: "reg__stand", text: (z[2] || z[0]) + (fertig && z[1] === "hier" ? " · fertig" : "") })))));
   });
@@ -568,8 +580,8 @@ function deckblatt(def, main) {
   var links = h("div", {}, h("h2", { class: "abschnitt", text: "Darum geht es" }), p(def.darum));
   if (def.ziele) haenge(links, [h("h2", { class: "abschnitt", text: "Am Ende können Sie" }), liste(def.ziele, "ziele")]);
   var rechts = h("div", {}, h("h2", { class: "abschnitt", text: "So läuft dieses Blatt" }),
-    h("ol", { class: "ablauf" }, def.auftraege.map(function (a) { return h("li", {}, h("b", { text: a.nr }), h("span", {}, a.name, h("small", { text: (a.zusatz ? "freiwillig · zählt nicht zur Zeit" : a.form + " · " + a.min + " Min.") + (a.frei === "ansage" ? " · öffnet auf Ansage" : "") }))); })),
-    liste(["Links stehen alle Aufträge. Sie sehen immer, wo Sie sind und was noch kommt.", "Jeder Auftrag ist eine Seite. Sie scrollen von oben nach unten.", "Manche Aufträge öffnen sich erst nach Ihrer Antwort, manche auf Ansage Ihrer Lehrkraft.", "Jedes Blatt lässt sich auf A4 drucken. Was Sie schreiben, steht im Ausdruck auf Linien – Schreibaufträge gibt es auch als leeres Schreibblatt für den Stift."], "so"));
+    h("ol", { class: "ablauf" }, def.auftraege.reduce(function (acc, a) { if (!a.zusatz && phaseVon(a) && phaseNeu(def, a)) acc.push(h("li", { class: "ablauf__phase" + phaseKlasse(a) }, h("b", { text: a.phase }), h("span", { text: PHASEN[a.phase].satz }))); acc.push(h("li", { class: phaseKlasse(a).trim() || null }, h("b", { text: a.nr }), h("span", {}, a.name, h("small", { text: (a.zusatz ? "freiwillig · zählt nicht zur Zeit" : a.form + " · " + a.min + " Min.") + (a.frei === "ansage" ? " · öffnet auf Ansage" : "") })))); return acc; }, [])),
+    liste(["Links stehen alle Aufträge. Sie sehen immer, wo Sie sind und was noch kommt.", "Jeder Auftrag ist eine Seite. Sie scrollen von oben nach unten.", "Manche Aufträge öffnen sich erst nach Ihrer Antwort, manche auf Ansage Ihrer Lehrkraft.", "Die Farbe an jedem Auftrag zeigt die Phase: Einstieg, Erarbeitung, Konsolidierung, Transfer. Die Phase steht auch als Wort über dem Auftrag.", "Jedes Blatt lässt sich auf A4 drucken. Was Sie schreiben, steht im Ausdruck auf Linien – Schreibaufträge gibt es auch als leeres Schreibblatt für den Stift."], "so"));
   main.appendChild(h("div", { class: "deck" }, links, rechts));
   if (def.hinweis) main.appendChild(kasten("hinweis", null, p(def.hinweis)));
   if (def.weg) main.appendChild(def.weg());
@@ -597,7 +609,7 @@ function minikompass(i) {
 function auftragSeite(def, a, main) {
   var offen = istOffen(a);
   main.appendChild(h("h1", { class: "ab-h", id: "seitentitel", tabindex: "-1" }, h("span", { class: "reg__nr ab-h__nr" + (a.zusatz ? " ab-h__nr--extra" : ""), "aria-hidden": "true", text: a.nr }),
-    h("span", { class: "ab-h__text" }, a.kopf ? null : h("span", { class: "ab-h__kicker", text: a.zusatz ? "Extra · freiwillig" : "Arbeitsauftrag " + a.nr }), h("span", { class: "ab-h__titel", text: a.name }))));
+    h("span", { class: "ab-h__text" }, a.kopf ? null : h("span", { class: "ab-h__kicker" }, a.zusatz ? "Extra · freiwillig" : "Arbeitsauftrag " + a.nr, !a.zusatz && phaseVon(a) ? h("span", { class: "ph-marke" + phaseKlasse(a), text: a.phase }) : null), h("span", { class: "ab-h__titel", text: a.name }))));
   main.appendChild(h("p", { class: "ab-meta" }, a.zusatz ? a.form + " · zählt nicht zur Zeit" : a.form + " · " + a.min + " Minuten", a.marke ? h("span", { class: "ab-marke", text: a.marke }) : null));
   var teil = h("section", { class: "ab-teil" });
   main.appendChild(teil);
@@ -646,11 +658,11 @@ function lehrkraft(def, main) {
   main.appendChild(h("div", { class: "reihe" },
     knopf(b.alle ? "Freigaben auf diesem Gerät zurücksetzen" : "Alle Aufträge auf diesem Gerät freigeben (Smartboard)", { art: b.alle ? "" : "dunkel", klick: function () { b.alle = !b.alle; if (!b.alle) b.frei = {}; speichere(); zeigeBlatt(def.id, "lk"); } }),
     h("span", { class: "meta", text: b.alle ? "Alle Aufträge sind auf diesem Gerät offen." : "Nur für das Gerät vorne – die Lernenden öffnen auf Ansage." })));
-  var tab = h("table", { class: "lk-tab" }, h("thead", {}, h("tr", {}, ["Nr.", "Auftrag", "Lehrfunktion", "Sozialform", "Min.", "Freigabe", "Was das Gerät tut", "Im Raum"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
+  var tab = h("table", { class: "lk-tab" }, h("thead", {}, h("tr", {}, ["Nr.", "Auftrag", "Phase", "Sozialform", "Min.", "Freigabe", "Was das Gerät tut", "Im Raum"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
     h("tbody", {}, def.auftraege.map(function (a) { return h("tr", {}, h("td", { text: a.nr }), h("td", { text: a.name }), h("td", { text: a.phase || "–" }), h("td", { text: a.form }), h("td", { text: a.zusatz ? "frei" : String(a.min) }), h("td", { text: a.frei === "ansage" ? "auf Ansage" : (a.frei === "antwort" ? "nach Antwort in " + AUF(def, a.nach).nr : "offen") }), h("td", { text: a.prinzip || "–" }), h("td", { text: a.raum || "–" })); })));
   var summe = def.auftraege.reduce(function (s, a) { return s + (a.zusatz ? 0 : a.min); }, 0);
   main.appendChild(h("div", { class: "tabelle-rahmen" }, tab));
-  main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Lehrfunktion« nach den Phasen aus Kidu: Einstieg · Erarbeitung · Sichern und üben · Übertragen und Ausblick. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
+  main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Phase« wie im GGK-Labor: Einstieg · Erarbeitung · Konsolidierung · Transfer; die Zusammenfassung ist der Abschluss ohne Phase. Wer das Neue der Stunde ordnet und an Fällen anwendet, konsolidiert; Transfer trägt es über die Stunde hinaus. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
   (def.lk || []).forEach(function (x) { main.appendChild(h("h2", { class: "abschnitt", text: x[0] })); haenge(main, Array.isArray(x[1]) ? liste(x[1]) : p(x[1])); });
   lkAlle(def, main);
   main.appendChild(h("div", { class: "ab-fuss" }, h("button", { type: "button", class: "btn", on: { click: function () { geh(def.id, "deck"); } } }, "‹ Deckblatt")));

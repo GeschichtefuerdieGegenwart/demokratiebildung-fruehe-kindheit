@@ -86,7 +86,7 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Ihre Stammgruppe teilt die vier Orte auf. Lesen Sie Ihre Karte, legen Sie sich fest und begründen Sie in einem Satz. Erklären Sie Ihren Ort dann der Stammgruppe – in höchstens 90 Sekunden. Danach legen sich alle auch bei den anderen drei Orten fest."), p("<b>Fertig sind Sie mit allen vier Orten.</b>")));
         kartenRunde(box, "e6.ort", D.e6.orte, { titel: "Vier Orte", feld: ["Ihr Satz für die Stammgruppe (freiwillig):", "An diesem Ort lernen Kinder …"] });
       } },
-    { id: "a5", nr: "5", kurz: "Fassade oder Willkür", phase: "Sichern und üben", name: "Fassade oder Willkür?", form: "allein, dann zu zweit", min: 14, frei: "antwort", nach: "a4", fehlt: "Dieser Auftrag öffnet sich, wenn Sie bei allen vier Orten festgelegt sind (Auftrag 4).", prinzip: "Verdecken – erst legen, dann der Vorschlag", raum: "Stille Reflexion: Wo fehlt eher die Struktur, wo eher die Haltung?",
+    { id: "a5", nr: "5", kurz: "Fassade oder Willkür", phase: "Konsolidierung", name: "Fassade oder Willkür?", form: "allein, dann zu zweit", min: 14, frei: "antwort", nach: "a4", fehlt: "Dieser Auftrag öffnet sich, wenn Sie bei allen vier Orten festgelegt sind (Auftrag 4).", prinzip: "Verdecken – erst legen, dann der Vorschlag", raum: "Stille Reflexion: Wo fehlt eher die Struktur, wo eher die Haltung?",
       fertig: function () { return legenFertig("e6.art"); },
       seite: function (box) {
         box.appendChild(kasten("wissen", "Verfahren und Haltung brauchen einander",
@@ -100,7 +100,7 @@ blatt({
             kasten("raum", "Stille Reflexion", p("Wo fehlt in Ihrer Praxisstelle eher das Verfahren – und wo eher die Haltung? Denken Sie still nach. Teilen ist freiwillig."))];
         } });
       } },
-    { id: "a6", nr: "6", kurz: "Ihr Check", phase: "Übertragen und Ausblick", name: "Ihr Beteiligungscheck", form: "allein · freiwillig mit Praxisbezug", min: 18, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Check öffnet sich nach Auftrag 5.", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Veränderungen vorlesen: Fassade, Willkür – oder trägt es?",
+    { id: "a6", nr: "6", kurz: "Ihr Check", phase: "Transfer", name: "Ihr Beteiligungscheck", form: "allein · freiwillig mit Praxisbezug", min: 18, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Check öffnet sich nach Auftrag 5.", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Veränderungen vorlesen: Fassade, Willkür – oder trägt es?",
       fertig: function () { return ampelFertig("e6.check", D.e6.check.length) && !!(S.w["e6.veraend"] && S.w["e6.veraend"].zu); },
       seite: function (box) {
         var w = W("e6.sit");

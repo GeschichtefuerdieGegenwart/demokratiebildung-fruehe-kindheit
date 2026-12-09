@@ -78,14 +78,14 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Vier Szenen aus Kitas. Legen Sie sich bei jeder fest, welche Fähigkeit die Kinder vor allem üben, und begründen Sie in einem Satz."), p("<b>Fertig sind Sie mit allen vier Szenen.</b>")));
         kartenRunde(box, "e8.faehig", D.e8.faehig, { titel: "Vier Szenen" });
       } },
-    { id: "a5", nr: "5", kurz: "Ideen prüfen", phase: "Sichern und üben", name: "Drei Projektideen prüfen", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Projektideen öffnen sich nach Auftrag 4.", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "An der Tafel: der Projekt-Check",
+    { id: "a5", nr: "5", kurz: "Ideen prüfen", phase: "Konsolidierung", name: "Drei Projektideen prüfen", form: "zu zweit", min: 12, frei: "antwort", nach: "a4", fehlt: "Die Projektideen öffnen sich nach Auftrag 4.", prinzip: "Rückmelden – je Antwort mit Erklärung", raum: "An der Tafel: der Projekt-Check",
       fertig: function () { return kartenFest("e8.idee", D.e8.ideen) >= 3; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Drei Projektideen, wie sie in Praxisstellen entstehen könnten. Was fehlt jeder Idee am meisten? Legen Sie sich zu zweit fest und begründen Sie.")));
         kartenRunde(box, "e8.idee", D.e8.ideen, { titel: "Drei Ideen", platz: "Am meisten fehlt …, weil …" });
         box.appendChild(kasten("sicherung", "Der Projekt-Check", liste(["Ist die Entscheidung wirklich offen?", "Kennen die Kinder den Rahmen?", "Sind die Leisen und die Jüngsten dabei?", "Erfahren die Kinder, was aus ihrer Entscheidung wurde – und was bleibt danach im Alltag?"])));
       } },
-    { id: "a6", nr: "6", kurz: "Ihr Steckbrief", phase: "Übertragen und Ausblick", name: "Der Steckbrief Ihres Projekts", form: "allein, dann kollegiale Beratung zu zweit", min: 28, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Steckbrief öffnet sich nach dem Projekt-Check (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Kollegiale Beratung: eine Frage, ein Tipp",
+    { id: "a6", nr: "6", kurz: "Ihr Steckbrief", phase: "Transfer", name: "Der Steckbrief Ihres Projekts", form: "allein, dann kollegiale Beratung zu zweit", min: 28, frei: "antwort", nach: "a5", schreib: true, fehlt: "Ihr Steckbrief öffnet sich nach dem Projekt-Check (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text", raum: "Kollegiale Beratung: eine Frage, ein Tipp",
       fertig: function () { return mehrfeldFertig("e8.steck"); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Planen Sie Ihr Praxisprojekt. Füllen Sie die Felder in Stichworten oder ganzen Sätzen. Die letzten beiden Felder dürfen Sie später ergänzen. Dokumentiert wird ohne Namen; Fotos von Kindern nur mit Zustimmung von Praxisstelle und Eltern. Stellen Sie danach Ihren Steckbrief einer anderen Person vor: Sie stellt eine Frage und gibt einen Tipp.")));
