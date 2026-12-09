@@ -1,45 +1,40 @@
-/* ===== Etappe 1 · Arbeitsblatt »Drei Formen – ein Ganzes« (Doppelstunde, 90 Minuten) – Fassung 5.1 =====
-   Neu am 09.12.2026 nach der ersten Erprobung: Herrschaft und Demokratie werden zuerst geklärt, die drei Formen
-   haben je eine Definition mit Ort und Leitfrage; beim Legen stehen die Definitionen über der Matte, die Verbindungen
-   sind gestrichen. Auftrag 4 fragt nicht mehr »Welche Form?«, sondern »Welche Prinzipien werden beachtet oder verletzt?«
-   und leitet daraus ab, welche Form in der Kita entscheidet. Auftrag 5 zeigt diese Ergebnisse über dem eigenen Satz.
-   Quellen: Arbeitsblätter DS 1, Impulsvortrag Teil I und III (Kap. 9–12). Status: Rückmeldungen sind Vorschläge;
-   die Kita-Fälle A–G sind ausgedacht. */
+/* ===== Etappe 1 · Arbeitsblatt »Drei Formen – ein Ganzes« (Doppelstunde, 90 Minuten) – Fassung 5.2 =====
+   Umbau am 09.12.2026 nach der Durchsicht durch die Lehrkraft:
+   Szene mit Zeichnung · kurze Wiederholung »Was gehört alles zur Demokratie?« mit Grundbestandteilen und Hypothese
+   »Wie sollen Kinder Demokratie lernen?« · Fachtext zu den drei Formen, erarbeitet wie in der Lesewerkstatt
+   (Stifte H · G · L · ?, Text zuklappen, Vergleichstabelle aus dem Kopf) · Legen zur Festigung · zurück zur Frage:
+   Welche Form soll die Kita anfassen? – erst selbst, dann Input »Demokratie am Esstisch« mit Dewey und Abgleich ·
+   Fälle A–G mit den Prinzipien (ohne Formfrage) · eigener Satz · Urteil (Schlussplädoyer) · Rückblick.
+   Kernbotschaft: Demokratie als Lebensform ist der zentrale Bestandteil der Demokratiebildung in der Kita.
+   Quellen: Arbeitsblätter DS 1, Impulsvortrag (Fachtag 29.04.2026). Zitate nach dem Vortrag, am Original zu prüfen.
+   Status: Rückmeldungen und Vorschläge der Lehrkraft; die Kita-Fälle A–G und die Zeichnung sind ausgedacht. */
 D.e1 = {
   these: "»Demokratie beginnt nicht im Bundestag. Sie beginnt in der Kita.«",
-  herrschaft: {
-    frage: "Die Fachkräfte legen fest, wann Mittagsruhe ist. Alle Kinder halten sich daran. Ist das Herrschaft?",
-    optionen: [
-      ["Ja: Erwachsene entscheiden verbindlich für die Kinder, und die Kinder folgen.", "zentral", "Genau. Herrschaft gibt es überall, wo einige verbindlich für andere entscheiden – auch in der Kita. Die Frage ist nicht, ob es sie gibt, sondern wie sie begründet und begrenzt wird."],
-      ["Nein: Herrschaft gibt es nur im Staat, mit Gesetzen, Gerichten und Polizei.", "kaum", "Naheliegend, weil man bei Herrschaft an Regierungen denkt. Herrschaft beginnt aber im Kleinen: Wer entscheidet verbindlich für andere – und die folgen?"],
-      ["Nur dann, wenn die Fachkräfte dabei Druck machen oder strafen.", "begruendbar", "Druck macht Herrschaft sichtbar. Sie ist aber auch da, wenn alle freundlich folgen. Entscheidend ist, wer verbindlich bestimmt."]]
-  },
   lesetext: [
     [["l1", "Demokratie ist mehr als das Kreuz auf dem Wahlzettel."], ["l2", "Und auch mehr als der Wille der Mehrheit."], ["l3", "Demokratie beruht auf der Vorstellung der Menschenwürde: Jeder Mensch hat unveräußerliche Rechte."]],
     [["l4", "Meist ist mit Demokratie eine Herrschaftsform gemeint, die auf Volkssouveränität und politischer Gleichheit gründet."], ["l5", "Volkssouveränität heißt: Die Herrschaft geht vom Volk aus, sie wird durch das Volk oder gewählte Vertreterinnen und Vertreter ausgeübt und zu seinem Nutzen eingesetzt."], ["l6", "Grundrechte und Rechtsstaat schützen den Einzelnen vor staatlicher Willkür."], ["l7", "Politische Gleichheit heißt: Alle Bürgerinnen und Bürger haben die gleichen Wahl- und Beteiligungsrechte – unabhängig von Geschlecht, Herkunft oder Konfession."]]
   ],
   leseLk: ["l2", "l3", "l6"],
   leseRueck: "Die Lehrkraft schlägt drei Stellen vor (gelb, mit Unterstrich): Satz 2 sagt es direkt. Satz 3 nennt den Grund – Rechte, die jedem Menschen zustehen. Satz 6 nennt das Mittel – Grundrechte und Rechtsstaat schützen auch den, der überstimmt wurde. Andere Stellen können ebenfalls passen, wenn Ihre Begründung trägt.",
-  formen: { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform" },
-  /* Je Form: Ort · Definition · Leitfrage · Merkmale (Stichworte nach Himmelmann) · Brücke zur Kita */
-  formDef: [
-    { f: "h", name: "Herrschaftsform", ort: "im Staat und seinen Einrichtungen",
-      def: "Demokratie als Herrschaftsform regelt, wie Macht vergeben, kontrolliert und begrenzt wird.",
-      frage: "Wer entscheidet – und wer begrenzt die Macht?",
-      merkmale: "Wahlen, Gewaltenteilung, Rechtsstaat, Grund- und Menschenrechte, Mehrheitsprinzip <b>und</b> Minderheitenschutz.",
-      kita: "Eine Kita ist kein Staat. Trotzdem gibt es Herrschaft: Wer darf was entscheiden? Welche Rechte der Kinder sind verbindlich? Gibt es einen Weg für Beschwerden? Feste Formen dafür sind Kinderkonferenz, Kita-Verfassung und Beschwerdeverfahren." },
-    { f: "g", name: "Gesellschaftsform", ort: "zwischen den Gruppen einer Gesellschaft",
-      def: "Demokratie als Gesellschaftsform heißt: Verschiedene Gruppen leben frei und friedlich nebeneinander, bringen ihre Interessen ein und tragen Streit fair aus.",
-      frage: "Haben alle Gruppen Platz – und eine Stimme?",
-      merkmale: "Vielfalt der Lebensweisen (Pluralismus), freie Medien und Öffentlichkeit, Vereine und Verbände, Engagement, friedlicher Streit zwischen Gruppen.",
-      kita: "In der Kita begegnen sich verschiedene Familienformen, Sprachen, Religionen und Lebenslagen. Erleben Kinder das als normal? Kommen alle vor – in Büchern, Liedern, Festen?" },
-    { f: "l", name: "Lebensform", ort: "im Alltag, von Mensch zu Mensch",
-      def: "Demokratie als Lebensform zeigt sich darin, wie Menschen im Alltag miteinander umgehen: ob sie einander achten, zuhören und beteiligen.",
-      frage: "Wie gehen wir hier und jetzt miteinander um?",
-      merkmale: "Zuhören, Würde achten, Toleranz, Fairness, Kompromisse aushandeln, Solidarität, Ungerechtigkeit widersprechen.",
-      kita: "Wird mir zugehört? Darf ich Nein sagen? Wird meine Beschwerde ernst genommen? Kinder erleben das beim Essen, beim Wickeln, im Morgenkreis, im Streit." }
+  /* Grundbestandteile: ja = gehört dazu (mit Fundstelle im Lesetext) · nein = gehört nicht dazu */
+  bestandteile: [
+    { id: "g1", name: "Menschenwürde – jeder Mensch hat unveräußerliche Rechte", ja: true, warum: "Satz 3: Darauf beruht Demokratie." },
+    { id: "g6", name: "ein Volk mit gemeinsamer Herkunft", ja: false, warum: "Satz 7 sagt das Gegenteil: gleiche Rechte – unabhängig von Herkunft. Demokratie meint die Bürgerinnen und Bürger mit gleichen Rechten, nicht eine Abstammung." },
+    { id: "g2", name: "Volkssouveränität – die Herrschaft geht vom Volk aus", ja: true, warum: "Satz 4 und 5: vom Volk, durch das Volk, zu seinem Nutzen." },
+    { id: "g3", name: "politische Gleichheit – gleiche Wahl- und Beteiligungsrechte", ja: true, warum: "Satz 4 und 7." },
+    { id: "g7", name: "eine starke Führung, die schnell und allein entscheidet", ja: false, warum: "Demokratie begrenzt Macht. Satz 6: Grundrechte und Rechtsstaat schützen vor Willkür – auch vor einer starken Führung." },
+    { id: "g4", name: "Grundrechte und Rechtsstaat – Schutz vor Willkür", ja: true, warum: "Satz 6." },
+    { id: "g5", name: "Mehrheit entscheidet – und schützt die Minderheit", ja: true, warum: "Satz 2 und 6: mehr als der Wille der Mehrheit; auch wer überstimmt wurde, behält seine Rechte." }
   ],
-  /* Legen: je Begriff der Schwerpunkt (kern) und Formen, zu denen er begründet auch passt (auch) */
+  hypo: {
+    frage: "Na ja – aber wie sollen Kinder Demokratie lernen?",
+    optionen: [
+      "A · Sie sollen früh erfahren, wie Demokratie funktioniert: wie der Bundestag gewählt wird und wer regiert.",
+      "B · Sie sollen Demokratie im Alltag erleben: mitreden, Nein sagen, Streit fair lösen, mitentscheiden.",
+      "C · Damit fangen wir besser erst in der Schule an – für Demokratie sind Kita-Kinder noch zu jung."]
+  },
+  formen: { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform" },
+  /* Legen (Auftrag 4): je Begriff der Schwerpunkt (kern) und Formen, zu denen er begründet auch passt (auch) */
   begriffe: [
     { id: "n1", name: "Gewaltenteilung", kern: "h", auch: "", grund: "Macht wird auf Parlament, Regierung und Gerichte verteilt, damit sie sich gegenseitig kontrollieren." },
     { id: "n2", name: "freie und gleiche Wahlen", kern: "h", auch: "", grund: "Mit Wahlen vergibt das Volk Macht auf Zeit – und kann sie wieder entziehen." },
@@ -54,14 +49,76 @@ D.e1 = {
     { id: "n11", name: "andere Meinungen aushalten (Toleranz)", kern: "l", auch: "g", grund: "Eine Haltung im Umgang miteinander. Sie trägt auch das Zusammenleben verschiedener Gruppen." },
     { id: "n12", name: "Diskriminierung widersprechen", kern: "l", auch: "g", grund: "Wer widerspricht, handelt im Alltag – im Gespräch, auf dem Spielplatz, im Team. Das schützt auch das Zusammenleben der Gruppen." }
   ],
-  /* Sechs Prinzipien aus der Sicht des Kindes (nach den Leitfragen der Lehrkraft, 09.12.2026) */
+  /* Je Form: Ort · Definition · Leitfrage · Merkmale (Stichworte nach Himmelmann) · Brücke zur Kita */
+  formDef: [
+    { f: "h", name: "Herrschaftsform", ort: "im Staat und seinen Einrichtungen",
+      def: "Demokratie als Herrschaftsform regelt, wie Macht vergeben, kontrolliert und begrenzt wird.",
+      frage: "Wer entscheidet – und wer begrenzt die Macht?",
+      merkmale: "Verfassung, Wahlen, Parlament, Gewaltenteilung, Rechtsstaat, Grund- und Menschenrechte, Mehrheitsprinzip <b>und</b> Minderheitenschutz.",
+      kita: "Eine Kita ist kein Staat. Im Kleinen begegnet Kindern diese Ebene, wenn in der Kinderkonferenz abgestimmt wird, ein Gruppenrat tagt oder es einen festen Weg für Beschwerden gibt." },
+    { f: "g", name: "Gesellschaftsform", ort: "zwischen den Gruppen einer Gesellschaft",
+      def: "Demokratie als Gesellschaftsform heißt: Verschiedene Gruppen leben frei und friedlich nebeneinander, bringen ihre Interessen ein und tragen Streit fair aus.",
+      frage: "Haben alle Gruppen Platz – und eine Stimme?",
+      merkmale: "Vielfalt der Lebensweisen (Pluralismus), freie Medien und Öffentlichkeit, Vereine und Verbände, Engagement, friedlicher Streit zwischen Gruppen.",
+      kita: "In der Kita begegnen sich verschiedene Familienformen, Sprachen, Religionen und Fähigkeiten. Erleben Kinder das als normal? Kommen alle vor – in Büchern, Liedern, Festen?" },
+    { f: "l", name: "Lebensform", ort: "im Alltag, von Mensch zu Mensch",
+      def: "Demokratie als Lebensform zeigt sich darin, wie Menschen im Alltag miteinander umgehen: ob sie einander achten, zuhören und beteiligen.",
+      frage: "Wie gehen wir hier und jetzt miteinander um?",
+      merkmale: "Zuhören, Würde achten, Toleranz, Fairness, Kompromisse aushandeln, Solidarität, Ungerechtigkeit widersprechen.",
+      kita: "Wird mir zugehört? Darf ich Nein sagen? Wird meine Beschwerde ernst genommen? Kinder erleben das beim Essen, beim Wickeln, im Morgenkreis, im Streit." }
+  ],
+  /* Fachtext (Auftrag 3): fünf Abschnitte, je ein Bildschirm, Überschrift als Frage. vor = Stift der Lehrkraft (h · g · l · leer) */
+  fachtext: [
+    { id: "A", frage: "Warum reicht der Staat als Antwort nicht?", saetze: [
+      ["a1", "Wer an Demokratie denkt, denkt meist an Wahlen, an den Bundestag und an Gesetze.", ""],
+      ["a2", "Das ist richtig – aber es ist nur ein Teil.", ""],
+      ["a3", "Der Politikdidaktiker Gerhard Himmelmann unterscheidet drei Ebenen, auf denen Demokratie gelebt wird: als Herrschaftsform, als Gesellschaftsform und als Lebensform.", ""],
+      ["a4", "Der Sozialphilosoph Oskar Negt bringt auf den Punkt, warum diese Unterscheidung wichtig ist: »Eine demokratisch verfasste Gesellschaft ist die einzige Gesellschaftsordnung, die gelernt werden muss, alle anderen Gesellschaftsordnungen bekommt man so.«", ""],
+      ["a5", "Demokratie fällt also nicht vom Himmel. Die Frage ist, wo und wie man sie lernt.", ""]] },
+    { id: "B", frage: "Was regelt Demokratie als Herrschaftsform?", saetze: [
+      ["b1", "Als Herrschaftsform ist Demokratie die politische Ordnung eines Staates.", "h"],
+      ["b2", "Sie regelt, wie Macht vergeben, kontrolliert und begrenzt wird: durch eine Verfassung, freie und gleiche Wahlen, ein Parlament und die Teilung der Gewalten in Gesetzgebung, Regierung und Gerichte.", "h"],
+      ["b3", "Grundrechte und Rechtsstaat schützen jeden Einzelnen vor staatlicher Willkür.", "h"],
+      ["b4", "Die Mehrheit entscheidet – aber sie darf nicht alles: Die Menschenwürde und die Grundsätze der Demokratie kann im Grundgesetz keine Mehrheit abschaffen (Art. 79 Abs. 3 GG).", "h"],
+      ["b5", "In der Kita begegnet Kindern diese Ebene im Kleinen, etwa wenn in einer Kinderkonferenz abgestimmt wird oder ein Gruppenrat tagt.", "h"]] },
+    { id: "C", frage: "Was meint Demokratie als Gesellschaftsform?", saetze: [
+      ["c1", "Als Gesellschaftsform richtet Demokratie den Blick auf das Zusammenleben vieler verschiedener Gruppen.", "g"],
+      ["c2", "In einer demokratischen Gesellschaft gibt es nicht die eine richtige Lebensweise, sondern viele: Meinungen, Religionen, Familienformen und Interessen haben nebeneinander Platz.", "g"],
+      ["c3", "Menschen schließen sich in Vereinen, Verbänden und Initiativen zusammen, freie Medien schaffen eine Öffentlichkeit, und Konflikte zwischen Gruppen werden friedlich ausgetragen.", "g"],
+      ["c4", "Fachleute nennen dieses gleichberechtigte Nebeneinander Pluralismus.", "g"],
+      ["c5", "In der Kita erleben Kinder diese Ebene, wenn Vielfalt normal ist – wenn verschiedene Familien, Sprachen, Religionen und Fähigkeiten selbstverständlich vorkommen.", "g"]] },
+    { id: "D", frage: "Was meint Demokratie als Lebensform?", saetze: [
+      ["d1", "Als Lebensform zeigt sich Demokratie im Alltag – dort, wo Menschen sich direkt begegnen.", "l"],
+      ["d2", "Hier geht es nicht um Gesetze oder Gremien, sondern darum, wie wir miteinander umgehen: ob wir einander zuhören, die Würde des anderen achten, fair streiten und Kompromisse aushandeln.", "l"],
+      ["d3", "Richter und Kolleginnen beschreiben Demokratie als eine »im Alltag verwurzelte, von Anerkennung, Kompromissbereitschaft und Toleranz getragene Lebensform«.", "l"],
+      ["d4", "Eine solche Lebensform muss von Kindesbeinen an erfahren und praktiziert werden.", "l"],
+      ["d5", "In der Kita geschieht das in jeder Essenssituation, in jedem Morgenkreis und in jedem Konflikt auf dem Außengelände.", "l"]] },
+    { id: "E", frage: "Wie hängen die drei Ebenen zusammen?", saetze: [
+      ["e1", "Die drei Formen sind keine getrennten Arten von Demokratie, sondern drei Ebenen derselben Demokratie.", ""],
+      ["e2", "Demokratische Einrichtungen brauchen eine demokratische Gesellschaft, die sie trägt.", ""],
+      ["e3", "Eine demokratische Gesellschaft braucht Menschen, die Verschiedenheit anerkennen.", ""],
+      ["e4", "Und demokratische Erfahrungen im Alltag brauchen verlässliche Rechte und Strukturen, damit sie nicht von der Laune Einzelner abhängen.", ""],
+      ["e5", "Wer Demokratie verstehen will, muss deshalb alle drei Ebenen im Blick haben.", ""]] }
+  ],
+  fachtextQuelle: "Fachtext für dieses Wahlfach, nach dem Impulsvortrag (Fachtag 29.04.2026), Teil I. Gerhard Himmelmann (2004; 2016); Negt (2010, S. 27); Richter u. a. (2016, S. 111); Hansen und Knauer (2015) – Zitate nach dem Vortrag, am Original noch zu prüfen. Art. 79 Abs. 3 GG am Gesetzestext geprüft (18.11.2026).",
+  stifte: [["h", "H", "Herrschaftsform"], ["g", "G", "Gesellschaftsform"], ["l", "L", "Lebensform"], ["u", "?", "unklar"]],
+  tabZeilen: [["frage", "Worum geht es? (Leitfrage)"], ["merkmale", "Woran erkennt man sie?"], ["kita", "Ein Beispiel aus der Kita"]],
+  /* Auftrag 5: Welche Form soll die Kita vor allem anfassen? */
+  form1: {
+    frage: "Welche Form sollte die Kita vor allem anfassen?",
+    optionen: [
+      ["Vor allem die Herrschaftsform: Kinder sollen früh Abstimmungen, Gremien und Regeln für alle kennenlernen.", "begruendbar", "Feste Formen wie Kinderkonferenz und Beschwerdeverfahren schützen Kinder vor den Launen Einzelner; Verfahren der Beteiligung und Beschwerde gehören sogar zur Betriebserlaubnis (§ 45 SGB VIII). Aber Dewey sagt: Demokratie ist mehr als eine Regierungsform. Eine Konferenz, in der Kinder nichts entscheiden, ist ein Deckmantel."],
+      ["Vor allem die Lebensform: Kinder sollen jeden Tag erleben, dass ihre Stimme zählt – beim Essen, Wickeln und Streiten.", "zentral", "Das ist Deweys Gedanke: Demokratie ist vor allem eine Form des Zusammenlebens – und sie wird durch Teilnahme gelernt, nicht durch Belehrung. In der Kita heißt das: am Esstisch, am Wickeltisch, im Streit. Feste Formen helfen, wenn sie gelebt werden."],
+      ["Vor allem die Gesellschaftsform: Kinder sollen erleben, dass verschiedene Familien, Sprachen und Religionen dazugehören.", "begruendbar", "Vielfalt als Normalität ist ein wichtiges Ziel. Ob sie anerkannt wird, zeigt sich aber im täglichen Umgang miteinander – beim Familienbaum, beim Auslachen, beim Essen. Damit landen Sie wieder bei der Lebensform."]]
+  },
+  /* Sechs Prinzipien aus der Sicht des Kindes (nach den Leitfragen der Lehrkraft, 09.12.2026) – mit Herkunft aus den Grundbestandteilen */
   prinzipien: [
-    { id: "p1", name: "Kinderrechte", frage: "Werden meine Rechte geachtet – auch mein Nein?" },
-    { id: "p2", name: "Partizipation", frage: "Darf ich mitentscheiden, wenn es mich betrifft?" },
-    { id: "p3", name: "Begründung", frage: "Werden Regeln und Verbote begründet?" },
-    { id: "p4", name: "Beschwerde", frage: "Darf ich mich beschweren – und passiert dann etwas?" },
-    { id: "p5", name: "Minderheitenschutz", frage: "Wird auf die geachtet, die wenige oder anders sind?" },
-    { id: "p6", name: "Verantwortung", frage: "Traut man mir zu, Verantwortung zu übernehmen?" }
+    { id: "p1", name: "Kinderrechte", frage: "Werden meine Rechte geachtet – auch mein Nein?", von: "Menschenwürde, Grundrechte" },
+    { id: "p2", name: "Partizipation", frage: "Darf ich mitentscheiden, wenn es mich betrifft?", von: "Volkssouveränität, Beteiligungsrechte" },
+    { id: "p3", name: "Begründung", frage: "Werden Regeln und Verbote begründet?", von: "Rechtsstaat – Schutz vor Willkür" },
+    { id: "p4", name: "Beschwerde", frage: "Darf ich mich beschweren – und passiert dann etwas?", von: "Rechtsstaat – Kontrolle der Macht" },
+    { id: "p5", name: "Minderheitenschutz", frage: "Wird auf die geachtet, die wenige oder anders sind?", von: "Mehrheit und Minderheitenschutz, politische Gleichheit" },
+    { id: "p6", name: "Verantwortung", frage: "Traut man mir zu, Verantwortung zu übernehmen?", von: "Lebensform – mitverantworten" }
   ],
   /* Fälle: art »struktur« = eine feste Form (Gremium, Teambeschluss) ist im Spiel · »alltag« = Alltagssituation.
      vor: Vorschlag je Prinzip – "v" verletzt · "b" beachtet – mit Begründung. */
@@ -96,36 +153,35 @@ D.e1 = {
       merke: "Keine Konferenz, keine Verfassung – und trotzdem erleben die Kinder hier jeden Tag Demokratie. Sie findet am Esstisch statt." }
   ],
   faelleZiel: 5,
-  form: {
-    frage: "Welche Form der Demokratie ist für die Kita entscheidend?",
-    optionen: [
-      ["Vor allem die Herrschaftsform: Ohne Kinderkonferenz, Kita-Verfassung und feste Verfahren bleibt Demokratie in der Kita Zufall.", "begruendbar", "Stimmt zum Teil: Feste Verfahren schützen Kinder vor den Launen einzelner Erwachsener, und Verfahren der Beteiligung und Beschwerde gehören zur Betriebserlaubnis (§ 45 SGB VIII). Aber Fall D zeigt: Eine Konferenz, die übergangen wird, ist ein Deckmantel. Und Fall G zeigt: Auch ohne Konferenz kann der Alltag demokratisch sein."],
-      ["Vor allem die Lebensform: Ob Kinder Demokratie erleben, entscheidet sich jeden Tag beim Essen, beim Wickeln und im Streit.", "zentral", "Ihre Fälle zeigen es: Die meisten Prinzipien wurden im Alltag beachtet oder verletzt – am Wickeltisch, am Mittagstisch, bei einer Beschwerde. Feste Verfahren helfen, wenn sie gelebt werden. Ersetzen können sie den Alltag nicht."],
-      ["Vor allem die Gesellschaftsform: In der Kita treffen verschiedene Familien, Sprachen und Religionen aufeinander, und alle sollen vorkommen.", "begruendbar", "Vielfalt ist in jeder Kita Alltag (Fälle B, E, F). Ob sie anerkannt wird, entscheidet sich aber im Umgang miteinander – am Familienbaum, beim Auslachen. Das führt zur Lebensform."]]
+  dewey: {
+    en: "»A democracy is more than a form of government; it is primarily a mode of associated living, of conjoint communicated experience.«",
+    de: "Demokratie ist mehr als eine Regierungsform; sie ist vor allem eine Form des Zusammenlebens, der gemeinsamen und miteinander geteilten Erfahrung.",
+    quelle: "John Dewey: Democracy and Education (1916), Kapitel 7. Deutsch sinngemäß übersetzt; im Vortrag nach der deutschen Ausgabe (Dewey 2011, S. 121) – Wortlaut der Übersetzung dort noch zu prüfen."
   }
 };
 
 blatt({
   id: "e1", etappe: 1, art: "doppelstunde", dauer: 90, titel: "Drei Formen – ein Ganzes",
   frage: "Was ist Demokratie – und wo beginnt sie?",
-  karte: "Sechs Aufträge · 90 Minuten · Herrschaft und Demokratie klären, zwölf Begriffe legen, sieben Kita-Fälle prüfen · am Ende steht Ihr eigener Satz, wann Demokratie in der Kita beginnt.",
-  darum: "Drei Kinder schauen von einer Windmühle auf ihren Ort – und erklären sich das Rathaus mit dem Kinderparlament ihrer Kita. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz: Demokratie beginnt in der Kita. Heute klären Sie, was Herrschaft und Demokratie sind und was die drei Formen der Demokratie unterscheidet. Dann prüfen Sie sieben Fälle aus Kitas: Welche demokratischen Prinzipien werden beachtet, welche verletzt? Daraus leiten Sie ab, welche Form in der Kita entscheidet.",
-  ziele: ["erklären, was Herrschaft ist und was Demokratie daraus macht,", "die drei Formen der Demokratie unterscheiden – Herrschaftsform, Gesellschaftsform, Lebensform,", "in Kita-Situationen erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden,", "begründen, warum Demokratie in der Kita vor allem im Alltag entschieden wird."],
-  hinweis: "Der Lesetext in Auftrag 2 liegt auch auf Papier bereit. Der Blick in die eigene Praxisstelle am Ende ist freiwillig und bleibt auf Ihrem Gerät – ohne Namen.",
+  karte: "Neun Aufträge · 90 Minuten · Grundbestandteile, Fachtext zu den drei Formen, Legen, Demokratie am Esstisch, sieben Kita-Fälle · am Ende Ihr Satz und Ihr Urteil.",
+  darum: "Drei Kinder schauen von einer Windmühle auf ihren Ort – und erklären sich das Rathaus mit dem Kinderparlament ihrer Kita. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz: Demokratie beginnt in der Kita. Heute wiederholen Sie, was alles zur Demokratie gehört, und erarbeiten aus einem Fachtext die drei Formen der Demokratie. Dann fragen Sie: Welche Demokratie sollen Kinder in der Kita lernen? Sieben Fälle aus Kitas helfen bei der Antwort.",
+  ziele: ["die Grundbestandteile der Demokratie nennen und am Text belegen,", "die drei Formen der Demokratie unterscheiden – Herrschaftsform, Gesellschaftsform, Lebensform,", "in Kita-Situationen erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden,", "begründet urteilen, warum Demokratiebildung in der Kita vor allem Lebensform ist."],
+  hinweis: "Der Lesetext in Auftrag 2 und der Fachtext in Auftrag 3 liegen auch auf Papier bereit. Der Blick in die eigene Praxisstelle am Ende ist freiwillig und bleibt auf Ihrem Gerät – ohne Namen.",
   spur: "e1.spur", spurAnfang: "Demokratie beginnt in der Kita, wenn …",
-  kann: ["Ich kann erklären, was Herrschaft ist und was Demokratie daraus macht.", "Ich kann die drei Formen der Demokratie unterscheiden.", "Ich kann in einer Kita-Situation erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden.", "Ich kann begründen, warum Demokratie in der Kita vor allem Lebensform ist."],
-  papier: "Digital ist der Kern dort, wo das Gerät verdeckt, aufdeckt und erklärt: die Szene vor der Festlegung, die Matte mit Rückmeldung, die Fälle mit dem Vorschlag und das Bild, das aus Ihren Fällen entsteht. Der Lesetext liegt auch auf Papier; den eigenen Satz schreiben die Lernenden auch von Hand (Schreibblatt).",
+  kann: ["Ich kann die Grundbestandteile der Demokratie nennen.", "Ich kann die drei Formen der Demokratie unterscheiden.", "Ich kann in einer Kita-Situation erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden.", "Ich kann begründen, warum Demokratie in der Kita vor allem Lebensform ist."],
+  papier: "Digital ist der Kern dort, wo das Gerät verdeckt, aufdeckt und erklärt: die Szene vor der Festlegung, die Stifte im Fachtext mit dem Vergleich danach, die Matte mit Rückmeldung, die Fälle mit dem Vorschlag und das Bild aus den Fällen. Lesetext und Fachtext liegen auch auf Papier; Satz und Urteil schreiben die Lernenden auch von Hand (Schreibblatt).",
   lk: [
-    ["Vor der Stunde", ["Lesetext (Arbeitsblatt 1 aus DS 1) als Kopie bereitlegen.", "Am Gerät vorne mit dem Passwort die Lehrkraftansicht öffnen: Alle Aufträge sind dann offen, und an jedem Auftrag steht oben eingeklappt der Erwartungshorizont."]],
-    ["Plenumsstellen", ["Nach Auftrag 1: Positionslinie 0–10, zwei bis drei Begründungen.", "Nach Auftrag 2: kurz klären – Herrschaft gibt es auch in der Kita. Die drei Leitfragen an die Tafel.", "Nach Auftrag 3: Eine Gruppe zeigt ihre Matte am Smartboard. Bei welcher Karte waren Sie sich uneinig?", "Auftrag 4: Das Bild aus den Fällen am Smartboard; dann die Frage nach der Form per Handzeichen. Kernsatz: Demokratie findet am Esstisch statt.", "Auftrag 5: Zwei oder drei Sätze vorlesen, dann den Vorschlag der Lehrkraft zeigen (Erwartungshorizont).", "Auftrag 6: Positionslinie noch einmal; Stimmkarte zählen."]],
-    ["Wenn die Zeit knapp wird", ["K1 · Auftrag 4: Paare teilen die Fälle – A bis D und D bis G; Fall D (die Kinderkonferenz) und G (der Mittagstisch) sollten alle haben (– 6 Min.). Fertig ist Auftrag 4 ab fünf verglichenen Fällen.", "K2 · Auftrag 3 ohne Zwischenstand: alle zwölf Karten legen, dann einmal vergleichen (– 3 Min.)."]],
-    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen.", "Herrschaft: sinngemäß nach Max Weber (1922). Demokratie: Wortherkunft aus dem Griechischen.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Merkmale der drei Formen: nach Himmelmann (2016, Demokratie-Lernen, DeGeDe), mit dem Text abgeglichen am 09.12.2026; Seitenangaben ungefähr. Im Vortrag nach Himmelmann (2004).", "Fälle A–F aus den Arbeitsblättern der ersten Stunde, Fall G ausgedacht. Die Vorschläge zu den Prinzipien und die Rückmeldungen: Vorschlag der Lehrkraft.", "§ 45 SGB VIII: wie in Etappe 3, am Gesetzestext geprüft (01.11.2026). Art. 2 UN-KRK (Diskriminierungsverbot): am Original noch zu prüfen."]]
+    ["Vor der Stunde", ["Lesetext und Fachtext als Kopie bereitlegen.", "Am Gerät vorne mit dem Passwort die Lehrkraftansicht öffnen: Alle Aufträge sind dann offen, und an jedem Auftrag steht oben eingeklappt der Erwartungshorizont."]],
+    ["Plenumsstellen", ["Nach Auftrag 1: Positionslinie 0–10, zwei bis drei Begründungen.", "Ende Auftrag 2: Handzeichen zur Hypothese (A · B · C) – das Klassenbild an die Tafel; es bleibt bis Auftrag 9 stehen.", "Auftrag 3: Den ersten Abschnitt des Fachtexts am Beamer vormachen – laut denkend mit den Stiften. Nach dem Vergleich die drei Leitfragen an die Tafel.", "Nach Auftrag 4: Bei welcher Karte waren Sie sich uneinig?", "Auftrag 5: nach dem Abgleich zwei Stimmen – wer hat seine Hypothese geändert, und warum?", "Auftrag 6: das Bild aus den Fällen am Smartboard.", "Auftrag 7 und 8: zwei Sätze, zwei Plädoyers vorlesen; danach den Vorschlag der Lehrkraft zeigen (Erwartungshorizont).", "Auftrag 9: Positionslinie noch einmal; Stimmkarte zählen."]],
+    ["Wenn die Zeit knapp wird", ["Das Blatt ist dicht. Es passt in 90 Minuten nur mit straffer Führung. Sonst über zwei Doppelstunden verteilen: Aufträge 1–4, dann 5–9.", "K1 · Auftrag 6: Paare teilen die Fälle – A bis D und D bis G; Fall D und G sollten alle haben. Fertig ist Auftrag 6 ab fünf verglichenen Fällen (– 6 Min.).", "K2 · Auftrag 4 ohne Zwischenstand: alle zwölf Karten legen, dann einmal vergleichen (– 3 Min.).", "K3 · Auftrag 8 als Hausaufgabe mit dem Schreibblatt (– 9 Min.)."]],
+    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen. Die Zeichnung ist ausgedacht.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Fachtext: für das Wahlfach geschrieben, nach dem Impulsvortrag, Teil I. Zitate (Negt 2010, Richter u. a. 2016) und Hansen/Knauer (2015) nach dem Vortrag, am Original zu prüfen. Merkmale der Formen nach Himmelmann (2016), abgeglichen am 09.12.2026.", "Input »Demokratie am Esstisch«: nach dem Impulsvortrag, Kapitel 2, 3, 11 und 12. Dewey (1916, Kap. 7) im englischen Wortlaut; deutsch sinngemäß. Erbsen-Szene nach Doll, Herrmann u. a. (2020), BilDe-Zitat und Kinderzitat nach dem Vortrag – am Original zu prüfen.", "Fälle A–F aus den Arbeitsblättern der ersten Stunde, Fall G ausgedacht. Vorschläge zu den Prinzipien und alle Rückmeldungen: Vorschlag der Lehrkraft.", "§ 45 SGB VIII wie in Etappe 3 am Gesetzestext geprüft (01.11.2026); Art. 79 Abs. 3 GG geprüft (18.11.2026); Art. 2 UN-KRK im Wortlaut der amtlichen Übersetzung abgeglichen (17.11.2026)."]]
   ],
   auftraege: [
-    { id: "a1", nr: "1", kurz: "Die Szene", phase: "Einstieg", name: "Drei Kinder am Fenster", form: "allein, dann Linie im Raum", min: 10, frei: "offen", prinzip: "Verdecken – erst festlegen, dann deuten", raum: "Positionslinie 0–10",
+    { id: "a1", nr: "1", kurz: "Die Szene", phase: "Einstieg", name: "Drei Kinder am Fenster", form: "allein, dann Linie im Raum", min: 7, frei: "offen", prinzip: "Verdecken – erst festlegen, dann deuten", raum: "Positionslinie 0–10",
       fertig: function () { return !!(S.w["e1.vor"] && S.w["e1.vor"].fest && S.w["e1.max"] && S.w["e1.max"].fest); },
       seite: function (box) {
         var e = D.etappen[0];
+        box.appendChild(szeneBild());
         box.appendChild(h("div", { class: "falltext" }, etikett(e.szene.status), e.szene.text.map(function (t) { return p(t, "falltext__text"); })));
         box.appendChild(p("Max erklärt das Rathaus mit dem, was er aus seiner Kita kennt. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz. Stimmt er?", "lauf"));
         box.appendChild(kasten("auftrag", null, p("Legen Sie sich fest, bevor wir darüber sprechen: Wie sehr stimmen Sie zu? Begründen Sie in einem Satz.")));
@@ -141,30 +197,42 @@ blatt({
         }
       } },
 
-    { id: "a2", nr: "2", kurz: "Klären", phase: "Erarbeitung", name: "Was ist überhaupt Demokratie?", form: "allein · Text auch auf Papier", min: 15, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Verdecken · Rückmelden – erst festlegen, dann der Vergleich", raum: "Die drei Leitfragen an die Tafel",
-      fertig: function () { return !!(S.w["e1.lese"] && S.w["e1.lese"].zu); },
-      seite: klaerenSeite },
+    { id: "a2", nr: "2", kurz: "Bestandteile", phase: "Einstieg", name: "Was gehört alles zur Demokratie?", form: "allein · Text auch auf Papier", min: 9, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Rückmelden – erst markieren, dann der Vergleich", raum: "Handzeichen zur Hypothese",
+      fertig: function () { return !!(S.w["e1.lese"] && S.w["e1.lese"].zu && S.w["e1.bestand"] && S.w["e1.bestand"].fest && S.w["e1.hypo"] && S.w["e1.hypo"].fest); },
+      seite: bestandteileSeite },
 
-    { id: "a3", nr: "3", kurz: "Legen", phase: "Erarbeitung", name: "Zwölf Begriffe legen", form: "zu zweit an einem Gerät", min: 15, frei: "ansage", gleich: "Sie legen zwölf Begriffe zu den drei Formen der Demokratie.", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Eine Gruppe zeigt ihre Matte am Smartboard",
+    { id: "a3", nr: "3", kurz: "Fachtext", breit: true, phase: "Erarbeitung", name: "Drei Formen der Demokratie – ein Fachtext", form: "allein · Text auch auf Papier", min: 18, frei: "ansage", gleich: "Sie lesen einen Fachtext und erarbeiten daraus die drei Formen der Demokratie.", prinzip: "Verdecken · Rückmelden – erst aus dem Kopf, dann der Vergleich", raum: "Erster Abschnitt am Beamer vorgemacht",
+      fertig: function () { return !!(S.w["e1.ft"] && S.w["e1.ft"].vgl); },
+      seite: fachtextSeite },
+
+    { id: "a4", nr: "4", kurz: "Legen", phase: "Sichern und üben", name: "Zwölf Begriffe legen", form: "zu zweit an einem Gerät", min: 8, frei: "antwort", nach: "a3", fehlt: "Das Legen öffnet sich, wenn Sie den Fachtext verglichen haben (Auftrag 3).", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Bei welcher Karte waren Sie sich uneinig?",
       fertig: function () { var w = S.w["e1.legen"]; return !!(w && w.geprueft && Object.keys(w.lage || {}).length >= D.e1.begriffe.length); },
       seite: legenSeite },
 
-    { id: "a4", nr: "4", kurz: "Kita-Fälle", breit: true, phase: "Sichern und üben", name: "Was zählt in der Kita?", form: "zu zweit · sieben kurze Fälle", min: 25, frei: "ansage", gleich: "Sie prüfen sieben Fälle aus Kitas: Welche demokratischen Prinzipien werden beachtet, welche verletzt? Daraus leiten Sie ab, welche Form in der Kita entscheidet.", prinzip: "Bündeln – aus sieben Fällen ein Bild", raum: "Das Bild aus den Fällen am Smartboard; Handzeichen zur Form",
-      fertig: function () { return faelleVerglichen() >= D.e1.faelleZiel && !!(S.w["e1.form"] && S.w["e1.form"].fest); },
+    { id: "a5", nr: "5", kurz: "Am Esstisch", phase: "Erarbeitung", name: "Welche Demokratie sollen Kinder lernen?", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie kommen auf Ihre Hypothese zurück: Welche Form soll die Kita anfassen? Danach ein Input mit John Dewey.", prinzip: "Verdecken – erst festlegen, dann der Input, dann der Abgleich", raum: "Wer hat seine Hypothese geändert?",
+      fertig: function () { return !!(S.w["e1.form1"] && S.w["e1.form1"].fest && S.w["e1.abgleich"] && S.w["e1.abgleich"].zu); },
+      seite: esstischSeite },
+
+    { id: "a6", nr: "6", kurz: "Kita-Fälle", breit: true, phase: "Sichern und üben", name: "Was zählt in der Kita?", form: "zu zweit · sieben kurze Fälle", min: 15, frei: "antwort", nach: "a5", fehlt: "Die Fälle öffnen sich nach dem Abgleich in Auftrag 5.", prinzip: "Bündeln – aus sieben Fällen ein Bild", raum: "Das Bild aus den Fällen am Smartboard",
+      fertig: function () { return faelleVerglichen() >= D.e1.faelleZiel; },
       seite: faelleSeite },
 
-    { id: "a5", nr: "5", kurz: "Ihr Satz", schreib: true, phase: "Übertragen und Ausblick", name: "Demokratie beginnt in der Kita, wenn …", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
+    { id: "a7", nr: "7", kurz: "Ihr Satz", schreib: true, phase: "Übertragen und Ausblick", name: "Demokratie beginnt in der Kita, wenn …", form: "allein, dann Plenum", min: 6, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
       fertig: function () { return !!(S.w["e1.spur"] && S.w["e1.spur"].zu); },
       seite: function (box) {
         box.appendChild(h("h2", { class: "abschnitt", text: "Was Ihre Fälle gezeigt haben" }));
         bildAusFaellen(box, { klein: true });
-        box.appendChild(kasten("auftrag", null, p("Was muss zusammenkommen, damit Demokratie in der Kita beginnt? Schreiben Sie Ihren eigenen Satz – so, dass er für <b>jedes Kind</b> stimmt. Nehmen Sie die Prinzipien aus Ihren Fällen auf und sagen Sie, welche Form dabei entscheidet. Ihr Satz geht in Ihre Lernspur.")));
+        box.appendChild(kasten("auftrag", null, p("Was muss zusammenkommen, damit Demokratie in der Kita beginnt? Schreiben Sie Ihren eigenen Satz – so, dass er für <b>jedes Kind</b> stimmt. Nehmen Sie die Prinzipien aus Ihren Fällen auf. Ihr Satz geht in Ihre Lernspur.")));
         produkt(box, "e1.spur", { label: "Demokratie beginnt in der Kita, wenn …", platz: "Demokratie beginnt in der Kita, wenn Kinder erleben, dass … Feste Formen wie … helfen dabei, aber …", min: 20, rows: 5,
-          kriterien: [["Grundlegend", "Der Satz nennt mindestens drei Prinzipien, die Kinder im Kita-Alltag wirklich erleben können."], ["Sicher", "Der Satz meint jedes Kind – auch die Wenigen, die Leisen und die Jüngsten."], ["Souverän", "Der Satz sagt, welche Form entscheidet, und ordnet feste Formen wie die Kinderkonferenz ein: als Hilfe, nicht als Ersatz für den Alltag."]],
+          kriterien: [["Grundlegend", "Der Satz nennt mindestens drei Prinzipien, die Kinder im Kita-Alltag wirklich erleben können."], ["Sicher", "Der Satz meint jedes Kind – auch die Wenigen, die Leisen und die Jüngsten."], ["Souverän", "Der Satz ordnet feste Formen wie die Kinderkonferenz ein: als Hilfe, nicht als Ersatz für den Alltag."]],
           danach: function () { return [p("Überarbeiten Sie Ihren Satz, wenn etwas fehlt. Er erscheint im Kompass unter »Ihr roter Faden durch das Jahr«."), kasten("raum", null, p("Zwei oder drei Sätze werden im Plenum vorgelesen. Danach zeigt Ihre Lehrkraft einen Vorschlag."))]; } });
       } },
 
-    { id: "a6", nr: "6", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick", form: "allein, dann Linie im Raum", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Rückblick öffnet sich, wenn Sie Ihren Satz verglichen haben (Auftrag 5).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+    { id: "a8", nr: "8", kurz: "Ihr Urteil", schreib: true, phase: "Übertragen und Ausblick", name: "Um welche Form geht es?", form: "allein, dann Plenum", min: 9, frei: "antwort", nach: "a7", fehlt: "Ihr Urteil öffnet sich, wenn Sie Ihren Satz verglichen haben (Auftrag 7).", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei Plädoyers vorlesen",
+      fertig: function () { return !!(S.w["e1.urteil"] && S.w["e1.urteil"].zu); },
+      seite: urteilSeite },
+
+    { id: "a9", nr: "9", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick", form: "allein, dann Linie im Raum", min: 5, frei: "antwort", nach: "a8", fehlt: "Der Rückblick öffnet sich nach Ihrem Urteil (Auftrag 8).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e1.nach"] && S.w["e1.nach"].fest); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Zurück zum Satz vom Anfang. Wo stehen Sie jetzt – und warum?")));
@@ -178,20 +246,350 @@ blatt({
           kasten("hinweis", "Praxisauftrag bis zur nächsten Stunde", p("Beobachten Sie eine Mahlzeit in Ihrer Praxisstelle und notieren Sie ohne Namen: Wer hat entschieden? Wurde ein Nein gehört? Wurde eine Regel begründet?"))));
         box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
         stimmkarte(box, "e1.stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
-        box.appendChild(feld("e1.rueck", { label: "Was hat beim Legen und bei den Fällen geholfen – was war zu viel? (freiwillig)", platz: "Geholfen hat … Zu viel war …", rows: 2 }));
+        box.appendChild(feld("e1.rueck", { label: "Was hat beim Fachtext, beim Legen und bei den Fällen geholfen – was war zu viel? (freiwillig)", platz: "Geholfen hat … Zu viel war …", rows: 2 }));
         ende(box);
       } },
 
-    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a6", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 6).", prinzip: "–", raum: "–",
+    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a9", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 9).", prinzip: "–", raum: "–",
       fertig: function () { return !!BS("e1").durch.aZ || !!(S.w["e1.zf"] && S.w["e1.zf"].gesehen); },
       seite: function (box) { W("e1.zf").gesehen = true; speichereBald(); zfE1(box); frisch(); } },
     { id: "aX", nr: "＋", kurz: "Extra", name: "Nachgefragt in Ihrer Praxisstelle", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
       seite: function (box) { extraSeite(box, "e1.extra", {
         auftrag: "Freiwillig – nur wenn Sie möchten. Fragen Sie in Ihrer Praxisstelle eine Fachkraft: »Wo erleben Kinder bei uns, dass sie mitbestimmen?« Notieren Sie die Antwort in Stichworten – ohne Namen von Kindern, Eltern oder Kolleginnen und Kollegen.",
-        felder: [["antwort", "Die Antwort in Stichworten", "Bei uns …"], ["form", "Ist das eher eine feste Form (Kinderkonferenz, Verfassung) oder Alltag? Welche Prinzipien aus Auftrag 4 zeigen sich darin?", "Eher …, weil … (Prinzipien: …)"], ["urteil", "Ein Satz: Hält Ihr Satz aus Auftrag 5 dieser Antwort stand?", "Mein Satz hält (nicht), weil …"]],
+        felder: [["antwort", "Die Antwort in Stichworten", "Bei uns …"], ["form", "Ist das eher eine feste Form (Kinderkonferenz, Verfassung) oder Alltag? Welche Prinzipien aus Auftrag 6 zeigen sich darin?", "Eher …, weil … (Prinzipien: …)"], ["urteil", "Ein Satz: Hält Ihr Urteil aus Auftrag 8 dieser Antwort stand?", "Mein Urteil hält (nicht), weil …"]],
         schluss: "Bringen Sie Ihre Notizen ins Gespräch mit. Das Extra zählt nicht zur Zeit und nicht zum Stand des Blatts." }); } }
   ]
 });
+
+/* ---------- Auftrag 1: Zeichnung zur Szene (ausgedacht, kein Foto) ---------- */
+function szeneBild() {
+  var s = sv("svg", { viewBox: "0 0 640 380", role: "img", "aria-label": "Zeichnung: Drei Kinder stehen, von hinten gesehen, am runden Fenster einer alten Windmühle. Draußen liegt ein kleiner Ort mit Dächern und Bäumen. Ein Kind zeigt auf das Rathaus mit Uhrturm und Fahne." });
+  function e(tag, a) { var x = sv(tag, a); s.appendChild(x); return x; }
+  var defs = sv("defs", {}); s.appendChild(defs);
+  var clip = sv("clipPath", { id: "szene-fenster" }); defs.appendChild(clip);
+  clip.appendChild(sv("path", { d: "M130 318 V150 A190 190 0 0 1 510 150 V318 Z" }));
+  e("rect", { x: 0, y: 0, width: 640, height: 380, fill: "#E2D5BE" });
+  for (var i = 0; i < 8; i++) e("line", { x1: 0, y1: 40 + i * 46, x2: 640, y2: 40 + i * 46, stroke: "#D3C3A7", "stroke-width": 3 });
+  var g = sv("g", { "clip-path": "url(#szene-fenster)" }); s.appendChild(g);
+  function a(tag, at) { var x = sv(tag, at); g.appendChild(x); return x; }
+  a("rect", { x: 120, y: 0, width: 400, height: 330, fill: "#C8DBDC" });
+  a("circle", { cx: 455, cy: 92, r: 22, fill: "#F3E7C4" });
+  a("path", { d: "M120 205 Q210 160 300 196 T520 188 V330 H120 Z", fill: "#9DBDBE" });
+  a("path", { d: "M120 236 Q240 214 330 232 T520 226 V330 H120 Z", fill: "#7FA69A" });
+  [[150, 258, 34], [196, 250, 30], [258, 262, 34], [470, 256, 32], [505, 246, 26]].forEach(function (b) { a("circle", { cx: b[0], cy: b[1], r: b[2], fill: "#4E7F6E" }); });
+  /* Häuser */
+  [[160, 262, 46, 34, "#E9DFC9", "#B5472F"], [218, 270, 40, 30, "#F5F2EA", "#8A5A0B"], [282, 266, 44, 34, "#E9DFC9", "#B5472F"], [450, 268, 42, 32, "#F5F2EA", "#8A5A0B"]].forEach(function (b) {
+    a("rect", { x: b[0], y: b[1], width: b[2], height: b[3], fill: b[4] });
+    a("path", { d: "M" + (b[0] - 5) + " " + b[1] + " L" + (b[0] + b[2] / 2) + " " + (b[1] - 22) + " L" + (b[0] + b[2] + 5) + " " + b[1] + " Z", fill: b[5] });
+    a("rect", { x: b[0] + b[2] / 2 - 6, y: b[1] + 12, width: 12, height: 12, fill: "#1B3A3F", opacity: .55 });
+  });
+  /* Rathaus mit Uhrturm und Fahne */
+  a("rect", { x: 352, y: 224, width: 86, height: 76, fill: "#F5F2EA" });
+  a("path", { d: "M346 224 L395 196 L444 224 Z", fill: "#1F6F74" });
+  a("rect", { x: 383, y: 150, width: 24, height: 56, fill: "#F5F2EA" });
+  a("path", { d: "M379 150 L395 124 L411 150 Z", fill: "#1F6F74" });
+  a("circle", { cx: 395, cy: 170, r: 8, fill: "#fff", stroke: "#1B3A3F", "stroke-width": 2 });
+  a("line", { x1: 395, y1: 170, x2: 395, y2: 165, stroke: "#1B3A3F", "stroke-width": 2 });
+  a("line", { x1: 395, y1: 124, x2: 395, y2: 100, stroke: "#1B3A3F", "stroke-width": 2 });
+  a("path", { d: "M395 100 H414 L409 106 L414 112 H395 Z", fill: "#B5472F" });
+  [362, 380, 398, 416].forEach(function (x) { a("rect", { x: x, y: 240, width: 12, height: 16, fill: "#1B3A3F", opacity: .55 }); });
+  a("rect", { x: 386, y: 272, width: 18, height: 28, fill: "#1B3A3F", opacity: .7 });
+  /* Fensterrahmen und Sprossen */
+  e("path", { d: "M130 318 V150 A190 190 0 0 1 510 150 V318", fill: "none", stroke: "#6B4E2E", "stroke-width": 16, "stroke-linejoin": "round" });
+  e("line", { x1: 320, y1: -40, x2: 320, y2: 318, stroke: "#6B4E2E", "stroke-width": 9, "clip-path": "url(#szene-fenster)" });
+  e("line", { x1: 130, y1: 190, x2: 510, y2: 190, stroke: "#6B4E2E", "stroke-width": 9 });
+  e("rect", { x: 104, y: 312, width: 432, height: 22, rx: 4, fill: "#8A6A44" });
+  /* drei Kinder von hinten */
+  function kind(x, haar, pulli, form) {
+    e("path", { d: "M" + (x - 52) + " 380 Q" + (x - 52) + " 322 " + x + " 318 Q" + (x + 52) + " 322 " + (x + 52) + " 380 Z", fill: pulli });
+    e("rect", { x: x - 11, y: 294, width: 22, height: 26, fill: "#E8BE98" });
+    e("circle", { cx: x, cy: 278, r: 31, fill: haar });
+    if (form === "zoepfe") { e("path", { d: "M" + (x - 30) + " 286 q-10 22 2 40", stroke: haar, "stroke-width": 11, fill: "none", "stroke-linecap": "round" }); e("path", { d: "M" + (x + 30) + " 286 q10 22 -2 40", stroke: haar, "stroke-width": 11, fill: "none", "stroke-linecap": "round" }); }
+    if (form === "locken") [[-24, -14], [0, -30], [24, -14], [-28, 8], [28, 8]].forEach(function (o) { e("circle", { cx: x + o[0], cy: 278 + o[1], r: 12, fill: haar }); });
+    if (form === "kurz") e("path", { d: "M" + (x - 24) + " 262 q24 -18 48 0", stroke: "#3B2A1C", "stroke-width": 4, fill: "none", opacity: .35 });
+  }
+  kind(236, "#3B2A1C", "#1F6F74", "kurz");
+  kind(330, "#B9814A", "#B5472F", "zoepfe");
+  kind(430, "#2A1E16", "#D99A2B", "locken");
+  /* Arm des ersten Kindes zeigt auf das Rathaus */
+  e("path", { d: "M264 334 Q266 284 292 244", stroke: "#1F6F74", "stroke-width": 20, fill: "none", "stroke-linecap": "round" });
+  e("circle", { cx: 295, cy: 239, r: 10, fill: "#E8BE98" });
+  e("line", { x1: 301, y1: 236, x2: 318, y2: 230, stroke: "#E8BE98", "stroke-width": 6, "stroke-linecap": "round" });
+  return h("figure", { class: "szene-bild" }, s, h("figcaption", { class: "meta", text: "Zeichnung zur Szene – ausgedacht." }));
+}
+
+/* ---------- Festlegen ohne Rückmeldung (Hypothese): die Rückmeldung kommt später ---------- */
+function hypothese(box, key, c) {
+  var w = W(key), name = "h-" + key.replace(/\./g, "-");
+  var opts = h("div", { class: "wahl__opt" });
+  c.optionen.forEach(function (o, i) {
+    var txtO = Array.isArray(o) ? o[0] : o;
+    var inp = h("input", { type: "radio", name: name, value: i, checked: w.i === i || null, disabled: w.fest || null });
+    inp.addEventListener("change", function () { if (w.fest) return; w.i = i; speichereBald(); pruefe(); });
+    opts.appendChild(h("label", { class: "option" }, inp, h("span", { text: txtO })));
+  });
+  box.appendChild(h("fieldset", { class: "wahl" }, h("legend", { text: c.frage }), opts));
+  var warum = feld(key + ".warum", { label: c.warumLabel || "Ein Satz, warum:", platz: c.platz || "Ich denke das, weil …", rows: 2, bei: pruefe, nurLesen: w.fest });
+  box.appendChild(warum);
+  var kn = knopf(c.knopf || "Festlegen", { art: "primaer", aus: true, klick: function () { w.fest = true; speichere(); zeige(true); } });
+  var hin = h("span", { class: "meta hinweis-zeile", text: c.hinweis || "Ihre Festlegung bleibt stehen. Sie prüfen sie später." });
+  var reihe = h("div", { class: "reihe" }, kn, hin); box.appendChild(reihe);
+  var nach = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(nach);
+  function pruefe() { kn.disabled = !(typeof w.i === "number" && txt(key + ".warum").trim().length >= 12); }
+  function zeige(neu) {
+    kn.hidden = true; hin.textContent = c.hinweis || "Ihre Festlegung bleibt stehen. Sie prüfen sie später."; reihe.insertBefore(stempel(neu), hin);
+    $$("input", opts).forEach(function (x) { x.disabled = true; }); $("textarea", warum).readOnly = true;
+    nach.textContent = ""; if (c.danach) haenge(nach, c.danach(neu));
+    if (neu) einblenden(nach, 220);
+    frisch();
+  }
+  pruefe(); if (w.fest) zeige(false);
+}
+function eigeneWahl(key, optionen) { var w = S.w[key]; if (!w || !w.fest || typeof w.i !== "number") return ""; var o = optionen[w.i]; return Array.isArray(o) ? o[0] : o; }
+
+/* ---------- Auftrag 2: Was gehört alles zur Demokratie? Lesen, Grundbestandteile, Hypothese ---------- */
+function bestandteileSeite(box) {
+  box.appendChild(kasten("wissen", "Zur Erinnerung", p("<b>Herrschaft</b> heißt: Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Das gibt es im Staat, im Betrieb, in der Familie und in der Kita."), p("<b>Demokratie</b> (griechisch <i>dēmos</i> = Volk, <i>kratein</i> = herrschen) ist eine Antwort auf die Frage nach der Herrschaft: Die Macht geht von allen aus, ist begrenzt und an Rechte gebunden."), p("Herrschaft sinngemäß nach Max Weber (1922).", "quelle")));
+  lesenTeil(box, function (ziel, neu) {
+    ziel.appendChild(h("h2", { class: "abschnitt", text: "Die Grundbestandteile" }));
+    bestandteileWahl(ziel);
+  });
+}
+function bestandteileWahl(box) {
+  var w = W("e1.bestand", { sel: [] }); w.sel = w.sel || [];
+  box.appendChild(kasten("auftrag", null, p("Was gehört zu den Grundbestandteilen der Demokratie? Tippen Sie alle an, die Sie im Text belegen können. Zwei gehören nicht dazu.")));
+  var liste = h("div", { class: "bestand", role: "group", "aria-label": "Grundbestandteile auswählen" });
+  var knoepfe = {};
+  D.e1.bestandteile.forEach(function (b) {
+    knoepfe[b.id] = knopf(b.name, { art: "chip", gedrueckt: String(w.sel.indexOf(b.id) >= 0), klick: function () {
+      if (w.fest) return; var i = w.sel.indexOf(b.id); if (i >= 0) w.sel.splice(i, 1); else w.sel.push(b.id);
+      knoepfe[b.id].setAttribute("aria-pressed", String(i < 0)); speichereBald(); pruefe(); } });
+    if (w.fest) knoepfe[b.id].disabled = true;
+    liste.appendChild(knoepfe[b.id]);
+  });
+  box.appendChild(liste);
+  var kn = knopf("Festlegen und vergleichen", { art: "primaer", aus: true, klick: function () { w.fest = true; speichere(); zeige(true); } });
+  var reihe = h("div", { class: "reihe" }, kn, h("span", { class: "meta hinweis-zeile", text: "Erst dann sehen Sie den Vorschlag." }));
+  box.appendChild(reihe);
+  var rueck = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(rueck);
+  var weiter = h("div", { class: "fluss" }); box.appendChild(weiter);
+  function pruefe() { kn.disabled = w.sel.length < 3; }
+  function zeige(neu) {
+    kn.hidden = true; $(".hinweis-zeile", reihe).remove(); reihe.appendChild(stempel(neu));
+    D.e1.bestandteile.forEach(function (b) { knoepfe[b.id].disabled = true; });
+    var richtig = D.e1.bestandteile.filter(function (b) { return (w.sel.indexOf(b.id) >= 0) === b.ja; }).length;
+    rueck.textContent = "";
+    rueck.appendChild(p(richtig + " von " + D.e1.bestandteile.length + " Entscheidungen wie im Vorschlag.", "meta"));
+    rueck.appendChild(h("ul", { class: "rm-liste" }, D.e1.bestandteile.map(function (b) {
+      var gewaehlt = w.sel.indexOf(b.id) >= 0;
+      var u = b.ja ? (gewaehlt ? "zentral" : "begruendbar") : (gewaehlt ? "kaum" : "zentral");
+      var kopf = b.name + (b.ja ? (gewaehlt ? "" : " – fehlt bei Ihnen") : (gewaehlt ? " – gehört nicht dazu" : " – richtig weggelassen"));
+      return h("li", {}, rm(u, b.warum, kopf));
+    })));
+    rueck.appendChild(kasten("sicherung", null, p("Demokratie beruht auf Menschenwürde, Volkssouveränität und politischer Gleichheit, auf Grundrechten und Rechtsstaat – und auf Mehrheit, die die Minderheit schützt.")));
+    if (neu) einblenden(rueck, 220);
+    hypoTeil();
+    frisch();
+  }
+  function hypoTeil() {
+    if (weiter.firstChild) return;
+    weiter.appendChild(h("h2", { class: "abschnitt", text: "Und die Kinder?" }));
+    weiter.appendChild(p("Wenn das Demokratie ist – wie sollen Kinder sie lernen? Sollen sie wissen, wie der Bundestag gewählt wird und wer Bundeskanzlerin oder Bundeskanzler ist? Oder sieht Demokratiebildung in der frühen Kindheit anders aus?", "lauf"));
+    weiter.appendChild(kasten("auftrag", null, p("Stellen Sie eine Hypothese auf: Wählen Sie A, B oder C und begründen Sie in einem Satz. Eine Rückmeldung gibt es jetzt noch nicht – Sie prüfen Ihre Hypothese in Auftrag 5 und 8.")));
+    hypothese(weiter, "e1.hypo", { frage: D.e1.hypo.frage, optionen: D.e1.hypo.optionen, warumLabel: "Meine Hypothese in einem Satz:", platz: "Demokratiebildung in der Kita sollte …, weil …",
+      danach: function () { return kasten("raum", null, p("Handzeichen: Wer hat A gewählt, wer B, wer C? Ihre Lehrkraft hält das Klassenbild an der Tafel fest.")); } });
+  }
+  pruefe(); if (w.fest) zeige(false);
+}
+
+/* ---------- Auftrag 3: Fachtext – Lesewerkstatt: Leseziel · Stifte · zuklappen · aus dem Kopf · vergleichen ---------- */
+function fachtextSeite(box) {
+  var w = W("e1.ft", { m: {} }); w.m = w.m || {};
+  var stift = w.stift || "h";
+  box.appendChild(kasten("auftrag", "Leseziel", p("Sie lesen, um die drei Formen der Demokratie zu unterscheiden. Am Ende füllen Sie eine Vergleichstabelle – <b>aus dem Kopf</b>, bei zugeklapptem Text."),
+    h("ol", { class: "leseschritte" }, ["<b>Lesen und markieren:</b> Wählen Sie einen Stift und tippen Sie auf die Sätze, die zu einer Form gehören. Unklares bekommt das Fragezeichen. Sätze, die zu keiner Form passen, lassen Sie frei.", "<b>Zuklappen:</b> Wenn Sie durch sind, klappen Sie den Text zu.", "<b>Aus dem Kopf:</b> Notieren Sie in der Tabelle Stichwörter und schätzen Sie ein, wie sicher Sie sind.", "<b>Vergleichen:</b> Erst dann sehen Sie den Vorschlag."].map(function (t) { return h("li", { html: t }); }))));
+  var bereich = h("div", { class: "fluss" }); box.appendChild(bereich);
+  var tabelle = h("div", { class: "fluss" }); box.appendChild(tabelle);
+  var vergleich = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(vergleich);
+  var saetze = {};
+  D.e1.fachtext.forEach(function (a) { a.saetze.forEach(function (s) { saetze[s[0]] = s; }); });
+  function stiftLeiste() {
+    var leiste = h("div", { class: "stifte", role: "group", "aria-label": "Stift wählen" }, h("span", { class: "stifte__wort", text: "Stift:" }));
+    D.e1.stifte.forEach(function (st) {
+      leiste.appendChild(h("button", { type: "button", class: "stift stift--" + st[0], "aria-pressed": String(stift === st[0]), "aria-label": "Stift " + st[2], on: { click: function () { stift = st[0]; w.stift = st[0]; speichereBald(); $$(".stift", leiste).forEach(function (b) { b.setAttribute("aria-pressed", String(b.classList.contains("stift--" + stift))); }); } } }, h("b", { text: st[1] }), h("span", { text: st[2] })));
+    });
+    return leiste;
+  }
+  function textBauen(mitVorschlag) {
+    var t = h("div", { class: "ft" });
+    D.e1.fachtext.forEach(function (a) {
+      var ab = h("section", { class: "ft__abschnitt" }, h("h3", { class: "ft__frage" }, h("span", { class: "ft__buchstabe", text: a.id }), document.createTextNode(a.frage)));
+      var pp = h("p", { class: "lesetext ft__text" });
+      a.saetze.forEach(function (s) {
+        var sp = h("span", { class: "satz", role: mitVorschlag ? null : "button", tabindex: mitVorschlag ? null : "0", "data-id": s[0], "data-stift": w.m[s[0]] || null, text: s[1] });
+        if (!mitVorschlag) {
+          var tipp = function () { if (w.m[s[0]] === stift) delete w.m[s[0]]; else w.m[s[0]] = stift; if (w.m[s[0]]) sp.setAttribute("data-stift", w.m[s[0]]); else sp.removeAttribute("data-stift"); sp.setAttribute("aria-label", s[1] + (w.m[s[0]] ? " – markiert: " + stiftName(w.m[s[0]]) : "")); speichereBald(); stand(); };
+          sp.addEventListener("click", tipp);
+          sp.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); tipp(); } });
+        } else if (s[2] || w.m[s[0]]) {
+          var vor = s[2] ? stiftName(s[2]).charAt(0) : "–", eig = w.m[s[0]] ? (w.m[s[0]] === "u" ? "?" : stiftName(w.m[s[0]]).charAt(0)) : "–";
+          sp.setAttribute("data-vor", vor === eig ? "✓ " + vor : "Vorschlag: " + vor);
+          if (vor === eig) sp.setAttribute("data-gleich", "");
+        }
+        pp.appendChild(sp); pp.appendChild(document.createTextNode(" "));
+      });
+      ab.appendChild(pp); t.appendChild(ab);
+    });
+    return t;
+  }
+  function stiftName(k) { return { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform", u: "unklar" }[k] || ""; }
+  var zahl, zuKn;
+  function stand() { var n = Object.keys(w.m).length; if (zahl) zahl.textContent = n + (n === 1 ? " Satz" : " Sätze") + " markiert" + (n < 6 ? " – ab 6 können Sie zuklappen." : "."); if (zuKn) zuKn.disabled = n < 6; }
+  function lesen() {
+    bereich.textContent = "";
+    var leiste = stiftLeiste();
+    bereich.appendChild(h("div", { class: "stifte-rahmen" }, leiste));
+    bereich.appendChild(textBauen(false));
+    bereich.appendChild(p(D.e1.fachtextQuelle, "quelle"));
+    bereich.appendChild(h("details", { class: "mehr" }, h("summary", { text: "Schwierige Wörter erklärt" }), h("dl", { class: "woerter" },
+      [["Politikdidaktiker", "jemand, der erforscht, wie man Politik lernt und lehrt"], ["Gewaltenteilung", "Gesetzgebung, Regierung und Gerichte sind getrennt und kontrollieren sich gegenseitig"], ["Willkür", "Entscheiden nach Laune, ohne Regel und ohne Begründung"], ["Pluralismus", "das gleichberechtigte Nebeneinander verschiedener Gruppen, Meinungen und Lebensweisen"], ["Zivilgesellschaft", "Vereine, Initiativen und Verbände, in denen sich Menschen freiwillig engagieren"]].map(function (x) { return h("div", {}, h("dt", { text: x[0] }), h("dd", { text: x[1] })); }))));
+    zahl = h("span", { class: "meta", "aria-live": "polite" });
+    zuKn = knopf("Text zuklappen und aus dem Kopf notieren", { art: "primaer", aus: true, klick: function () { w.zu = true; speichere(); zuklappen(true); } });
+    bereich.appendChild(h("div", { class: "reihe" }, zuKn, zahl));
+    stand();
+  }
+  function zuklappen(neu) {
+    bereich.textContent = "";
+    bereich.appendChild(kasten("hinweis", null, p("Der Text ist zugeklappt. Er öffnet sich wieder, wenn Sie verglichen haben – so merken Sie, was Sie wirklich verstanden haben.")));
+    tabelle.textContent = "";
+    tabelle.appendChild(h("h2", { class: "abschnitt", text: "Ihre Vergleichstabelle – aus dem Kopf" }));
+    var tab = h("table", { class: "vtab" }, h("caption", { class: "sr", text: "Vergleichstabelle der drei Formen" }),
+      h("thead", {}, h("tr", {}, h("td"), D.e1.formDef.map(function (f) { return h("th", { scope: "col", class: "vtab__kopf vtab__kopf--" + f.f, text: f.name }); }))),
+      h("tbody", {}, D.e1.tabZeilen.map(function (z) {
+        return h("tr", {}, h("th", { scope: "row", text: z[1] }), D.e1.formDef.map(function (f) {
+          var key = "e1.tab." + f.f + "." + z[0], id = "f-" + key.replace(/\./g, "-");
+          var ta = h("textarea", { id: id, rows: 3, "data-t": key, "aria-label": f.name + ": " + z[1], placeholder: "Stichwörter", readonly: w.vgl || null });
+          ta.value = txt(key);
+          ta.addEventListener("input", function () { setTxt(key, ta.value); pruefe(); });
+          return h("td", { "data-form": f.name }, ta);
+        }));
+      })));
+    tabelle.appendChild(h("div", { class: "tabelle-rahmen" }, tab));
+    var sw = W("e1.ft.sicher", {});
+    var sich = h("div", { class: "sicher", role: "group", "aria-label": "Wie sicher sind Sie?" }, h("span", { class: "sicher__frage", text: "Wie sicher sind Sie?" }));
+    ["sicher", "eher sicher", "unsicher"].forEach(function (s, j) {
+      sich.appendChild(knopf(s, { art: "klein", gedrueckt: String(sw.s === j), klick: function () { if (w.vgl) return; sw.s = j; speichereBald(); $$("button", sich).forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === j)); }); pruefe(); } }));
+    });
+    tabelle.appendChild(sich);
+    var vgKn = knopf("Mit dem Vorschlag vergleichen", { art: "primaer", aus: true, klick: function () { w.vgl = true; speichere(); vergleichen(true); } });
+    var hin = h("span", { class: "meta" });
+    tabelle.appendChild(h("div", { class: "reihe" }, vgKn, hin));
+    function pruefe() {
+      var n = 0; D.e1.formDef.forEach(function (f) { D.e1.tabZeilen.forEach(function (z) { if (txt("e1.tab." + f.f + "." + z[0]).trim().length >= 3) n++; }); });
+      vgKn.disabled = n < 5 || typeof sw.s !== "number";
+      hin.textContent = w.vgl ? "" : (n < 5 ? "Füllen Sie mindestens fünf Felder – bisher " + n + "." : (typeof sw.s !== "number" ? "Schätzen Sie noch ein, wie sicher Sie sind." : "Jetzt können Sie vergleichen."));
+      if (w.vgl) vgKn.hidden = true;
+    }
+    pruefe();
+    if (neu) { einblenden(tabelle, 220); var t0 = $("textarea", tabelle); if (t0) t0.focus({ preventScroll: true }); }
+    frisch();
+  }
+  function vergleichen(neu) {
+    $$("textarea", tabelle).forEach(function (t) { t.readOnly = true; });
+    vergleich.textContent = "";
+    vergleich.appendChild(h("h2", { class: "abschnitt", text: "Der Vorschlag" }));
+    vergleich.appendChild(formenKarten(false));
+    vergleich.appendChild(kasten("erklaerung", "So unterscheiden Sie die drei", liste([
+      "Geht es um <b>Macht und Regeln, die für alle gelten</b> – wer entscheidet, wer kontrolliert? → <b>Herrschaftsform</b>",
+      "Geht es darum, <b>wie Gruppen nebeneinander leben</b> – ob alle vorkommen und sich einbringen können? → <b>Gesellschaftsform</b>",
+      "Geht es darum, <b>wie Menschen sich im direkten Kontakt behandeln</b> – hier und jetzt? → <b>Lebensform</b>"]),
+      p("Es sind keine drei Arten von Demokratie, sondern drei Ebenen derselben Demokratie.")));
+    var gleich = 0, gesamt = 0;
+    Object.keys(saetze).forEach(function (id) { var s = saetze[id]; if (s[2]) { gesamt++; if (w.m[id] === s[2]) gleich++; } });
+    vergleich.appendChild(h("h3", { class: "abschnitt-klein", text: "Ihre Markierungen und der Vorschlag" }));
+    vergleich.appendChild(p(gleich + " von " + gesamt + " Sätzen, die der Vorschlag einer Form zuordnet, haben Sie genauso markiert. Abschnitt A und E verbinden die Formen – dort markiert der Vorschlag keinen Satz.", "meta"));
+    vergleich.appendChild(textBauen(true));
+    vergleich.appendChild(kasten("raum", null, p("Die drei Leitfragen kommen an die Tafel. Welche Form war für Sie am schwersten zu fassen – und warum?")));
+    bereich.textContent = "";
+    if (neu) einblenden(vergleich, 240);
+    frisch();
+  }
+  if (w.vgl) { zuklappen(false); vergleichen(false); }
+  else if (w.zu) zuklappen(false);
+  else lesen();
+}
+
+/* ---------- Auftrag 5: Welche Demokratie sollen Kinder lernen? Festlegen – Input am Esstisch – Abgleich mit Dewey ---------- */
+function esstischSeite(box) {
+  var hyp = eigeneWahl("e1.hypo", D.e1.hypo.optionen);
+  box.appendChild(kasten("hinweis", "Ihre Hypothese aus Auftrag 2", hyp ? p(esc(hyp)) : p("Noch keine Hypothese – oder auf einem anderen Gerät festgelegt. Sie können trotzdem weiterarbeiten."), txt("e1.hypo.warum") ? p("<i>" + esc(txt("e1.hypo.warum")) + "</i>") : null));
+  box.appendChild(kasten("auftrag", null, p("Sie kennen jetzt die drei Formen. Legen Sie sich fest, bevor Sie weiterlesen: Welche Form sollte die Kita vor allem anfassen? Beziehen Sie Ihre Hypothese mit ein.")));
+  var input = h("div", { class: "fluss" });
+  hypothese(box, "e1.form1", { frage: D.e1.form1.frage, optionen: D.e1.form1.optionen, warumLabel: "Ein Satz, warum – und passt das zu Ihrer Hypothese?", platz: "Ich wähle das, weil … Meine Hypothese …", hinweis: "Danach folgt ein Input – mit dem gleichen Sie ab.",
+    danach: function (neu) { setTimeout(function () { if (!input.firstChild) inputBauen(neu); }, 0); return null; } });
+  box.appendChild(input);
+  function inputBauen(neu) {
+    input.appendChild(h("h2", { class: "abschnitt", text: "Demokratie lernen Kinder am Esstisch" }));
+    var art = h("article", { class: "input-text" });
+    haenge(art, [
+      p("Kinder lernen in der Kita nicht, wie der Bundestag gewählt wird, wie viele Stimmen ein Mandat braucht oder wie ein Gesetz entsteht. Sie lernen Demokratie dort, wo sie leben: beim Frühstück, im Morgenkreis, beim Anziehen, im Sandkasten. Der amerikanische Philosoph und Pädagoge John Dewey hat diesen Gedanken vor über hundert Jahren formuliert:"),
+      h("blockquote", { class: "zitat" }, p(D.e1.dewey.en, "zitat__en"), p(D.e1.dewey.de), p(D.e1.dewey.quelle, "quelle")),
+      p("Demokratie wird nach Dewey nicht durch Belehrung, sondern durch Teilnahme gelernt. Selk und Jörke spitzen es zu: Kinder lernen Demokratie nur, wenn sie Demokratie selbst leben (sinngemäß nach Selk und Jörke 2012, wie im Vortrag zitiert)."),
+      h("h3", { class: "abschnitt-klein", text: "»Erbsen esse ich nicht!«" }),
+      p("Anna, vier Jahre alt, sieht auf ihren Teller und ruft: »Erbsen esse ich nicht!« Drei Fachkräfte, drei Reaktionen. Die erste überhört es: »Iss erstmal, probieren musst du alles.« – Anna lernt: Meine Stimme zählt nicht. Die zweite bestimmt: »Du isst, was auf den Tisch kommt. Basta.« – Anna lernt: Widerspruch ist Aufmüpfigkeit. Die dritte fragt nach: »Oh, du magst keine Erbsen? Magst du sie gar nicht oder heute nicht?« – Anna lernt: Ich werde ernst genommen. Dasselbe Kind, derselbe Tisch – drei verschiedene Erfahrungen mit Demokratie. Das ist keine Methodenfrage, sondern eine Haltungsfrage."),
+      p("Szene nach Doll, Herrmann u. a. (2020, S. 25 f.), wie im Impulsvortrag erzählt – Fundstelle noch zu prüfen.", "quelle"),
+      h("h3", { class: "abschnitt-klein", text: "»Wer wickelt mich?«" }),
+      p("In manchen Krippen dürfen Kinder entscheiden, wer sie wickelt. Das klingt klein. Für ein zweijähriges Kind ist es eine grundlegende Erfahrung: Ich bestimme über meinen eigenen Körper mit. Und wenn es »Nein« sagt, wird das Nein gehört – auch wenn die Windel am Ende gewechselt werden muss."),
+      h("h3", { class: "abschnitt-klein", text: "Und die Kinderkonferenz?" }),
+      p("Feste Formen wie Kinderkonferenz, Kita-Verfassung und Beschwerdeverfahren sind wichtig: Sie schützen Kinder vor den Launen einzelner Erwachsener. Verfahren der Beteiligung und der Beschwerde gehören sogar zur Betriebserlaubnis jeder Kita (§ 45 SGB VIII). Aber eine große Kinderkonferenz, in der Kinder nichts wirklich entscheiden dürfen, ist ein Deckmantel. Der Vortrag fasst es so: Formelle Beteiligung ohne Alltagshaltung wird zur Fassade – Alltag ohne verlässliche Regeln wird zur Willkür. Die BilDe-Studie warnt: »Alleinig die Tatsache, diese strukturell zu verankern, ist kein Garant für Beteiligungserfahrungen von Kindern.«"),
+      p("BilDe-Studie (Nentwig-Gesemann u. a. 2024, S. 134), wie im Vortrag zitiert – am Original noch zu prüfen.", "quelle"),
+      h("p", { class: "kernsatz", text: "»In unserer Kita darf man alles sagen. Auch Nein.«" }),
+      p("Kinderzitat aus dem BilDe-Projekt, nach dem Impulsvortrag – am Original noch zu prüfen.", "quelle")]);
+    input.appendChild(art);
+    abgleich(input, neu);
+    if (neu) einblenden(input, 240);
+    frisch();
+  }
+  function abgleich(ziel, neu) {
+    var w = W("e1.abgleich");
+    ziel.appendChild(kasten("auftrag", "Abgleich", p("Vergleichen Sie Ihre Hypothese und Ihre Wahl eben mit Dewey und dem Input: Was bestätigt sich? Was korrigieren Sie?")));
+    var hin = h("span", { class: "meta" });
+    var kn = knopf("Mit dem Vorschlag vergleichen", { art: "primaer", aus: true, klick: function () { w.zu = true; speichere(); zeige(true); } });
+    ziel.appendChild(feld("e1.abgleich", { label: "Mein Abgleich:", platz: "Meine Hypothese bestätigt sich / ändert sich, weil Dewey … Am Esstisch heißt das …", rows: 3, zaehl: true, bei: pruefe, nurLesen: w.zu }));
+    ziel.appendChild(h("div", { class: "reihe" }, kn, hin));
+    var rueck = h("div", { class: "fluss", "aria-live": "polite" }); ziel.appendChild(rueck);
+    function pruefe() { var n = woerter(txt("e1.abgleich")); kn.disabled = n < 12; hin.textContent = w.zu ? "" : (n < 12 ? "Schreiben Sie mindestens 12 Wörter – bisher " + n + "." : "Jetzt können Sie vergleichen."); }
+    function zeige(neu2) {
+      kn.hidden = true; hin.textContent = ""; var ta = $("textarea[data-t='e1.abgleich']", ziel); if (ta) ta.readOnly = true;
+      var f = S.w["e1.form1"] || {}, o = D.e1.form1.optionen[f.i];
+      rueck.textContent = "";
+      if (o) {
+        rueck.appendChild(rm(o[1], o[2], "Ihre Wahl"));
+        rueck.appendChild(h("details", { class: "mehr" }, h("summary", { text: "Und die anderen Antworten?" }), h("ul", {}, D.e1.form1.optionen.map(function (x, j) { return j === f.i ? null : h("li", {}, h("b", { text: x[0] + " – " + D.urteilKurz[x[1]] + ". " }), document.createTextNode(x[2])); }))));
+      }
+      rueck.appendChild(kasten("sicherung", null, p("Demokratie als <b>Lebensform</b> ist der zentrale Bestandteil der Demokratiebildung in der Kita. Sie muss erfahrbar sein – am Esstisch, am Wickeltisch, im Streit."), p("Feste Formen helfen, wenn sie gelebt werden. Ein Deckmantel ersetzt den Alltag nicht.")));
+      rueck.appendChild(kasten("raum", null, p("Wer hat seine Hypothese aus Auftrag 2 geändert – und warum? Zwei Stimmen.")));
+      if (neu2) einblenden(rueck, 220);
+      frisch();
+    }
+    pruefe(); if (w.zu) zeige(false);
+  }
+}
+
+/* ---------- Auftrag 8: Ihr Urteil – Schlussplädoyer ---------- */
+function urteilSeite(box) {
+  var hyp = eigeneWahl("e1.hypo", D.e1.hypo.optionen), f1 = eigeneWahl("e1.form1", D.e1.form1.optionen);
+  var bisher = kasten("hinweis", "Was Sie bisher gesagt haben", h("dl", { class: "bisher" },
+    h("div", {}, h("dt", { text: "Ihre Hypothese (Auftrag 2)" }), h("dd", { text: hyp || "noch offen" })),
+    h("div", {}, h("dt", { text: "Ihre Wahl (Auftrag 5)" }), h("dd", { text: f1 || "noch offen" })),
+    h("div", {}, h("dt", { text: "Ihr Satz (Auftrag 7)" }), h("dd", { text: txt("e1.spur") || "noch offen" }))));
+  bisher.classList.add("sb-weg"); box.appendChild(bisher);
+  box.appendChild(h("blockquote", { class: "zitat zitat--klein" }, p(D.e1.dewey.de), p("John Dewey (1916), sinngemäß übersetzt.", "quelle")));
+  box.appendChild(kasten("auftrag", "Ihr Schlussplädoyer", p("Beurteilen Sie: Um welche Form der Demokratie geht es in der Demokratiebildung der Kita letztlich – Herrschafts-, Gesellschafts- oder Lebensform?"), liste(["Begründen Sie mit mindestens <b>zwei konkreten Beispielen</b> aus den Fällen oder dem Input.", "Grenzen Sie ab: Was gehört <b>nicht</b> in die Kita – und warum?", "Ordnen Sie die festen Formen ein und beziehen Sie sich auf Dewey."])));
+  produkt(box, "e1.urteil", { label: "Mein Urteil:", platz: "In der Kita geht es vor allem um … Das zeigt zum Beispiel … Es geht nicht darum, … Feste Formen wie … Mit Dewey gesagt: …", min: 40, rows: 8,
+    kriterien: [["Grundlegend", "Ihr Urteil nennt eine Form und begründet sie mit zwei konkreten Beispielen aus dem Kita-Alltag."], ["Sicher", "Sie grenzen ab: Kinder lernen in der Kita nicht das föderale System, Mandate oder wie Gesetze entstehen – sie erleben Demokratie."], ["Souverän", "Sie ordnen feste Formen ein (Kinderkonferenz, Beschwerdeverfahren: Hilfe und Pflicht, kein Selbstzweck) und stützen sich auf Dewey oder den Fachtext."]],
+    danach: function () { return [kasten("sicherung", null, p("Demokratiebildung in der Kita ist vor allem Demokratie als Lebensform: erfahrbar, im Alltag, für jedes Kind. Kinder lernen sie, indem sie sie leben.")), kasten("raum", null, p("Zwei Plädoyers werden vorgelesen. Passt das Klassenbild der Hypothesen an der Tafel noch?"))]; } });
+}
 
 /* ---------- Die drei Formen: als Karten (Auftrag 2) oder als schmale Leiste (Auftrag 3) ---------- */
 function formenKarten(kompakt) {
@@ -206,29 +604,9 @@ function formenKarten(kompakt) {
   }));
 }
 
-/* ---------- Auftrag 2: Herrschaft klären, Demokratie klären, lesen und markieren, dann die drei Formen ---------- */
-function klaerenSeite(box) {
-  box.appendChild(kasten("wissen", "Herrschaft", p("<b>Herrschaft</b> heißt: Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Herrschaft gibt es überall, wo Menschen zusammenleben: im Staat, im Betrieb, in der Familie, in der Kita."), p("Sinngemäß nach Max Weber (1922).", "quelle")));
-  box.appendChild(kasten("auftrag", null, p("Prüfen Sie die Definition an einem Beispiel. Legen Sie sich fest und begründen Sie in einem Satz.")));
-  var weiter = h("div", { class: "fluss" });
-  wahl(box, "e1.herrschaft", { frage: D.e1.herrschaft.frage, optionen: D.e1.herrschaft.optionen, danach: function (neu) {
-    setTimeout(function () { if (!weiter.firstChild) lesen(weiter, neu); }, 0);
-    return null;
-  } });
-  box.appendChild(weiter);
-  /* alter Stand: wer schon gelesen hat, sieht den Text auch ohne die neue Festlegung */
-  if (!(S.w["e1.herrschaft"] && S.w["e1.herrschaft"].fest) && S.w["e1.lese"] && S.w["e1.lese"].zu) lesen(weiter, false);
-
-  function lesen(ziel, neu) {
-    ziel.appendChild(kasten("wissen", "Demokratie", p("<b>Demokratie</b> kommt aus dem Griechischen: <i>dēmos</i> = Volk, <i>kratein</i> = herrschen. Demokratie ist eine Antwort auf die Frage nach der Herrschaft: Die Macht geht von allen aus. Sie wird auf Zeit vergeben, ist an Rechte gebunden und lässt sich kontrollieren – und sie schützt auch die, die überstimmt wurden.")));
-    lesenTeil(ziel);
-    if (neu) einblenden(ziel, 240);
-    frisch();
-  }
-}
-function lesenTeil(box) {
+function lesenTeil(box, nachLesen) {
   var w = W("e1.lese", { sel: [] }); w.sel = w.sel || [];
-  box.appendChild(kasten("auftrag", null, p("Lesen Sie den Text. Tippen Sie dann auf zwei oder drei Sätze, die zeigen: <b>Demokratie ist mehr als die Mehrheit.</b> Schreiben Sie in einem Satz auf, warum Sie diese Stellen gewählt haben.")));
+  box.appendChild(kasten("auftrag", null, p("Lesen Sie den Text. Tippen Sie dann auf zwei oder drei Sätze, die zeigen: <b>Demokratie ist mehr als der Wille der Mehrheit.</b> Schreiben Sie in einem Satz auf, warum Sie diese Stellen gewählt haben.")));
   var text = h("div", { class: "lesetext", "aria-label": "Lesetext mit antippbaren Sätzen" });
   D.e1.lesetext.forEach(function (absatz) {
     var pp = h("p");
@@ -265,22 +643,14 @@ function lesenTeil(box) {
     var gleich = w.sel.filter(function (id) { return D.e1.leseLk.indexOf(id) >= 0; }).length;
     rueck.textContent = "";
     rueck.appendChild(kasten("erklaerung", "Der Vorschlag der Lehrkraft", p(D.e1.leseRueck), p(gleich + " Ihrer " + w.sel.length + " Stellen decken sich mit dem Vorschlag. Welche Stelle würden Sie jetzt noch dazunehmen – oder verteidigen?")));
-    rueck.appendChild(h("h2", { class: "abschnitt", text: "Drei Formen – ein Ganzes" }));
-    rueck.appendChild(p("Der Lesetext beschreibt vor allem die Demokratie im Staat. Der Politikdidaktiker Gerhard Himmelmann sieht Demokratie auf drei Ebenen: im Staat, zwischen den Gruppen der Gesellschaft und im Alltag zwischen Menschen. Jede Ebene hat ihre eigene Leitfrage.", "lauf"));
-    rueck.appendChild(formenKarten(false));
-    rueck.appendChild(kasten("erklaerung", "So unterscheiden Sie die drei", liste([
-      "Geht es um <b>Macht und Regeln, die für alle gelten</b> – wer entscheidet, wer kontrolliert? → <b>Herrschaftsform</b>",
-      "Geht es darum, <b>wie Gruppen nebeneinander leben</b> – ob alle vorkommen und sich einbringen können? → <b>Gesellschaftsform</b>",
-      "Geht es darum, <b>wie Menschen sich im direkten Kontakt behandeln</b> – hier und jetzt? → <b>Lebensform</b>"]),
-      p("Es sind keine drei Arten von Demokratie, sondern drei Ebenen derselben Demokratie. Demokratische Einrichtungen brauchen eine demokratische Gesellschaft. Eine demokratische Gesellschaft braucht Menschen, die Verschiedenheit anerkennen. Und demokratischer Alltag braucht verlässliche Rechte.")));
-    rueck.appendChild(p("Nach Gerhard Himmelmann (2004; 2016). Kita-Beispiele nach Hansen und Knauer (2015), wie im Impulsvortrag wiedergegeben – Fundstellen noch zu prüfen.", "quelle"));
+    if (nachLesen && !rueck.dataset.weiter) { rueck.dataset.weiter = "1"; var w2 = h("div", { class: "fluss" }); rueck.appendChild(w2); nachLesen(w2, neu); }
     if (neu) einblenden(rueck, 240);
     pruefe(); frisch();
   }
   pruefe(); if (w.zu) zeige(false);
 }
 
-/* ---------- Auftrag 3: Zwölf Begriffe legen – die Definitionen stehen darüber ---------- */
+/* ---------- Auftrag 4: Zwölf Begriffe legen – die Definitionen stehen darüber ---------- */
 function legenSeite(box) {
   var w = W("e1.legen", { lage: {} }); w.lage = w.lage || {};
   var B = {}; D.e1.begriffe.forEach(function (b) { B[b.id] = b; });
@@ -406,15 +776,17 @@ function prinzipMarken(box, w, opt) {
 function markZahl(w) { return Object.keys((w && w.m) || {}).length; }
 function faelleVerglichen() { return D.e1.faelle.filter(function (f) { var w = S.w["e1.f." + f.id]; return w && w.zu; }).length; }
 
-/* ---------- Auftrag 4: sieben Fälle → Prinzipien → welche Form entscheidet ---------- */
+/* ---------- Auftrag 6: sieben Fälle → Prinzipien (ohne Formfrage) → Bild aus den Fällen ---------- */
 function faelleSeite(box) {
-  box.appendChild(p("Demokratie hat Grundsätze – Prinzipien. Ob sie in einer Kita gelten, sehen Sie nicht im Konzept, sondern in Situationen. Prüfen Sie sieben kurze Fälle.", "lauf"));
-  box.appendChild(kasten("auftrag", null, p("Wählen Sie links einen Fall. Markieren Sie für jedes Prinzip, das berührt ist: <b>beachtet</b> oder <b>verletzt</b>. Nicht jedes Prinzip kommt in jedem Fall vor. Vergleichen Sie dann mit dem Vorschlag."), p("<b>Fertig sind Sie mit mindestens fünf Fällen und der Frage unten.</b> Fall D und Fall G sollten dabei sein.")));
-  box.appendChild(h("details", { class: "mehr" }, h("summary", { text: "Die sechs Prinzipien – aus der Sicht des Kindes" }), h("ul", { class: "pm-liste" }, D.e1.prinzipien.map(function (pr) { return h("li", {}, h("b", { text: pr.name + ": " }), document.createTextNode(pr.frage)); }))));
+  box.appendChild(p("Aus den Grundbestandteilen der Demokratie werden in der Kita Fragen des Kindes. Ob sie gelten, sehen Sie nicht im Konzept, sondern in Situationen.", "lauf"));
+  box.appendChild(h("div", { class: "tabelle-rahmen" }, h("table", { class: "zf-pruef bruecke" }, h("caption", { class: "sr", text: "Von den Grundbestandteilen zu den Prinzipien in der Kita" }),
+    h("thead", {}, h("tr", {}, ["Grundbestandteil (Auftrag 2)", "Prinzip in der Kita", "Die Frage des Kindes"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
+    h("tbody", {}, D.e1.prinzipien.map(function (pr) { return h("tr", {}, h("td", { text: pr.von }), h("th", { scope: "row", text: pr.name }), h("td", { text: pr.frage })); })))));
+  box.appendChild(kasten("auftrag", null, p("Wählen Sie links einen Fall. Markieren Sie für jedes Prinzip, das berührt ist: <b>beachtet</b> oder <b>verletzt</b>. Nicht jedes Prinzip kommt in jedem Fall vor. Vergleichen Sie dann mit dem Vorschlag."), p("<b>Fertig sind Sie mit mindestens fünf Fällen.</b> Fall D und Fall G sollten dabei sein.")));
   var standZeile = h("p", { class: "meta rund-stand", "aria-live": "polite" });
   box.appendChild(standZeile);
   var nachher = h("div", { class: "fluss" });
-  var wk = wahlKarte(box, "e1.f.runde", D.e1.faelle.map(function (f) {
+  wahlKarte(box, "e1.f.runde", D.e1.faelle.map(function (f) {
     return { id: f.id, nr: f.id, titel: f.titel, unter: f.ort,
       stand: function () { var w = S.w["e1.f." + f.id]; return w && w.zu ? "verglichen" : ""; },
       bau: function (karte, frischListe) { fallKarte(karte, f, function () { frischListe(); standText(); zeigeNachher(true); frisch(); }); } };
@@ -426,19 +798,8 @@ function faelleSeite(box) {
     if (nachher.firstChild) { var alt = $(".pmx-rahmen", nachher); if (alt) { var neuB = h("div"); bildAusFaellen(neuB, {}); alt.replaceWith(neuB.firstChild); } return; }
     nachher.appendChild(h("h2", { class: "abschnitt", text: "Ihr Bild aus den Fällen" }));
     bildAusFaellen(nachher, {});
-    nachher.appendChild(kasten("auftrag", null, p("Schauen Sie auf Ihr Bild: In welchen Situationen wurden die Prinzipien beachtet oder verletzt – in festen Formen oder im Alltag? Beantworten Sie dann die Frage.")));
-    wahl(nachher, "e1.form", { frage: D.e1.form.frage, optionen: D.e1.form.optionen, warumLabel: "Ein Satz, warum – mit einem Fall als Beleg:", platz: "Ich wähle das, weil Fall … zeigt, dass …", danach: function () {
-      return [kasten("sicherung", null,
-        p("Demokratie in der Kita ist vor allem <b>Lebensform</b>: Sie wird am Esstisch, beim Wickeln und im Streit gelernt."),
-        p("Kinderkonferenz, Kita-Verfassung und Beschwerdeverfahren sichern sie ab – gegen die Launen der Erwachsenen. Ohne gelebten Alltag werden sie zum Deckmantel."),
-        p("Die Prinzipien selbst stammen aus der Herrschaftsform: Rechte, Beteiligung, Begründung, Beschwerde, Minderheitenschutz. Ob sie gelten, entscheidet sich aber im Alltag.")),
-        kasten("erklaerung", "Feste Formen und Alltag brauchen einander", liste([
-          "<b>Formell ohne informell ist Fassade:</b> ein Kinderrat, der einmal im Monat tagt, während im Alltag die Erwachsenen entscheiden.",
-          "<b>Informell ohne formell wird Willkür:</b> heute darf ich, morgen nicht – je nach Fachkraft.",
-          "Darum verlangt das Gesetz Verfahren der Beteiligung und der Beschwerde (§ 45 SGB VIII). Ob sie wirken, entscheidet die Haltung im Alltag."]),
-          p("Impulsvortrag, Kapitel 9 bis 12, nach Hansen, Knauer und Sturzenhecker sowie der BilDe-Studie (Nentwig-Gesemann u. a. 2024). Himmelmann (2016) betont: Erfahrungen mit Demokratie als Lebensform sollen früh beginnen – sonst fehlt Gesellschafts- und Herrschaftsform später der Boden (sinngemäß; Stelle noch zu prüfen).", "quelle")),
-        kasten("raum", null, p("Handzeichen: Wer hat welche Form gewählt? Zwei Begründungen hören – dann der Kernsatz an die Tafel: <b>Demokratie findet am Esstisch statt.</b>"))];
-    } });
+    nachher.appendChild(kasten("sicherung", null, p("Die meisten Prinzipien werden im Alltag beachtet oder verletzt – am Wickeltisch, am Mittagstisch, bei einer Beschwerde. Fall D zeigt: Eine Kinderkonferenz allein macht noch keine Demokratie. Fall G zeigt: Ohne Konferenz kann der Alltag demokratisch sein.")));
+    nachher.appendChild(kasten("raum", null, p("Das Bild am Smartboard: Wo stehen bei Ihnen die meisten Kreuze – im Alltag oder bei den festen Formen?")));
     if (neu) einblenden(nachher, 240);
   }
   standText(); zeigeNachher(false);
@@ -503,25 +864,23 @@ function bildAusFaellen(box, opt) {
   });
   rahmen.appendChild(h("div", { class: "tabelle-rahmen" }, h("table", { class: "pmx" + (opt.klein ? " pmx--klein" : "") }, h("caption", { class: "sr", text: "Ihre Markierungen: Prinzipien in den Fällen, links Alltagssituationen, rechts Fälle mit einer festen Form" }), h("thead", {}, kopf1, kopf2), h("tbody", {}, zeilen))));
   rahmen.appendChild(p("✓ beachtet · ✗ verletzt · leer: nicht markiert · Punkt: Fall noch nicht verglichen. " + gemacht + " von " + D.e1.faelle.length + " Fällen verglichen. Es sind Ihre Markierungen, nicht der Vorschlag.", "meta"));
-  var fw = S.w["e1.form"];
-  if (opt.klein && fw && fw.fest && D.e1.form.optionen[fw.i]) rahmen.appendChild(p("<b>Ihre Antwort auf die Frage nach der Form:</b> " + esc(D.e1.form.optionen[fw.i][0]), "lauf"));
   box.appendChild(rahmen);
 }
 
 /* ---------- Zusammenfassung ---------- */
 function zfE1(box) {
-  var vor = S.w["e1.vor"] || {}, nach = S.w["e1.nach"] || {}, fw = S.w["e1.form"] || {};
+  var vor = S.w["e1.vor"] || {}, nach = S.w["e1.nach"] || {};
   zusammenfassung(box, { kopf: "Etappe 1 · Drei Formen – ein Ganzes", frage: "Was ist Demokratie – und wo beginnt sie?",
-    kern: "Demokratie ist eine Antwort auf die Frage nach der Herrschaft: Macht geht von allen aus, ist begrenzt und schützt die Rechte jedes Menschen. In der Kita entscheidet sich Demokratie vor allem im Alltag – am Esstisch, beim Wickeln, im Streit.",
+    kern: "Demokratie beruht auf Menschenwürde, Volkssouveränität, politischer Gleichheit, Grundrechten und Minderheitenschutz. Sie zeigt sich auf drei Ebenen. In der Kita zählt vor allem die Lebensform: Demokratie findet am Esstisch statt.",
     wissen: function () {
       return [h("div", { class: "tabelle-rahmen" }, h("table", { class: "zf-pruef" }, h("thead", {}, h("tr", {}, h("td"), D.e1.formDef.map(function (f) { return h("th", { scope: "col", text: f.name }); }))),
         h("tbody", {}, [["Wo?"].concat(D.e1.formDef.map(function (f) { return f.ort; })), ["Leitfrage"].concat(D.e1.formDef.map(function (f) { return f.frage; })), ["Woran man sie erkennt", "Wahlen, Gewaltenteilung, Rechtsstaat, Minderheitenschutz", "Vielfalt, freie Medien, Vereine, Engagement", "Zuhören, Toleranz, Fairness, Widerspruch"], ["In der Kita", "Kinderkonferenz, Kita-Verfassung, Beschwerdeverfahren", "Familien, Sprachen, Religionen kommen vor", "Essen, Wickeln, Morgenkreis, Streit"]].map(function (r) { return h("tr", {}, h("th", { scope: "row", text: r[0] }), r.slice(1).map(function (x) { return h("td", { text: x }); })); })))),
-        h("h3", { text: "Begriffe" }), h("dl", { class: "zf-begriffe" }, [["Herrschaft", "Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Es gibt sie auch in der Kita."], ["Demokratie", "Herrschaft, die von allen ausgeht, auf Zeit vergeben wird, an Rechte gebunden ist und kontrolliert werden kann."], ["Minderheitenschutz", "Rechte, die keine Mehrheit wegstimmen kann."], ["Deckmantel (Fassade)", "Eine feste Form wie die Kinderkonferenz, hinter der im Alltag trotzdem die Erwachsenen allein entscheiden."]].map(function (b) { return h("div", {}, h("dt", { text: b[0] }), h("dd", { text: b[1] })); }))];
+        h("h3", { text: "Begriffe" }), h("dl", { class: "zf-begriffe" }, [["Herrschaft", "Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Es gibt sie auch in der Kita."], ["Demokratie", "Herrschaft, die von allen ausgeht, begrenzt und an Rechte gebunden ist – und die Überstimmten schützt."], ["Lebensform", "Demokratie im Alltag, von Mensch zu Mensch. Nach Dewey vor allem eine Form des Zusammenlebens."], ["Deckmantel (Fassade)", "Eine feste Form wie die Kinderkonferenz, hinter der im Alltag trotzdem die Erwachsenen allein entscheiden."]].map(function (b) { return h("div", {}, h("dt", { text: b[0] }), h("dd", { text: b[1] })); }))];
     },
     koennen: function () {
       return [h("div", { class: "werk" }, h("b", { text: "Denkwerkzeug: sechs Fragen aus der Sicht des Kindes" }), liste(D.e1.prinzipien.map(function (x) { return "<b>" + x.name + ":</b> " + esc(x.frage); }))),
-        h("h3", { text: "Mein Satz" }), mein(txt("e1.spur"), "noch offen – Auftrag 5"),
-        h("h3", { text: "Welche Form in der Kita entscheidet – meine Antwort" }), mein(fw.fest && D.e1.form.optionen[fw.i] ? D.e1.form.optionen[fw.i][0] : "", "noch offen – Auftrag 4"),
+        h("h3", { text: "Mein Satz" }), mein(txt("e1.spur"), "noch offen – Auftrag 7"),
+        h("h3", { text: "Mein Urteil" }), mein(txt("e1.urteil"), "noch offen – Auftrag 8"),
         h("h3", { text: "Meine Position" }), p(typeof vor.wert === "number" ? "Am Anfang: " + vor.wert + " von 10" + (typeof nach.wert === "number" ? " · am Ende: " + nach.wert + " von 10" : "") : "noch offen – Auftrag 1", "mein"),
         txt("e1.praxis.schritt") ? h("div", {}, h("h3", { text: "Mein nächster Schritt in der Praxisstelle" }), mein(txt("e1.praxis.schritt"))) : null];
     } });
