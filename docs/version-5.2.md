@@ -27,6 +27,16 @@ Neun Aufträge statt sechs (Tabelle in der README). Neu sind die Zeichnung (SVG,
 
 ## Offen
 
-- **Zeit:** 89 Minuten geplant, rund 5.800 Wörter am vollen Stand (etwa 39 Minuten Lesezeit bei 150 Wörtern pro Minute). Das ist sehr dicht. Kürzungen K1 bis K3 stehen in den Hinweisen; besser über zwei Doppelstunden verteilen (Aufträge 1–4, dann 5–9).
+- **Zeit:** 89 Minuten geplant, rund 5.800 Wörter am vollen Stand (etwa 39 Minuten Lesezeit bei 150 Wörtern pro Minute). Das ist sehr dicht. Entscheidung der Lehrkraft (09.12.2026): Das Blatt bleibt in dieser Form; was nicht fertig wird, läuft in der nächsten Stunde weiter. Kürzungen K1 bis K3 stehen weiter in den Hinweisen.
 - **Präsentation des Fachtags:** nicht gelesen (nur das Skript lag vor).
-- Am Original zu prüfen: Dewey in der deutschen Ausgabe (2011, S. 121), Negt (2010, S. 27), Richter u. a. (2016, S. 111), Selk und Jörke (2012), BilDe (2024, S. 134), Erbsen-Szene (Doll, Herrmann u. a. 2020, S. 25 f.).
+- Am Original zu prüfen: Negt (2010, S. 27), Richter u. a. (2016, S. 111), Selk und Jörke (2012). Erledigt in 5.2.1: BilDe, Erbsen-Szene, Dewey deutsch (siehe unten).
+
+## Nachtrag 5.2.1 (09.12.2026): Quellen im Esstisch-Input
+
+Am Original geprüft, mit den PDFs aus dem Materialordner der Lehrkraft:
+
+- **BilDe-Befund:** steht bei Birnbacher, Durand, Költsch, Mielke, Spielhaus und Stadler (2023): *Bildung und Demokratie. Empirische Perspektiven auf Kita und Schule*, Beltz Juventa, S. 272 – nicht bei »Nentwig-Gesemann u. a. 2024, S. 134«, wie im Vortrag. Der Wortlaut im Vortrag wich ab; die Seite zitiert jetzt das Original.
+- **Erbsen-Szene:** Doll, Herrmann u. a. (2020), nifbe, S. 24 f. Annas Alter und die drei Reaktionen stammen aus dem Vortrag; das steht jetzt in der Quellenzeile (auch in Etappe 6).
+- **Dewey deutsch:** Der zweite Teil (»eine Form des Zusammenlebens, der gemeinsamen und miteinander geteilten Erfahrung«) folgt der deutschen Ausgabe (2000, S. 121), abgeglichen am Zitat bei Birnbacher u. a. (2023, S. 11).
+- **Selk und Jörke (2012):** Die Zuspitzung »Kinder lernen Demokratie nur, wenn sie Demokratie selbst leben« ist als Zuspitzung des Vortrags gekennzeichnet. Der Aufsatz (Der Vorrang der Demokratie, 2012) behandelt die Demokratietheorie von Dewey und Rorty; ob der Satz so dort steht, ist nicht geprüft.
+- **Kinderzitat »… Auch Nein.«:** in beiden BilDe-Veröffentlichungen nicht gefunden – Herkunft offen (Etappen 1 und 3).

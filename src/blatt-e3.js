@@ -247,7 +247,7 @@ function kette(box, neu) {
     kn.hidden = true; nachher.textContent = "";
     nachher.appendChild(h("div", { class: "zwei" },
       kasten("erklaerung", "So schreibt es ein Träger in sein Leitbild", p("Sinngemäß: Kinder dürfen ihren Bedürfnissen nachgehen, Nein sagen und sich zurückziehen, wach bleiben, wenn sie nicht müde sind, essen, wenn sie hungrig sind – und das, was ihnen schmeckt."), p("Leitbild eines großen Kita-Trägers (Fröbel), im Impulsvortrag zitiert · sinngemäß · am Original noch zu prüfen", "quelle")),
-      kasten("erklaerung", "So sagt es ein Kind", p("»In unserer Kita darf man alles sagen. Auch Nein.«"), p("Kinderzitat aus dem Projekt BilDe, im Impulsvortrag zitiert · Fundstelle noch zu prüfen", "quelle"))));
+      kasten("erklaerung", "So sagt es ein Kind", p("»In unserer Kita darf man alles sagen. Auch Nein.«"), p("Im Impulsvortrag als Kinderzitat aus dem Projekt BilDe zitiert · in den BilDe-Veröffentlichungen nicht gefunden, Herkunft offen", "quelle"))));
     var sp = W("e3.sprache");
     var rueck = h("div", { class: "fluss", "aria-live": "polite" });
     var grp = h("div", { class: "reihe", role: "group", "aria-label": "Recht oder Erlaubnis?" });
