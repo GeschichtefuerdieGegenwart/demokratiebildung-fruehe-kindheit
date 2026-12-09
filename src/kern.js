@@ -85,7 +85,15 @@ function migriere(a) {
   if (a.alltag) { w["e3.alltag"] = { auf: a.alltag }; frei("e3", "a5"); }
   return s;
 }
-function speichere() { try { window.localStorage.setItem(D.schluessel, JSON.stringify(S)); } catch (e) { /* privat oder voll: die Seite läuft weiter */ } }
+/* Fingerabdruck der eigenen Arbeit (Antworten und Texte, ohne Ansicht und Navigation): zeigt, ob seit dem letzten Sichern als Datei etwas dazukam */
+function fingerabdruck() { var t = JSON.stringify([S.w, S.t]), x = 5381; for (var i = 0; i < t.length; i++) x = ((x << 5) + x + t.charCodeAt(i)) | 0; return String(x); }
+function hatArbeit() { return Object.keys(S.w || {}).length > 0 || Object.keys(S.t || {}).length > 0; }
+function ungesichert() { return hatArbeit() && fingerabdruck() !== S.gfp; }
+function speichere() {
+  var fp = fingerabdruck(); if (fp !== S.fp) { S.fp = fp; S.aend = Date.now(); }
+  try { window.localStorage.setItem(D.schluessel, JSON.stringify(S)); } catch (e) { /* privat oder voll: die Seite läuft weiter */ }
+  kopfStatus();
+}
 var speichereBald = bald(speichere, 250);
 function W(key, start) { if (!S.w[key]) S.w[key] = start || {}; return S.w[key]; }
 function txt(k) { return S.t[k] || ""; }
@@ -394,7 +402,7 @@ function AUF(def, id) { return def.auftraege.filter(function (a) { return a.id =
 function istFertig(a) { if (!a) return false; try { return a.fertig ? !!a.fertig() : !!BS(a.blatt.id).durch[a.id]; } catch (e) { return false; } }
 function istOffen(a) {
   var b = BS(a.blatt.id);
-  if (!a.frei || a.frei === "offen" || b.alle || b.frei[a.id]) return true;
+  if (LK.offen || !a.frei || a.frei === "offen" || b.alle || b.frei[a.id]) return true;
   if (a.frei === "antwort") return istFertig(AUF(a.blatt, a.nach));
   return false;
 }
@@ -503,7 +511,9 @@ function dateiSichern(status) {
   var inhalt = JSON.stringify({ art: "wpb-demokratie-lernspur", version: 4, gesichert: new Date().toISOString(), stand: S }, null, 1);
   var blob = new Blob([inhalt], { type: "application/json" });
   var a = h("a", { href: URL.createObjectURL(blob), download: "demokratiebildung-mein-stand-" + datum + ".json" });
-  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  /* in einem offenen Dialog ist alles außerhalb träge (inert) – der Link muss dann im Dialog liegen */
+  (document.querySelector("dialog[open]") || document.body).appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  S.gfp = fingerabdruck(); S.gesichert = Date.now(); speichere();
   if (status) status.textContent = "Gesichert als »demokratiebildung-mein-stand-" + datum + ".json«. Auf dem iPad liegt die Datei in der Dateien-App unter »Downloads«.";
 }
 function dateiLaden(input, status, frageBox, nachher) {
@@ -514,7 +524,7 @@ function dateiLaden(input, status, frageBox, nachher) {
     input.value = "";
     if (!x || x.art !== "wpb-demokratie-lernspur" || !x.stand) { status.textContent = "Diese Datei passt nicht. Laden Sie eine Datei, die Sie hier gesichert haben."; return; }
     var tag = new Date(x.gesichert).toLocaleDateString("de-DE");
-    var ja = knopf("Ja, laden", { art: "primaer", klick: function () { S = norm(x.stand); speichere(); frageBox.hidden = true; if (nachher) nachher(); } });
+    var ja = knopf("Ja, laden", { art: "primaer", klick: function () { S = norm(x.stand); S.gfp = fingerabdruck(); speichere(); frageBox.hidden = true; if (nachher) nachher(); } });
     frageBox.textContent = "";
     haenge(frageBox, [p("<b>Stand vom " + tag + " laden?</b> Was jetzt auf diesem Gerät steht, wird ersetzt."), h("div", { class: "reihe" }, ja, knopf("Nein, nichts ändern", { klick: function () { frageBox.hidden = true; status.textContent = "Nichts geändert."; } }))]);
     frageBox.hidden = false; ja.focus();
@@ -592,7 +602,7 @@ function auftragSeite(def, a, main) {
   var teil = h("section", { class: "ab-teil" });
   main.appendChild(teil);
   if (offen) {
-    BS(def.id).gesehen = BS(def.id).gesehen || {}; a.seite(teil);
+    BS(def.id).gesehen = BS(def.id).gesehen || {}; lkEinschub(def, a, teil); a.seite(teil);
     if (a.schreib) teil.appendChild(h("div", { class: "reihe schreib-druck" }, knopf("Als Schreibblatt drucken", { klick: function () { drucke("sb"); } }), h("span", { class: "meta", text: "Ein Blatt A4 mit leeren Linien – zum Schreiben von Hand." })));
   }
   else zuSeite(def, a, teil);
@@ -629,7 +639,8 @@ function fokusTitel() {
 
 function lehrkraft(def, main) {
   main.appendChild(h("h1", { class: "ab-h", id: "seitentitel", tabindex: "-1", text: "Hinweise für die Lehrkraft" }));
-  main.appendChild(p("Offen und ohne Lösungen. Die Rückmeldetexte erscheinen den Lernenden ohnehin erst nach ihrer Festlegung. Erwartungshorizonte gehören nicht in diese Seite.", "meta lauf"));
+  main.appendChild(p("Diese Hinweise sind offen. Die Erwartungshorizonte sind verschlüsselt: Sie erscheinen erst in der Lehrkraftansicht, nach dem Passwort.", "meta lauf"));
+  main.appendChild(lkSchloss(def));
   if (def.papier) main.appendChild(h("p", { class: "lauf" }, h("b", { text: "Papierfrage: " }), def.papier));
   var b = BS(def.id);
   main.appendChild(h("div", { class: "reihe" },
@@ -641,6 +652,7 @@ function lehrkraft(def, main) {
   main.appendChild(h("div", { class: "tabelle-rahmen" }, tab));
   main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Lehrfunktion« nach den Phasen aus Kidu: Einstieg · Erarbeitung · Sichern und üben · Übertragen und Ausblick. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
   (def.lk || []).forEach(function (x) { main.appendChild(h("h2", { class: "abschnitt", text: x[0] })); haenge(main, Array.isArray(x[1]) ? liste(x[1]) : p(x[1])); });
+  lkAlle(def, main);
   main.appendChild(h("div", { class: "ab-fuss" }, h("button", { type: "button", class: "btn", on: { click: function () { geh(def.id, "deck"); } } }, "‹ Deckblatt")));
   fokusTitel();
 }

@@ -5,6 +5,7 @@
 var DATEN = {
   schluessel: "wpb-demokratie-leitfaden:v4",
   schluesselAlt: "wpb-demokratie-leitfaden:v3",
+  sicherOrt: "in Ihren Ordner für das Wahlfach", /* wohin die Lernenden die gesicherte Datei legen – hier anpassen */
   hier: 0, /* Etappe, in der die Klasse gerade arbeitet (0 = Etappe 1). Hier umstellen, wenn die Klasse weiterzieht. */
   blick: ["Verstehen", "Reflektieren", "Handeln", "Positionieren"],
   urteilWort: { zentral: "Das trifft den Kern.", begruendbar: "Lässt sich begründen.", kaum: "Passt kaum." },

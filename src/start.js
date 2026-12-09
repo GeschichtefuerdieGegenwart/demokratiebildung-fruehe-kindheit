@@ -19,4 +19,7 @@
   window.addEventListener("hashchange", ansicht);
   sichernBauen();
   ansicht();
+  kopfStatus();
+  lkStart();
+  sicherStart();
 })();
