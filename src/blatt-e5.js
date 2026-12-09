@@ -126,7 +126,7 @@ blatt({
         box.appendChild(kasten("auftrag", null, p("Ihre Stammgruppe teilt die drei Karten auf. Lesen Sie Ihre Karte, beantworten Sie die Prüffrage zum Fall Matschhose und schreiben Sie einen Merksatz mit höchstens 20 Wörtern. Erklären Sie Ihre Karte dann der Stammgruppe – in höchstens 90 Sekunden. Danach legen sich alle auch bei den anderen Karten fest."), p("<b>Fertig sind Sie mit allen drei Karten.</b>")));
         kartenRunde(box, "e5.verf", D.e5.verfahren, { titel: "Drei Verfahren", feld: ["Ihr Merksatz (höchstens 20 Wörter):", "Vor der Abstimmung …"] });
       } },
-    { id: "a6", nr: "6", kurz: "Fall neu lösen", phase: "Sichern und üben", name: "Den Fall neu lösen", form: "in der Stammgruppe", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Fall öffnet sich, wenn Sie bei allen drei Verfahren festgelegt sind (Auftrag 5).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten an das Kind vorlesen",
+    { id: "a6", nr: "6", kurz: "Fall neu lösen", phase: "Konsolidierung", name: "Den Fall neu lösen", form: "in der Stammgruppe", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Fall öffnet sich, wenn Sie bei allen drei Verfahren festgelegt sind (Auftrag 5).", prinzip: "keines der sechs – die Seite bringt die Kriterien nach dem Text", raum: "Zwei Antworten an das Kind vorlesen",
       fertig: function () { return mehrfeldFertig("e5.fall"); },
       seite: function (box) {
         box.appendChild(h("div", { class: "falltext" }, etikett("ausgedachter Fall"), p(esc(D.e5.fall), "falltext__text")));
@@ -135,7 +135,7 @@ blatt({
           { kriterien: [["Grundlegend", "Das Kind wird ernst genommen – die Abstimmung wird nicht kleingeredet."], ["Sicher", "Die Fachkraft übernimmt Verantwortung für den Fehler und nennt den Grund: Gesundheit."], ["Souverän", "Sie bietet eine echte Wahl im Rahmen an, und das Team hält in der Kita-Verfassung fest, was bei Regen gilt."]],
             danach: function () { return kasten("sicherung", "Ein Beispiel – eines von vielen", p("»Ihr habt recht, ihr habt abgestimmt – das war mein Fehler. Ich hätte euch vorher sagen müssen, dass das bei Regen nicht geht. Lasst uns jetzt abstimmen, was wir draußen machen.«"), p("Aus dem Erwartungshorizont zu DS 4", "quelle")); } });
       } },
-    { id: "a7", nr: "7", kurz: "Ihr Format", phase: "Übertragen und Ausblick", name: "Ihr Beteiligungsformat", form: "allein oder zu zweit · freiwillig mit Praxisbezug", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihr Format öffnet sich, wenn der Fall neu gelöst ist (Auftrag 6).", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Formate kurz vorstellen",
+    { id: "a7", nr: "7", kurz: "Ihr Format", phase: "Transfer", name: "Ihr Beteiligungsformat", form: "allein oder zu zweit · freiwillig mit Praxisbezug", min: 12, frei: "antwort", nach: "a6", schreib: true, fehlt: "Ihr Format öffnet sich, wenn der Fall neu gelöst ist (Auftrag 6).", prinzip: "Ihr Bild auf einen Blick – Ampel mit Wort", raum: "Zwei Formate kurz vorstellen",
       fertig: function () { return ["situation", "offen", "wie"].every(function (k) { return woerter(txt("e5.format." + k)) >= 3; }) && ampelFertig("e5.ampel", D.e5.ampel.length); },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Wählen Sie eine Situation aus Ihrer Praxisstelle oder eine ausgedachte, in der Kinder bisher nicht mitentscheiden. Entwerfen Sie ein Beteiligungsformat und prüfen Sie es mit der Ampel.")));
@@ -146,7 +146,7 @@ blatt({
         ampel(box, "e5.ampel", D.e5.ampel);
         box.appendChild(p("Ihre Notizen bleiben auf diesem Gerät. Schreiben Sie keine Namen auf.", "meta"));
       } },
-    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Ecken im Raum", min: 6, frei: "antwort", nach: "a7", fehlt: "Der Rückblick öffnet sich, wenn Ihr Format fertig ist (Auftrag 7).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Noch einmal in die Ecken; Stimmkarte zählen",
+    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Ecken im Raum", min: 6, frei: "antwort", nach: "a7", fehlt: "Der Rückblick öffnet sich, wenn Ihr Format fertig ist (Auftrag 7).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Noch einmal in die Ecken; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e5.ecke2"] && S.w["e5.ecke2"].fest) && woerter(txt("e5.spur")) >= 8; },
       seite: rueckblickE5 },
     aufZf("e5", "a8", function (box) {

@@ -37,7 +37,7 @@ function aufPosition(id, nr, these, c) {
 }
 function aufRueckblick(id, nr, these, nach, c) {
   c = c || {};
-  return { id: "a" + nr, nr: String(nr), kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: c.min || 6, frei: "antwort", nach: nach, fehlt: c.fehlt || "Der Rückblick öffnet sich, wenn Ihr Produkt fertig ist.", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+  return { id: "a" + nr, nr: String(nr), kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: c.min || 6, frei: "antwort", nach: nach, fehlt: c.fehlt || "Der Rückblick öffnet sich, wenn Ihr Produkt fertig ist.", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
     fertig: function () { return !!(S.w[id + ".nach"] && S.w[id + ".nach"].fest) && woerter(txt(id + ".spur")) >= 8; },
     seite: function (box) {
       var def = BLAETTER[id];
@@ -55,12 +55,12 @@ function aufRueckblick(id, nr, these, nach, c) {
     } };
 }
 function aufZf(id, nach, bau) {
-  return { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: nach, fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag " + nach.slice(1) + "). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
+  return { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Abschluss", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: nach, fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag " + nach.slice(1) + "). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
     fertig: function () { return !!(S.w[id + ".zf"] && S.w[id + ".zf"].gesehen); },
     seite: function (box) { W(id + ".zf").gesehen = true; speichereBald(); bau(box); frisch(); } };
 }
 function aufExtra(id, name, c) {
-  return { id: "aX", nr: "＋", kurz: "Extra", name: name, form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
+  return { id: "aX", nr: "＋", kurz: "Extra", name: name, form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Transfer", prinzip: "–", raum: "im Gespräch zeigen",
     seite: function (box) {
       extraSeite(box, id + ".extra", { auftrag: c.auftrag, felder: c.felder, schluss: "Bringen Sie Ihre Notizen ins Gespräch mit. Das Extra zählt nicht zur Zeit und nicht zum Stand des Blatts." });
       /* Bis Fassung 4.0 hatte diese Etappe ein Einstiegsblatt mit der Notiz »In Ihrer Kita« – sie geht nicht verloren. */

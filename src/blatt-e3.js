@@ -181,15 +181,15 @@ blatt({
       fertig: function () { return plakateFest() >= 3; },
       seite: rundgang },
 
-    { id: "a6", nr: "6", kurz: "Ihr Plakat", phase: "Sichern und üben", name: "Ihr Plakat für die Kita", form: "allein", min: 12, frei: "antwort", nach: "a5", fehlt: "Ihr Plakat öffnet sich, sobald Sie sich bei drei Plakaten der Ausstellung festgelegt haben (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text und den Ausdruck", raum: "Plakate nebeneinander",
+    { id: "a6", nr: "6", kurz: "Ihr Plakat", phase: "Konsolidierung", name: "Ihr Plakat für die Kita", form: "allein", min: 12, frei: "antwort", nach: "a5", fehlt: "Ihr Plakat öffnet sich, sobald Sie sich bei drei Plakaten der Ausstellung festgelegt haben (Auftrag 5).", prinzip: "keines der sechs – Papierfrage: geht auch auf Papier; die Seite bringt die Kriterien nach dem Text und den Ausdruck", raum: "Plakate nebeneinander",
       fertig: function () { return !!(S.w["e3.plakat"] && S.w["e3.plakat"].zu); },
       seite: plakatSeite },
 
-    { id: "a7", nr: "7", kurz: "Ihre Kita", phase: "Übertragen und Ausblick", name: "Worüber dürfen Kinder bei Ihnen bestimmen?", form: "allein · freiwillig mit Praxisbezug", min: 8, frei: "offen", prinzip: "Ihr Bild auf einen Blick – Legen mit Spalten", raum: "Zu zweit: Wo verlangen die Kinderrechte eine andere Spalte?",
+    { id: "a7", nr: "7", kurz: "Ihre Kita", phase: "Transfer", name: "Worüber dürfen Kinder bei Ihnen bestimmen?", form: "allein · freiwillig mit Praxisbezug", min: 8, frei: "offen", prinzip: "Ihr Bild auf einen Blick – Legen mit Spalten", raum: "Zu zweit: Wo verlangen die Kinderrechte eine andere Spalte?",
       fertig: function () { var w = S.w["e3.kita"]; return !!(w && w.lage && Object.keys(w.lage).length >= 6); },
       seite: kitaSeite },
 
-    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: 6, frei: "antwort", nach: "a6", fehlt: "Der Rückblick öffnet sich, wenn Ihr Plakat fertig ist (Auftrag 6).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
+    { id: "a8", nr: "8", kurz: "Rückblick", phase: "Transfer", name: "Rückblick und Lernspur", form: "allein, dann Linie im Raum", min: 6, frei: "antwort", nach: "a6", fehlt: "Der Rückblick öffnet sich, wenn Ihr Plakat fertig ist (Auftrag 6).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
       fertig: function () { return !!(S.w["e3.nach"] && S.w["e3.nach"].fest) && woerter(txt("e3.spur")) >= 8; },
       seite: function (box) {
         box.appendChild(kasten("auftrag", null, p("Zurück zum Satz vom Anfang. Wo stehen Sie jetzt – und warum?")));
@@ -204,10 +204,10 @@ blatt({
         ende(box);
       } },
 
-    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a8", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 8). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
+    { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Abschluss", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a8", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 8). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
       fertig: function () { return !!BS("e3").durch.aZ || !!(S.w["e3.zf"] && S.w["e3.zf"].gesehen); },
       seite: function (box) { W("e3.zf").gesehen = true; speichereBald(); zfE3(box); frisch(); } },
-    { id: "aX", nr: "＋", kurz: "Extra", name: "Kinderrechte in Ihrer Praxisstelle finden", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
+    { id: "aX", nr: "＋", kurz: "Extra", name: "Kinderrechte in Ihrer Praxisstelle finden", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Transfer", prinzip: "–", raum: "im Gespräch zeigen",
       seite: function (box) { extraSeite(box, "e3.extra", {
         auftrag: "Freiwillig – nur wenn Sie möchten. Sehen Sie sich in Ihrer Praxisstelle um: Woran können Kinder und Eltern erkennen, welche Rechte Kinder haben und wo sie sich beschweren können – ein Aushang, ein fester Ablauf, ein Ritual? Notieren oder skizzieren Sie, was Sie finden. Keine Fotos von Kindern, keine Namen.",
         felder: [["fund", "Was ich gefunden habe – oder dass ich nichts gefunden habe", "Im Flur hängt … / Ich habe nichts gefunden."], ["saeule", "Wozu gehört das – Schutz, Förderung oder Beteiligung? Nennen Sie die Stelle auf diesem Blatt (Auftrag 4 oder Ihr Plakat).", "Beteiligung, weil … (Auftrag 4: …)"], ["urteil", "Ein Satz zu Ihrem Urteil: Wissen die Kinder dort, welche Rechte sie haben? Woran machen Sie das fest?", "Ich denke, die Kinder wissen (nicht) …, weil …"]],
