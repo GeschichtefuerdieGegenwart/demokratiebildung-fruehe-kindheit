@@ -2,7 +2,7 @@
 
 Digitaler Leitfaden für das Wahlfach »Demokratie, jetzt und in Zukunft: Demokratiebildung in der frühen Kindheit« (Fachschule für Sozialpädagogik, Abschlussklasse, Tablet-Klasse).
 
-**Stand:** Version 5.0 vom 18.11.2026 – alle acht Etappen als Arbeitsblatt auf DIN-A4-Grundlage. Entwurf, noch nicht im Unterricht erprobt. Was sich geändert hat und warum: [`docs/version-5.0.md`](docs/version-5.0.md) und [`docs/version-4.0.md`](docs/version-4.0.md).
+**Stand:** Version 5.1 vom 09.12.2026 – Etappe 1 nach der ersten Erprobung überarbeitet, Lehrkraftansicht mit verschlüsselten Erwartungshorizonten, Erinnerung ans Sichern. Etappe 1 ist erprobt (Fassung 5.0), die übrigen Blätter sind Entwurf. Was sich geändert hat und warum: [`docs/version-5.1.md`](docs/version-5.1.md), [`docs/version-5.0.md`](docs/version-5.0.md) und [`docs/version-4.0.md`](docs/version-4.0.md).
 
 ## Was hier liegt
 
@@ -11,7 +11,7 @@ Digitaler Leitfaden für das Wahlfach »Demokratie, jetzt und in Zukunft: Demokr
 | Bereich | Adresse | Inhalt |
 | --- | --- | --- |
 | Jahreskompass | `#start` | Acht Etappen durch das Schuljahr, in der Mitte die Kinderrechte. Darunter: die Arbeitsblätter mit Fortschritt, der rote Faden (ein Satz je Etappe und eine eigene Antwort auf jede Leitfrage), Sichern und Laden als Datei, der Vortrag in drei Teilen. |
-| Arbeitsblatt Etappe 1 | `#e1` | »Drei Formen – ein Ganzes«, Doppelstunde, sieben Aufträge. |
+| Arbeitsblatt Etappe 1 | `#e1` | »Drei Formen – ein Ganzes«, Doppelstunde, sechs Aufträge und Zusammenfassung: Herrschaft und Demokratie klären, zwölf Begriffe legen, sieben Kita-Fälle – welche Prinzipien werden beachtet, welche verletzt, welche Form entscheidet. |
 | Arbeitsblatt Etappe 3 | `#e3` | »Kinder haben Rechte«, Doppelstunde, neun Aufträge, mit der Ausstellung »Kinderrechte im Kita-Alltag«. |
 | Arbeitsblatt Etappe 2 | `#e2` | »Warum gerade die Kita?«, Doppelstunde, sieben Aufträge: vier Gründe aus der Forschung, Einwände, Antwort für den Elternabend. |
 | Arbeitsblatt Etappe 4 | `#e4` | »Macht und Haltung«, acht Aufträge: das Machtgefälle, einladende und verschließende Sätze, vier Merkmale demokratischer Haltung, Handlungsleitlinie. |
@@ -77,17 +77,19 @@ Leitfrage: *Geben wir Kindern Rechte – oder haben sie welche?* Der Tiefgang ko
 
 ## Arbeitsblatt Etappe 1: Drei Formen – ein Ganzes
 
-Leitfrage: *Was ist Demokratie – und wo beginnt sie?* Aus der Lernseite von Version 2 übernommen und in den Blatt-Standard gesetzt.
+Leitfrage: *Was ist Demokratie – und wo beginnt sie?* Fassung 5.1 (09.12.2026) nach der ersten Erprobung. Kernbotschaft aus dem Impulsvortrag: **Demokratie ist in der Kita vor allem Lebensform – sie findet am Esstisch statt, beim Wickeln, im Streit.** Feste Formen (Kinderkonferenz, Kita-Verfassung, Beschwerdeverfahren) helfen; ohne gelebten Alltag werden sie zum Deckmantel.
 
 | Nr. | Auftrag | Min. | Freigabe |
 | --- | --- | --- | --- |
 | 1 | Drei Kinder am Fenster: Position 0–10, dann Deutung der Szene | 10 | offen |
-| 2 | Lesen und markieren, Vergleich mit dem Vorschlag der Lehrkraft, danach die drei Formen | 15 | nach Auftrag 1 |
-| 3 | Begriffsnetz legen (Zwischenstand ab fünf Karten, »passt kaum« zurücklegen) und verbinden | 20 | auf Ansage |
-| 4 | Kita-Fall mit dem Dreibein: vermuten, prüfen, umbauen | 20 | auf Ansage |
-| 5 | Ihr Satz: »Demokratie beginnt in der Kita, wenn …« (geht in die Lernspur) | 12 | auf Ansage |
-| 6 | Rückblick, Selbsteinschätzung, freiwillig: die eigene Praxisstelle | 10 | nach Auftrag 5 |
+| 2 | Klären: Herrschaft (mit Prüffrage), Demokratie, Lesetext markieren, Vergleich; danach die drei Formen mit Ort, Definition, Leitfrage und »So unterscheiden Sie die drei« | 15 | nach Auftrag 1 |
+| 3 | Zwölf Begriffe legen – die drei Definitionen stehen über der Matte; Zwischenstand ab fünf Karten; keine Verbindungen mehr | 15 | auf Ansage |
+| 4 | Was zählt in der Kita? Sieben kurze Fälle: je Prinzip *beachtet* oder *verletzt*, dann der Vorschlag; ab fünf Fällen das Bild aus den Fällen (Alltag · feste Form) und die Frage, welche Form in der Kita entscheidet | 25 | auf Ansage |
+| 5 | Ihr Satz: »Demokratie beginnt in der Kita, wenn …« – darüber noch einmal das Bild aus Auftrag 4 (geht in die Lernspur) | 12 | auf Ansage |
+| 6 | Rückblick, Selbsteinschätzung, freiwillig: die eigene Praxisstelle mit den sechs Prinzipien | 10 | nach Auftrag 5 |
 | Z | Zusammenfassung zum Abheften | 3 | nach Auftrag 6 |
+
+Die sechs Prinzipien aus der Sicht des Kindes: **Kinderrechte** (Werden meine Rechte geachtet – auch mein Nein?) · **Partizipation** (Darf ich mitentscheiden?) · **Begründung** (Werden Regeln und Verbote begründet?) · **Beschwerde** (Darf ich mich beschweren – und passiert dann etwas?) · **Minderheitenschutz** (Wird auf die Wenigen geachtet?) · **Verantwortung** (Traut man mir etwas zu?).
 
 ## Die acht Etappen
 
@@ -111,19 +113,19 @@ Wo die Klasse gerade steht, legt `hier` in `src/daten-jahr.js` fest (0 = Etappe 
 - **Blatt-Standard für alle Blätter** (17.11.2026). Die Etappenfenster von Version 2.1 sind in Deckblatt und Register aufgegangen; »Ihr Weg durch diese Etappe« steht jetzt im Kompass und auf dem Deckblatt.
 - **Umfang:** Die Arbeitsblätter tragen eine ganze Doppelstunde, gemeinsam geführt am Smartboard. Positionslinie, Rundgang im Plenum und Stimmkarten bleiben im Raum; jeder Auftrag nennt in »Zurück in den Raum«, wann das Gerät beiseitegelegt wird.
 - **Anrede:** »Sie« (erwachsene Lernende).
-- **Interaktionsmuster:** Etappe 3 hat drei Muster der Stunde – Einfachwahl mit Erklärung je Option und eigener Begründung · Satzanfang mit Kriterienvergleich (Übersetzung, Plakat) · Zuordnen in Spalten. Dazu kommen die Rituale, die jedes Blatt gleich hat: Erst erinnern, Position am Anfang und Rückkehr am Ende, Selbsteinschätzung, Stimmkarte. Etappe 1 liegt mit Markieren, Begriffsnetz und Dreibein bewusst über der Faustregel von drei Mustern – das Wahlfach ist das Versuchsfeld für Legetechniken; Kürzungen K1 und K2 stehen in den Hinweisen für die Lehrkraft.
+- **Interaktionsmuster:** Etappe 3 hat drei Muster der Stunde – Einfachwahl mit Erklärung je Option und eigener Begründung · Satzanfang mit Kriterienvergleich (Übersetzung, Plakat) · Zuordnen in Spalten. Dazu kommen die Rituale, die jedes Blatt gleich hat: Erst erinnern, Position am Anfang und Rückkehr am Ende, Selbsteinschätzung, Stimmkarte. Etappe 1 (Fassung 5.1) hat drei Muster: Einfachwahl mit Erklärung je Option (Szene, Herrschaft, Form) · Markieren im Text · Zuordnen mit Begründung (Matte, Prinzipien je Fall); das Bild aus den Fällen bündelt nur, was schon festgelegt ist. Die Verbindungen im Begriffsnetz und das Dreibein sind nach der Erprobung gestrichen.
 - **Interaktionsmuster der Fassung 5.0** (je Blatt höchstens drei, dazu die Rituale Abruf, Positionslinie, Lernspur, Stimmkarte): Etappe 2 – Einfachwahl mit Erklärung je Option (Szene, vier Gründe, Einwände) · Satzanfang mit Kriterienvergleich (Antwort für den Elternabend). Etappe 4 – Einfachwahl · eigener Satz, dann Vorschlag (Umformen) · Zuordnen in Spalten (vier Merkmale). Etappe 5 – Einfachwahl (Ecken, drei Verfahren) · Zuordnen in Spalten (Stufen) · Selbsteinschätzung mit Wort (Ampel). Etappe 6 – Einfachwahl (vier Orte) · Zuordnen in Spalten (Fassade oder Willkür) · Ampel mit Wort und Satzanfang mit Kriterien. Etappe 7 – Zuordnen in Spalten (die Grenze) · Einfachwahl (Fakten) · eigener Satz, dann Vorschlag (fünf Schritte). Etappe 8 – Einfachwahl (Fähigkeiten, Projektideen) · Produkt in Feldern mit Kriterien (Steckbrief). Jedes Muster verlangt eine Festlegung vor der Rückmeldung.
 - **Rückmeldung erst nach der Festlegung:** Die Rückmeldetexte kommen erst nach »Festlegen« ins Dokument, auch nicht vorher für Vorleseprogramme (geprüft). Bei Deutungsfragen gestuft: zentral · auch begründbar · passt kaum.
-- **Fortschritt** zählt erledigte Aufträge, keine Klicks. Etappe 3, Auftrag 5 ist fertig mit drei Plakaten; Etappe 1, Auftrag 3 mit Zwischenstand und zwei Verbindungen oder mit allen zwölf Karten.
-- **Bewegung:** nur nach einer Handlung – Rückmeldung und Karten blenden in 180 bis 240 ms ein, der Stempel »festgelegt« in 320 ms, das Dreibein kippt in 420 ms, die Nadel des Kompasses dreht in 800 ms. »Weniger Bewegung« im System oder per Schalter (im Register und auf der Startseite) hält alles an; der Schalter bleibt gespeichert.
-- **Speichern:** alles im `localStorage` unter `wpb-demokratie-leitfaden:v4` – Auswahlen, Legebilder und jetzt auch die Texte, damit die Lernspur hält. Ein Stand aus Version 2 (`…:v3`) wird beim ersten Öffnen übernommen (nur Auswahlen; Texte lagen damals nur in der Sitzung), bearbeitete Aufträge sind danach freigegeben. **Sichern und Laden als Datei** auf der Startseite, damit nichts verloren geht, wenn Gerät oder Browser wechseln. »Eingaben dieses Blatts löschen« im Register, »Alle Eingaben löschen« auf der Startseite, beide mit Rückfrage auf der Seite.
-- **Hinweise für die Lehrkraft offen:** Sie enthalten nur Ablauf, Zeiten und Status, keine Erwartungshorizonte – deshalb ohne Verschlüsselung. Sollen Erwartungshorizonte dazukommen, werden sie von Anfang an verschlüsselt eingebettet (Regel aus dem GGK-Labor), nie offen nachgetragen.
+- **Fortschritt** zählt erledigte Aufträge, keine Klicks. Etappe 3, Auftrag 5 ist fertig mit drei Plakaten; Etappe 1, Auftrag 3 mit allen zwölf Karten und Vergleich; Auftrag 4 mit fünf verglichenen Fällen und der Frage nach der Form.
+- **Bewegung:** nur nach einer Handlung – Rückmeldung und Karten blenden in 180 bis 240 ms ein, der Stempel »festgelegt« in 320 ms, die Nadel des Kompasses dreht in 800 ms. »Weniger Bewegung« im System oder per Schalter (im Register und auf der Startseite) hält alles an; der Schalter bleibt gespeichert.
+- **Speichern:** alles im `localStorage` unter `wpb-demokratie-leitfaden:v4` – Auswahlen, Legebilder und jetzt auch die Texte, damit die Lernspur hält. Ein Stand aus Version 2 (`…:v3`) wird beim ersten Öffnen übernommen (nur Auswahlen; Texte lagen damals nur in der Sitzung), bearbeitete Aufträge sind danach freigegeben. **Sichern und Laden als Datei** auf der Startseite, damit nichts verloren geht, wenn Gerät oder Browser wechseln. »Eingaben dieses Blatts löschen« im Register, »Alle Eingaben löschen« auf der Startseite, beide mit Rückfrage auf der Seite. **Erinnerung ans Sichern (seit 5.1):** Kam seit dem letzten »Stand als Datei sichern« etwas dazu, steht oben »Nicht gesichert« (antippen öffnet den Warnbildschirm mit drei Schritten). Beim Schließen fragt der Browser nach – Safari auf dem iPad kennt diese Nachfrage nicht; darum erscheint der Warnbildschirm auch beim nächsten Öffnen (wenn die letzte Arbeit älter als 20 Minuten und ungesichert ist) und am Ende jedes Blatts (»Stand als Datei sichern« vor »Fertig?«). Wohin die Datei soll, steht in `sicherOrt` in `src/daten-jahr.js`.
+- **Lehrkraftansicht mit Passwort (seit 5.1):** Die Hinweise für die Lehrkraft (`#e1/lk` …) bleiben offen. Mit dem Passwort öffnet sich die Lehrkraftansicht: alle Aufträge frei, an jedem Auftrag oben eingeklappt der Erwartungshorizont, auf der Hinweisseite alle Erwartungshorizonte des Blatts. Sie gilt für den Tab und endet mit »Lehrkraft ✕« oben oder beim Schließen. Die Erwartungshorizonte stehen nur verschlüsselt in der Seite (`src/lk-kiste.js`, AES-GCM 256, PBKDF2-SHA-256 mit 600 000 Runden, eingebettet, nicht nachgeladen); das Passwort steht nirgends im Quelltext, Groß- und Kleinschreibung zählen nicht. Ein einzelnes Wort lässt sich erraten – das ist eine Bremse gegen Vorblättern, kein Tresor. Klartext nur in `privat/` (in `.gitignore`) und bei der Lehrkraft. Neu verschlüsseln: `LK_PASSWORT='…' node tools/lk-verschluesseln.js privat/erwartungshorizonte.json`, dann `python3 build.py` – oder ohne Kommandozeile mit `tools/lk-werkzeug.html`. Bisher gibt es Erwartungshorizonte für Etappe 1.
 - **Datenschutz:** keine Namen, keine Antworten der Klasse im Repository. Aufträge mit Praxisbezug sind freiwillig und lassen eine ausgedachte Kita zu; bewertet wird nur das eigene Handeln.
 
 ## Status der Inhalte
 
-- **Vorschlag, noch nicht geprüft:** Zuschnitt und Reihenfolge der acht Etappen, alle Rückmeldetexte und Einstufungen, die Zuordnung der Plakate zu den Prüfsteinen, die Anstöße zu den acht Karten in Etappe 3, Auftrag 7 (angelehnt an den Vortrag), die sechs Prüffragen des Dreibeins.
-- **Ausgedacht und so gekennzeichnet:** die Kita-Fälle A–F, der Fall in Etappe 3, Auftrag 4, die sechs Szenen und sechs Alltagskarten der Ausstellung, die Szenen der Etappen 2, 4 und 7.
+- **Vorschlag, noch nicht geprüft:** Zuschnitt und Reihenfolge der acht Etappen, alle Rückmeldetexte und Einstufungen, die Zuordnung der Plakate zu den Prüfsteinen, die Anstöße zu den acht Karten in Etappe 3, Auftrag 7 (angelehnt an den Vortrag), die Vorschläge zu den Prinzipien je Fall in Etappe 1. Merkmale der drei Formen nach Himmelmann (2016), mit dem Text abgeglichen am 09.12.2026; Herrschaft sinngemäß nach Max Weber (1922).
+- **Ausgedacht und so gekennzeichnet:** die Kita-Fälle A–G in Etappe 1 (G neu, angelehnt an die Erbsen-Szene), der Fall in Etappe 3, Auftrag 4, die sechs Szenen und sechs Alltagskarten der Ausstellung, die Szenen der Etappen 2, 4 und 7.
 - **Aus dem Vortrag übernommen, am Original noch zu prüfen:** Bürgermeister-Szene, Korczak-Zitat (Korczak 1999, S. 273), Fröbel-Leitbild, Kinderzitat aus BilDe, Mopslied (nach Sturzenhecker), Erbsen-Szene (Doll/Herrmann u. a. 2020), Mülleimer-Szene (Film 2008), Himmelmann 2004, Hansen/Knauer 2015; Lesetext der ersten Stunde (Schmidt 2010, Schultze 2015).
 - **Am Wortlaut der amtlichen deutschen Übersetzung abgeglichen (17.11.2026):** UN-Kinderrechtskonvention, Präambel und Artikel 2, 12, 19, 31.
 - **Am Gesetzestext geprüft:** § 45 Abs. 2 Satz 2 Nr. 4 SGB VIII und § 8 Abs. 1 SGB VIII (01.11.2026), § 1631 Abs. 2 BGB (11.11.2026), Art. 1 Abs. 1, Art. 3 Abs. 3 und Art. 79 Abs. 3 GG (18.11.2026).
@@ -137,7 +139,7 @@ Gemessen am vollen Stand (alle Festlegungen getroffen), 150 Wörter pro Minute f
 | Blatt | geplant | Wörter | Lesezeit | engste Stellen |
 | --- | --- | --- | --- | --- |
 | Etappe 3 | 82 Min. + 3 Zusammenfassung | 3.316 (mit drei Plakaten) | etwa 22 Min. | Auftrag 4 (533 Wörter, 12 Min.) und Rundgang (664 Wörter mit einem Plakat, 934 mit drei; 25 Min. mit Plenum) – Kürzungen K1 bis K3 in den Hinweisen |
-| Etappe 1 | 87 Min. + 3 Zusammenfassung | 2.156 | etwa 14 Min. | Begriffsnetz und Kita-Fall (je 20 Min.) – Kürzungen K1 und K2 |
+| Etappe 1 (5.1) | 87 Min. + 3 Zusammenfassung | 4.147 (alle sieben Fälle mit Vorschlag) | etwa 28 Min. | Kita-Fälle (2.003 Wörter, 13 Min. Lesezeit in 25 Min.) – Kürzung K1: Paare teilen die Fälle |
 | Etappe 2 | 70 Min. + 3 | 2.416 | etwa 16 Min. | Gruppenpuzzle (671 Wörter mit allen vier Karten, 22 Min.) |
 | Etappe 4 | 76 Min. + 3 | 2.858 | etwa 19 Min. | Sätze (545 Wörter mit allen neun) und vier Merkmale (564 mit Vorschlag) |
 | Etappe 5 | 78 Min. + 3 | 3.038 | etwa 20 Min. | Drei Verfahren (638 Wörter mit allen drei Karten, 20 Min.) |
@@ -155,13 +157,14 @@ Schätzung, nicht erprobt. Nach der ersten Stunde mit der Beobachtung vergleiche
 python3 build.py
 ```
 
-setzt `src/seite.html`, `src/seite.css`, `src/daten-jahr.js` (Etappen), `src/kern.js` (Stand, Blatt-Rahmen, Bausteine), `src/blatt-e1.js`, `src/blatt-e3.js`, `src/blatt-bausteine.js` (gemeinsame Bausteine der Fassung 5.0), `src/blatt-e2.js`, `src/blatt-e4.js` bis `src/blatt-e8.js`, `src/hub.js` (Kompass, Lernspur, Sichern), `src/start.js` und die Schriften aus `fonts/` zu `index.html` zusammen.
+setzt `src/seite.html`, `src/seite.css`, `src/daten-jahr.js` (Etappen), `src/kern.js` (Stand, Blatt-Rahmen, Bausteine), `src/lk-kiste.js` (Erwartungshorizonte, verschlüsselt), `src/lk-schloss.js` (Lehrkraftansicht, Erinnerung ans Sichern), `src/blatt-e1.js`, `src/blatt-e3.js`, `src/blatt-bausteine.js` (gemeinsame Bausteine der Fassung 5.0), `src/blatt-e2.js`, `src/blatt-e4.js` bis `src/blatt-e8.js`, `src/hub.js` (Kompass, Lernspur, Sichern), `src/start.js` und die Schriften aus `fonts/` zu `index.html` zusammen.
 
 ## Geprüft und nicht geprüft
 
 - **Gelaufen (automatisch, Chromium, 18.11.2026):** alle acht Arbeitsblätter vollständig wie eine Lernende durchgearbeitet – mit Freigabe auf Ansage, Rückmeldung erst nach dem Festlegen, Register und Fortschritt (Etappe 5 zusätzlich bei 390 × 844, Etappe 7 bei 820 × 1180); ein Stand aus Fassung 4.0 mit Einstiegsblatt wird richtig übernommen; Stand nach Neuladen, Sichern und Laden als Datei, falsche Datei, »Eingaben dieses Blatts löschen«, »Alle Eingaben löschen«, Ansicht für den Beamer und »Weniger Bewegung« nach Neuladen, alte Adressen. Breiten 390, 820, 1024, 1180, 1280 × 720 und 1440 ohne waagrechten Überlauf; keine Schrift unter 16 Pixel und keine Zielfläche unter 44 Pixel in allen Blättern und auf der Startseite; Schrift in allen Grafiken wirksam mindestens 16 Pixel; keine doppelten IDs, alle Felder beschriftet; keine Abrufe von fremden Servern, keine Fehler in der Konsole. Druck: alle acht Deckblätter je eine Seite, alle Schreibblätter je eine Seite, alle acht Zusammenfassungen je zwei Seiten, Plakat eine Seite, Lernspur mit acht Etappen zwei Seiten (mit sehr langen Sätzen drei). Erster Knopf bei 1280 × 720 gemessen (Ausnahme: Szenenseiten). Bildschirmfotos angesehen.
-- **Nicht gelaufen:** Safari auf einem echten iPad (hoch und quer), VoiceOver, Zoom 200 %, echter Beamer, echter Drucker und GoodNotes, Moodle, axe, Impeccable und Taste Skill.
-- **Bekannt:** Ohne JavaScript bleiben Kompass und Blätter leer. Auf dem Telefon (390 Pixel) überdecken die Linien des Begriffsnetzes andere Karten; die Beschriftung der Linien steht dort nur in der Liste darunter. Auf den Szenenseiten liegt der erste Knopf bei 1280 × 720 unter dem ersten Bildschirm (begründete Ausnahme).
+- **Gelaufen für Fassung 5.1 (automatisch, Chromium, 09.12.2026):** Etappe 1 vollständig durchgearbeitet – Herrschafts-Frage vor dem Lesetext, drei Definitionen über der Matte, keine Verbindungen, Vorschlag je Fall erst nach der Festlegung, Bild ab fünf Fällen, Kernsatz erst nach der Frage zur Form, Bild über dem eigenen Satz. »Nicht gesichert« erscheint nach einer Eingabe und verschwindet nach dem Sichern; Warnbildschirm, Datei aus dem Dialog, Erinnerung beim nächsten Öffnen, Nachfrage beim Schließen (Chromium). Lehrkraftansicht: ohne Passwort kein Erwartungshorizont im Dokument, falsches Passwort abgewiesen, Kleinschreibung geht, alle Aufträge offen, Erwartungshorizont am Auftrag und auf der Hinweisseite, bleibt nach Neuladen im Tab, »beenden« schließt sie. Zusammenfassung zwei Seiten, Schreibblatt Auftrag 5 eine Seite; 820 × 1180 und 390 × 844 ohne waagrechten Überlauf der Seite; Etappen 2 bis 8 öffnen ohne Fehler; keine fremden Server.
+- **Nicht gelaufen:** Safari auf einem echten iPad (hoch und quer) – dort besonders: Nachfrage beim Schließen (gibt es in Safari nicht) und Entschlüsseln; VoiceOver, Zoom 200 %, echter Beamer, echter Drucker und GoodNotes, Moodle, axe, Impeccable und Taste Skill.
+- **Bekannt:** Ohne JavaScript bleiben Kompass und Blätter leer. Auf dem Telefon (390 Pixel) scrollt das Bild aus den Fällen in sich waagrecht. Auf den Szenenseiten liegt der erste Knopf bei 1280 × 720 unter dem ersten Bildschirm (begründete Ausnahme).
 
 ## Schriften
 

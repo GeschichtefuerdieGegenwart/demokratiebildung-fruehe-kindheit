@@ -830,6 +830,79 @@ table.zf-pruef{width:100%;table-layout:fixed}
   body[data-druck=sb] .feld{gap:2pt}
   body[data-druck=sb] .feld label{font-size:10.5pt;line-height:1.3}
 }
+/* ===== Fassung 5.1 · Etappe 1: Formen mit Definition, Prinzipien, Bild aus den Fällen, Lehrkraftansicht, Sichern ===== */
+.form__ort{font:600 1rem/1.35 var(--sans);color:var(--c)}
+.form--g .form__ort{color:var(--g)}
+.form__def{font:500 1.08rem/1.45 var(--serif)}
+.form__frage{font:italic 500 1.05rem/1.35 var(--serif);color:var(--leise)}
+.drei--knapp .form{padding:12px 14px;gap:5px}
+.drei--knapp .form__def{font-size:1rem}
+@media (min-width:640px){.drei--knapp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feldz--hg .feldz__name,.feldz--hl .feldz__name,.feldz--gl .feldz__name,.feldz--hgl .feldz__name{font-size:.95rem;line-height:1.2}
+/* Prinzipien markieren: Wort und Zeichen tragen die Bedeutung, die Farbe hilft nur */
+.pm{display:grid;gap:6px;max-width:52rem}
+.pm__zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:8px 12px;background:var(--papier);border-radius:var(--r-klein)}
+.pm__text{display:grid;gap:1px;min-width:0}
+.pm__text b{font:600 1.02rem/1.3 var(--sans)}
+.pm__text span{font-size:1rem;line-height:1.35;color:var(--leise)}
+.pm__wahl{display:flex;gap:6px;flex-wrap:wrap}
+.pm__wahl .btn{min-width:6.5rem}
+.pm__wahl .btn.pm--b[aria-pressed=true]{background:var(--gut);border-color:var(--gut)}
+.pm__wahl .btn.pm--v[aria-pressed=true]{background:var(--schwach);border-color:var(--schwach)}
+.pm__wahl .btn.pm--b[aria-pressed=true]::before{content:"✓ "}
+.pm__wahl .btn.pm--v[aria-pressed=true]::before{content:"✗ "}
+.pm--fest .btn:not([aria-pressed=true]){opacity:.55}
+@media (max-width:560px){.pm__zeile{grid-template-columns:1fr}}
+.pm-liste{list-style:none;padding:0!important}
+.abschnitt-klein{font:600 1.15rem/1.25 var(--serif);color:var(--petrol)}
+.vorschlag li[data-art=b] b{color:var(--gut)}.vorschlag li[data-art=v] b{color:var(--schwach)}
+/* Das Bild aus den Fällen */
+.pmx{border-collapse:separate;border-spacing:0;width:100%;font-size:1rem;line-height:1.3}
+.pmx th,.pmx td{padding:7px 8px;border-bottom:1px solid var(--linie);text-align:center;vertical-align:middle}
+.pmx tbody th{text-align:left;display:table-cell;min-width:9rem}
+.pmx tbody th span{display:block;font-weight:400;color:var(--leise);font-size:.95rem}
+.pmx thead th b{display:block;font:600 1.05rem/1.2 var(--serif)}
+.pmx thead th span{display:block;font-weight:400;font-size:.85rem;color:var(--leise);line-height:1.2;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:600px){.pmx tbody th span,.pmx thead th span{display:none}.pmx tbody th{min-width:0}.pmx td{min-width:2.2rem;padding:6px 2px}}
+.pmx--klein td{min-width:2.4rem;padding:6px 4px}.pmx--klein thead th{padding:6px 4px}
+.pmx__gruppe{font:600 .95rem/1.2 var(--sans);color:var(--petrol);background:var(--eis-hell);border-radius:var(--r-klein) var(--r-klein) 0 0}
+.pmx__gruppe--s{background:var(--sand);color:var(--leise)}
+.pmx__trenn{border-left:3px solid var(--petrol)}
+.pmx td{font:700 1.25rem/1 var(--sans);min-width:3rem}
+.pmx--b{color:var(--gut);background:var(--gut-hell)}
+.pmx--v{color:var(--schwach);background:var(--schwach-hell)}
+.pmx--offen{color:var(--rand)}
+.pmx--klein tbody th{min-width:7.5rem}
+.pmx-rahmen{display:grid;gap:8px}
+/* Lehrkraftansicht */
+.ewh{border:2px solid var(--kuli);border-radius:var(--r-klein);background:var(--kuli-hell);padding:4px 16px;max-width:52rem}
+.ewh>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--kuli);font:600 1rem/1.3 var(--sans)}
+.ewh__in{display:grid;gap:8px;padding:6px 0 14px}
+.ewh__in ul{padding-left:1.2em;display:grid;gap:6px}
+.ewh__h{font:600 1.05rem/1.3 var(--sans);color:var(--kuli);margin-top:4px}
+.lk-schloss{border:2px solid var(--kuli);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px;max-width:46rem;background:#fff}
+.lk-schloss h2{font:600 1.2rem/1.25 var(--serif);color:var(--kuli)}
+.lk-schloss input{font:400 1.1rem/1.4 var(--sans);padding:10px 14px;border:1.5px solid var(--rand);border-radius:var(--r-klein);min-height:48px;width:100%;max-width:22rem}
+.lk-alle{display:grid;gap:14px}
+.lk-alle>section{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--linie)}
+/* Kopf: Lehrkraftansicht und »nicht gesichert« */
+.kopf__status{display:flex;gap:8px;align-items:center;margin-left:auto}
+.kopf__status:empty{display:none}
+.kopf__status{flex-shrink:0}
+.kopf__marke{min-height:40px;padding:4px 12px;border-radius:999px;font:600 .95rem/1.2 var(--sans);border:1.5px solid currentColor;background:#fff;cursor:pointer;white-space:nowrap}
+.kopf__zurueck{white-space:nowrap}
+@media (max-width:1280px){.kopf:has(.kopf__status:not(:empty)) .marke span:last-child{display:none}}
+.kopf__marke--lk{color:var(--kuli)}
+.kopf__marke--sicher{color:var(--schwach)}
+.kopf__marke--sicher::before{content:"● "}
+@media (max-width:760px){.kopf__marke{font-size:.85rem;padding:4px 10px}}
+.sicher-dlg{max-width:34rem;width:calc(100% - 32px);border:0;border-radius:var(--r);padding:22px 24px;background:var(--flaeche);color:var(--tinte);box-shadow:0 20px 60px -20px rgba(23,41,44,.5)}
+.sicher-dlg::backdrop{background:rgba(23,41,44,.45)}
+.sicher-dlg h2{font:600 1.4rem/1.25 var(--serif);color:var(--petrol);margin-bottom:10px}
+.sicher-dlg ol{padding-left:1.3em;display:grid;gap:6px;margin:10px 0 16px}
+.sicher-dlg[open]:not([data-modal]){position:fixed;inset:10vh 16px auto;margin:auto;z-index:60}
+.ende-sichern{align-items:center}
+@media print{.ewh:not([open]),.lk-schloss,.kopf__status,.sicher-dlg,.ende-sichern{display:none!important}.pmx td{font-size:11pt}}
 </style>
 </head>
 <body>
@@ -837,6 +910,7 @@ table.zf-pruef{width:100%;table-layout:fixed}
 
 <header class="kopf">
   <a class="marke" href="#start"><span class="marke__rose" aria-hidden="true"></span><span>Demokratie, jetzt und in Zukunft</span></a>
+  <div class="kopf__status" id="kopf-status"></div>
   <div class="kopf__ort" id="kopf-ort"></div>
 </header>
 
@@ -929,6 +1003,7 @@ table.zf-pruef{width:100%;table-layout:fixed}
 var DATEN = {
   schluessel: "wpb-demokratie-leitfaden:v4",
   schluesselAlt: "wpb-demokratie-leitfaden:v3",
+  sicherOrt: "in Ihren Ordner für das Wahlfach", /* wohin die Lernenden die gesicherte Datei legen – hier anpassen */
   hier: 0, /* Etappe, in der die Klasse gerade arbeitet (0 = Etappe 1). Hier umstellen, wenn die Klasse weiterzieht. */
   blick: ["Verstehen", "Reflektieren", "Handeln", "Positionieren"],
   urteilWort: { zentral: "Das trifft den Kern.", begruendbar: "Lässt sich begründen.", kaum: "Passt kaum." },
@@ -1200,7 +1275,15 @@ function migriere(a) {
   if (a.alltag) { w["e3.alltag"] = { auf: a.alltag }; frei("e3", "a5"); }
   return s;
 }
-function speichere() { try { window.localStorage.setItem(D.schluessel, JSON.stringify(S)); } catch (e) { /* privat oder voll: die Seite läuft weiter */ } }
+/* Fingerabdruck der eigenen Arbeit (Antworten und Texte, ohne Ansicht und Navigation): zeigt, ob seit dem letzten Sichern als Datei etwas dazukam */
+function fingerabdruck() { var t = JSON.stringify([S.w, S.t]), x = 5381; for (var i = 0; i < t.length; i++) x = ((x << 5) + x + t.charCodeAt(i)) | 0; return String(x); }
+function hatArbeit() { return Object.keys(S.w || {}).length > 0 || Object.keys(S.t || {}).length > 0; }
+function ungesichert() { return hatArbeit() && fingerabdruck() !== S.gfp; }
+function speichere() {
+  var fp = fingerabdruck(); if (fp !== S.fp) { S.fp = fp; S.aend = Date.now(); }
+  try { window.localStorage.setItem(D.schluessel, JSON.stringify(S)); } catch (e) { /* privat oder voll: die Seite läuft weiter */ }
+  kopfStatus();
+}
 var speichereBald = bald(speichere, 250);
 function W(key, start) { if (!S.w[key]) S.w[key] = start || {}; return S.w[key]; }
 function txt(k) { return S.t[k] || ""; }
@@ -1509,7 +1592,7 @@ function AUF(def, id) { return def.auftraege.filter(function (a) { return a.id =
 function istFertig(a) { if (!a) return false; try { return a.fertig ? !!a.fertig() : !!BS(a.blatt.id).durch[a.id]; } catch (e) { return false; } }
 function istOffen(a) {
   var b = BS(a.blatt.id);
-  if (!a.frei || a.frei === "offen" || b.alle || b.frei[a.id]) return true;
+  if (LK.offen || !a.frei || a.frei === "offen" || b.alle || b.frei[a.id]) return true;
   if (a.frei === "antwort") return istFertig(AUF(a.blatt, a.nach));
   return false;
 }
@@ -1618,7 +1701,9 @@ function dateiSichern(status) {
   var inhalt = JSON.stringify({ art: "wpb-demokratie-lernspur", version: 4, gesichert: new Date().toISOString(), stand: S }, null, 1);
   var blob = new Blob([inhalt], { type: "application/json" });
   var a = h("a", { href: URL.createObjectURL(blob), download: "demokratiebildung-mein-stand-" + datum + ".json" });
-  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  /* in einem offenen Dialog ist alles außerhalb träge (inert) – der Link muss dann im Dialog liegen */
+  (document.querySelector("dialog[open]") || document.body).appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  S.gfp = fingerabdruck(); S.gesichert = Date.now(); speichere();
   if (status) status.textContent = "Gesichert als »demokratiebildung-mein-stand-" + datum + ".json«. Auf dem iPad liegt die Datei in der Dateien-App unter »Downloads«.";
 }
 function dateiLaden(input, status, frageBox, nachher) {
@@ -1629,7 +1714,7 @@ function dateiLaden(input, status, frageBox, nachher) {
     input.value = "";
     if (!x || x.art !== "wpb-demokratie-lernspur" || !x.stand) { status.textContent = "Diese Datei passt nicht. Laden Sie eine Datei, die Sie hier gesichert haben."; return; }
     var tag = new Date(x.gesichert).toLocaleDateString("de-DE");
-    var ja = knopf("Ja, laden", { art: "primaer", klick: function () { S = norm(x.stand); speichere(); frageBox.hidden = true; if (nachher) nachher(); } });
+    var ja = knopf("Ja, laden", { art: "primaer", klick: function () { S = norm(x.stand); S.gfp = fingerabdruck(); speichere(); frageBox.hidden = true; if (nachher) nachher(); } });
     frageBox.textContent = "";
     haenge(frageBox, [p("<b>Stand vom " + tag + " laden?</b> Was jetzt auf diesem Gerät steht, wird ersetzt."), h("div", { class: "reihe" }, ja, knopf("Nein, nichts ändern", { klick: function () { frageBox.hidden = true; status.textContent = "Nichts geändert."; } }))]);
     frageBox.hidden = false; ja.focus();
@@ -1707,7 +1792,7 @@ function auftragSeite(def, a, main) {
   var teil = h("section", { class: "ab-teil" });
   main.appendChild(teil);
   if (offen) {
-    BS(def.id).gesehen = BS(def.id).gesehen || {}; a.seite(teil);
+    BS(def.id).gesehen = BS(def.id).gesehen || {}; lkEinschub(def, a, teil); a.seite(teil);
     if (a.schreib) teil.appendChild(h("div", { class: "reihe schreib-druck" }, knopf("Als Schreibblatt drucken", { klick: function () { drucke("sb"); } }), h("span", { class: "meta", text: "Ein Blatt A4 mit leeren Linien – zum Schreiben von Hand." })));
   }
   else zuSeite(def, a, teil);
@@ -1744,7 +1829,8 @@ function fokusTitel() {
 
 function lehrkraft(def, main) {
   main.appendChild(h("h1", { class: "ab-h", id: "seitentitel", tabindex: "-1", text: "Hinweise für die Lehrkraft" }));
-  main.appendChild(p("Offen und ohne Lösungen. Die Rückmeldetexte erscheinen den Lernenden ohnehin erst nach ihrer Festlegung. Erwartungshorizonte gehören nicht in diese Seite.", "meta lauf"));
+  main.appendChild(p("Diese Hinweise sind offen. Die Erwartungshorizonte sind verschlüsselt: Sie erscheinen erst in der Lehrkraftansicht, nach dem Passwort.", "meta lauf"));
+  main.appendChild(lkSchloss(def));
   if (def.papier) main.appendChild(h("p", { class: "lauf" }, h("b", { text: "Papierfrage: " }), def.papier));
   var b = BS(def.id);
   main.appendChild(h("div", { class: "reihe" },
@@ -1756,6 +1842,7 @@ function lehrkraft(def, main) {
   main.appendChild(h("div", { class: "tabelle-rahmen" }, tab));
   main.appendChild(p("Summe der Zeiten: " + summe + " Minuten (geschätzt, nicht erprobt; ein Extra zählt nicht mit). »Lehrfunktion« nach den Phasen aus Kidu: Einstieg · Erarbeitung · Sichern und üben · Übertragen und Ausblick. »Was das Gerät tut« folgt den sechs Prinzipien aus Kidu: Verdecken · Rückmelden · Messen · Variieren · Stufen · Bündeln.", "meta"));
   (def.lk || []).forEach(function (x) { main.appendChild(h("h2", { class: "abschnitt", text: x[0] })); haenge(main, Array.isArray(x[1]) ? liste(x[1]) : p(x[1])); });
+  lkAlle(def, main);
   main.appendChild(h("div", { class: "ab-fuss" }, h("button", { type: "button", class: "btn", on: { click: function () { geh(def.id, "deck"); } } }, "‹ Deckblatt")));
   fokusTitel();
 }
@@ -1777,11 +1864,156 @@ function spurFeld(box, def) {
   box.appendChild(feld(def.spur, { label: def.spurFrage || "Ihr Satz für die Lernspur", hilfe: "Er erscheint im Kompass unter »Ihr roter Faden durch das Jahr«.", platz: def.spurAnfang, rows: 3, zaehl: true, bei: function () { frisch(); } }));
 }
 </script>
-<script>/* ===== Etappe 1 · Arbeitsblatt »Drei Formen – ein Ganzes« (Doppelstunde, 90 Minuten) =====
-   Aus der Lernseite von Version 2 übernommen und in den Blatt-Standard gesetzt. Quellen: Arbeitsblätter DS 1, Impulsvortrag Teil I.
-   Status: Rückmeldetexte und die sechs Prüffragen des Dreibeins sind Vorschläge; die Kita-Fälle A–F sind ausgedacht. */
+<script>/* Erwartungshorizonte, verschlüsselt (AES-GCM 256, PBKDF2-SHA-256). Erzeugt mit tools/lk-verschluesseln.js am 2026-12-09. Klartext liegt nicht im Repository. */
+var LK_KISTE = {"v":1,"iter":600000,"salt":"wgNKjWMGzkMMCApVWzp2qg==","iv":"gQSJwVgArGeUsCPp","daten":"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"};
+
+/* ===== Lehrkraftansicht und Sichern-Erinnerung (Fassung 5.1, 09.12.2026) =====
+   Lehrkraftansicht: Mit dem Passwort sind alle Aufträge offen, und an jedem Auftrag steht oben (eingeklappt) der
+   Erwartungshorizont. Die Erwartungshorizonte liegen nur verschlüsselt in der Seite (LK_KISTE aus src/lk-kiste.js):
+   AES-GCM 256, Schlüssel per PBKDF2-SHA-256. Das Passwort steht nirgends im Quelltext; Groß- und Kleinschreibung
+   zählen nicht. Ein kurzes Wort lässt sich erraten – das ist eine Bremse, kein Tresor. Klartext nur in privat/.
+   Die Ansicht gilt für diesen Tab (sessionStorage) und endet mit »Lehrkraftansicht beenden« oder beim Schließen.
+   Sichern-Erinnerung: Wer seit dem letzten »Stand als Datei sichern« etwas eingetragen hat, sieht oben
+   »Nicht gesichert«. Beim Schließen fragt der Browser nach (auf dem iPad meist nicht – Safari kennt das nicht);
+   darum erinnert die Seite beim nächsten Öffnen und am Ende jedes Blatts. */
+var LK = { offen: false, daten: null };
+var LK_SITZUNG = "wpb-demokratie-lk";
+
+function b64zuBytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function lkEntschluesseln(pw) {
+  if (!window.crypto || !window.crypto.subtle || typeof LK_KISTE === "undefined") return Promise.reject(new Error("kein-crypto"));
+  var k = LK_KISTE;
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(String(pw).trim().toLowerCase()), "PBKDF2", false, ["deriveKey"])
+    .then(function (basis) { return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64zuBytes(k.salt), iterations: k.iter, hash: "SHA-256" }, basis, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+    .then(function (schl) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64zuBytes(k.iv) }, schl, b64zuBytes(k.daten)); })
+    .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+}
+function lkAn(pw, daten) {
+  LK.offen = true; LK.daten = daten;
+  try { sessionStorage.setItem(LK_SITZUNG, pw); } catch (e) { /* ohne Sitzungsspeicher gilt die Ansicht bis zum Neuladen */ }
+  document.documentElement.setAttribute("data-lk", "");
+  kopfStatus();
+}
+function lkAus() {
+  LK.offen = false; LK.daten = null;
+  try { sessionStorage.removeItem(LK_SITZUNG); } catch (e) { /* nichts zu tun */ }
+  document.documentElement.removeAttribute("data-lk");
+  kopfStatus(); neuZeigen();
+}
+function neuZeigen() { if (AKT.blatt && !$("#v-blatt").hidden) zeigeBlatt(AKT.blatt.id, AKT.seite); else if (typeof zeigeKompass === "function") zeigeKompass(); }
+/* Beim Laden: Ist der Tab schon entsperrt, still wieder öffnen */
+function lkStart() {
+  var pw = null; try { pw = sessionStorage.getItem(LK_SITZUNG); } catch (e) { pw = null; }
+  if (!pw) return;
+  lkEntschluesseln(pw).then(function (d) { lkAn(pw, d); neuZeigen(); }).catch(function () { try { sessionStorage.removeItem(LK_SITZUNG); } catch (e) { /* egal */ } });
+}
+
+/* Ein Erwartungshorizont: [[Überschrift, [Punkt, …] oder Absatz], …] */
+function ewhInhalt(eintraege) {
+  var d = h("div", { class: "ewh__in" });
+  (eintraege || []).forEach(function (x) {
+    if (x[0]) d.appendChild(h("h3", { class: "ewh__h", text: x[0] }));
+    if (Array.isArray(x[1])) d.appendChild(liste(x[1])); else if (x[1]) d.appendChild(p(x[1]));
+  });
+  return d;
+}
+function lkEinschub(def, a, teil) {
+  if (!LK.offen || !LK.daten || !LK.daten[def.id] || !LK.daten[def.id][a.id]) return;
+  teil.appendChild(h("details", { class: "ewh" }, h("summary", {}, h("b", { text: "Erwartungshorizont" }), " · nur in der Lehrkraftansicht"), ewhInhalt(LK.daten[def.id][a.id])));
+}
+function lkSchloss(def) {
+  var box = h("section", { class: "lk-schloss", "aria-labelledby": "lk-schloss-t" }, h("h2", { id: "lk-schloss-t", text: "Lehrkraftansicht" }));
+  if (LK.offen) {
+    haenge(box, [p("Die Lehrkraftansicht ist an. Alle Aufträge sind offen, und an jedem Auftrag steht oben – eingeklappt – der Erwartungshorizont. Unten auf dieser Seite stehen alle Erwartungshorizonte dieses Blatts."),
+      h("div", { class: "reihe" }, knopf("Lehrkraftansicht beenden", { klick: function () { lkAus(); } }), h("span", { class: "meta", text: "Endet auch, wenn Sie den Tab schließen." }))]);
+    return box;
+  }
+  var id = "lk-pw-" + def.id;
+  var eingabe = h("input", { type: "password", id: id, autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
+  var status = h("p", { class: "meta", role: "status", "aria-live": "polite" });
+  var kn = knopf("Entsperren", { art: "primaer", klick: los });
+  eingabe.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); los(); } });
+  function los() {
+    var pw = eingabe.value; if (!pw.trim()) { status.textContent = "Bitte das Passwort eingeben."; return; }
+    kn.disabled = true; status.textContent = "Prüfe …";
+    lkEntschluesseln(pw).then(function (d) { lkAn(pw, d); zeigeBlatt(def.id, "lk"); })
+      .catch(function (e) { kn.disabled = false; status.textContent = e && e.message === "kein-crypto" ? "Dieser Browser kann hier nicht entschlüsseln. Öffnen Sie die Seite über ihre Adresse im Netz (https)." : "Das Passwort passt nicht."; eingabe.select(); });
+  }
+  haenge(box, [p("Mit dem Passwort öffnen sich alle Aufträge, und die Erwartungshorizonte erscheinen. Nur für das Gerät der Lehrkraft."),
+    h("label", { for: id, class: "h4", text: "Passwort" }), eingabe, h("div", { class: "reihe" }, kn), status]);
+  return box;
+}
+function lkAlle(def, main) {
+  if (!LK.offen || !LK.daten) return;
+  if (!LK.daten[def.id]) { main.appendChild(p("Für dieses Blatt gibt es noch keine Erwartungshorizonte.", "meta")); return; }
+  var d = LK.daten[def.id], alle = h("div", { class: "lk-alle" });
+  main.appendChild(h("h2", { class: "abschnitt", text: "Erwartungshorizonte dieses Blatts" }));
+  if (d._ueber) alle.appendChild(ewhInhalt(d._ueber));
+  def.auftraege.forEach(function (a) {
+    if (!d[a.id]) return;
+    alle.appendChild(h("section", {}, h("h3", { class: "abschnitt-klein" }, (a.zusatz ? "Extra · " : "Auftrag " + a.nr + " · ") + a.name), ewhInhalt(d[a.id]),
+      h("div", { class: "reihe nodruck" }, knopf("Zu Auftrag " + a.nr, { art: "klein", klick: function () { geh(def.id, a.id); } }))));
+  });
+  main.appendChild(alle);
+}
+
+/* ---------- Kopf: Lehrkraftansicht und »Nicht gesichert« ---------- */
+function kopfStatus() {
+  var k = document.getElementById("kopf-status"); if (!k) return;
+  k.textContent = "";
+  if (LK.offen) k.appendChild(h("button", { type: "button", class: "kopf__marke kopf__marke--lk", title: "Lehrkraftansicht beenden", "aria-label": "Lehrkraftansicht beenden", on: { click: function () { lkAus(); } } }, "Lehrkraft ✕"));
+  if (ungesichert()) k.appendChild(h("button", { type: "button", class: "kopf__marke kopf__marke--sicher", on: { click: function () { sicherDialog(); } } }, "Nicht gesichert"));
+}
+
+/* ---------- Warnbildschirm: Haben Sie Ihren Stand gesichert? ---------- */
+function sicherDialog(anlass) {
+  var dlg = document.getElementById("sicher-dlg");
+  if (!dlg) { dlg = h("dialog", { id: "sicher-dlg", class: "sicher-dlg", "aria-labelledby": "sicher-dlg-t" }); document.body.appendChild(dlg); }
+  dlg.textContent = "";
+  var status = h("p", { class: "meta", role: "status", "aria-live": "polite" });
+  function zu() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  var sichern = knopf("Stand als Datei sichern", { art: "primaer", klick: function () { dateiSichern(status); sichern.textContent = "Noch einmal sichern"; schliessen.textContent = "Fertig"; } });
+  var schliessen = knopf(anlass === "start" ? "Später" : "Schließen", { klick: zu });
+  haenge(dlg, [
+    h("h2", { id: "sicher-dlg-t", text: anlass === "start" ? "Beim letzten Mal nicht gesichert" : "Haben Sie Ihren Stand gesichert?" }),
+    p(anlass === "start" ? "Seit Sie zuletzt gesichert haben, sind Antworten dazugekommen. Sie liegen nur in diesem Browser auf diesem Gerät. Sichern Sie sie jetzt als Datei." : "Ihre Antworten liegen nur in diesem Browser auf diesem Gerät. Wird der Verlauf gelöscht oder wechseln Sie das Gerät, sind sie weg."),
+    h("ol", {}, ["Tippen Sie auf <b>»Stand als Datei sichern«</b>.", "Legen Sie die Datei " + D.sicherOrt + " ab. Auf dem iPad liegt sie zuerst in der Dateien-App unter »Downloads«.", "In der nächsten Stunde: <b>»Stand aus Datei laden«</b> – links im Register unter »Sichern · Laden · Ansicht«."].map(function (t) { return h("li", { html: t }); })),
+    h("div", { class: "reihe" }, sichern, schliessen), status]);
+  if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); dlg.setAttribute("data-modal", ""); }
+  else dlg.setAttribute("open", "");
+  sichern.focus();
+}
+/* Ende eines Blatts: erst sichern, dann umdrehen */
+function ende(box) {
+  box.appendChild(h("div", { class: "reihe ende-sichern" }, knopf("Stand als Datei sichern", { art: "dunkel", klick: function () { sicherDialog(); } }), h("span", { class: "meta", text: "Bevor Sie das Tablet umdrehen – damit nichts verloren geht." })));
+  box.appendChild(p("Fertig? Sichern Sie Ihren Stand, dann drehen Sie Ihr Tablet um.", "ende"));
+}
+/* Beim Schließen: Der Browser fragt nach, wenn seit dem letzten Sichern etwas dazukam. Eigenen Text erlauben Browser hier nicht. */
+window.addEventListener("beforeunload", function (e) { if (ungesichert()) { e.preventDefault(); e.returnValue = ""; return ""; } });
+/* Beim Öffnen: Ist die letzte Arbeit älter als 20 Minuten und nicht gesichert, einmal je Sitzung erinnern */
+function sicherStart() {
+  var schon = false; try { schon = !!sessionStorage.getItem("wpb-demokratie-erinnert"); } catch (e) { schon = true; }
+  if (schon || !ungesichert() || Date.now() - (S.aend || 0) < 20 * 60 * 1000) return;
+  try { sessionStorage.setItem("wpb-demokratie-erinnert", "1"); } catch (e) { /* egal */ }
+  setTimeout(function () { sicherDialog("start"); }, 400);
+}
+
+/* ===== Etappe 1 · Arbeitsblatt »Drei Formen – ein Ganzes« (Doppelstunde, 90 Minuten) – Fassung 5.1 =====
+   Neu am 09.12.2026 nach der ersten Erprobung: Herrschaft und Demokratie werden zuerst geklärt, die drei Formen
+   haben je eine Definition mit Ort und Leitfrage; beim Legen stehen die Definitionen über der Matte, die Verbindungen
+   sind gestrichen. Auftrag 4 fragt nicht mehr »Welche Form?«, sondern »Welche Prinzipien werden beachtet oder verletzt?«
+   und leitet daraus ab, welche Form in der Kita entscheidet. Auftrag 5 zeigt diese Ergebnisse über dem eigenen Satz.
+   Quellen: Arbeitsblätter DS 1, Impulsvortrag Teil I und III (Kap. 9–12). Status: Rückmeldungen sind Vorschläge;
+   die Kita-Fälle A–G sind ausgedacht. */
 D.e1 = {
   these: "»Demokratie beginnt nicht im Bundestag. Sie beginnt in der Kita.«",
+  herrschaft: {
+    frage: "Die Fachkräfte legen fest, wann Mittagsruhe ist. Alle Kinder halten sich daran. Ist das Herrschaft?",
+    optionen: [
+      ["Ja: Erwachsene entscheiden verbindlich für die Kinder, und die Kinder folgen.", "zentral", "Genau. Herrschaft gibt es überall, wo einige verbindlich für andere entscheiden – auch in der Kita. Die Frage ist nicht, ob es sie gibt, sondern wie sie begründet und begrenzt wird."],
+      ["Nein: Herrschaft gibt es nur im Staat, mit Gesetzen, Gerichten und Polizei.", "kaum", "Naheliegend, weil man bei Herrschaft an Regierungen denkt. Herrschaft beginnt aber im Kleinen: Wer entscheidet verbindlich für andere – und die folgen?"],
+      ["Nur dann, wenn die Fachkräfte dabei Druck machen oder strafen.", "begruendbar", "Druck macht Herrschaft sichtbar. Sie ist aber auch da, wenn alle freundlich folgen. Entscheidend ist, wer verbindlich bestimmt."]]
+  },
   lesetext: [
     [["l1", "Demokratie ist mehr als das Kreuz auf dem Wahlzettel."], ["l2", "Und auch mehr als der Wille der Mehrheit."], ["l3", "Demokratie beruht auf der Vorstellung der Menschenwürde: Jeder Mensch hat unveräußerliche Rechte."]],
     [["l4", "Meist ist mit Demokratie eine Herrschaftsform gemeint, die auf Volkssouveränität und politischer Gleichheit gründet."], ["l5", "Volkssouveränität heißt: Die Herrschaft geht vom Volk aus, sie wird durch das Volk oder gewählte Vertreterinnen und Vertreter ausgeübt und zu seinem Nutzen eingesetzt."], ["l6", "Grundrechte und Rechtsstaat schützen den Einzelnen vor staatlicher Willkür."], ["l7", "Politische Gleichheit heißt: Alle Bürgerinnen und Bürger haben die gleichen Wahl- und Beteiligungsrechte – unabhängig von Geschlecht, Herkunft oder Konfession."]]
@@ -1789,69 +2021,105 @@ D.e1 = {
   leseLk: ["l2", "l3", "l6"],
   leseRueck: "Die Lehrkraft schlägt drei Stellen vor (gelb, mit Unterstrich): Satz 2 sagt es direkt. Satz 3 nennt den Grund – Rechte, die jedem Menschen zustehen. Satz 6 nennt das Mittel – Grundrechte und Rechtsstaat schützen auch den, der überstimmt wurde. Andere Stellen können ebenfalls passen, wenn Ihre Begründung trägt.",
   formen: { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform" },
+  /* Je Form: Ort · Definition · Leitfrage · Merkmale (Stichworte nach Himmelmann) · Brücke zur Kita */
+  formDef: [
+    { f: "h", name: "Herrschaftsform", ort: "im Staat und seinen Einrichtungen",
+      def: "Demokratie als Herrschaftsform regelt, wie Macht vergeben, kontrolliert und begrenzt wird.",
+      frage: "Wer entscheidet – und wer begrenzt die Macht?",
+      merkmale: "Wahlen, Gewaltenteilung, Rechtsstaat, Grund- und Menschenrechte, Mehrheitsprinzip <b>und</b> Minderheitenschutz.",
+      kita: "Eine Kita ist kein Staat. Trotzdem gibt es Herrschaft: Wer darf was entscheiden? Welche Rechte der Kinder sind verbindlich? Gibt es einen Weg für Beschwerden? Feste Formen dafür sind Kinderkonferenz, Kita-Verfassung und Beschwerdeverfahren." },
+    { f: "g", name: "Gesellschaftsform", ort: "zwischen den Gruppen einer Gesellschaft",
+      def: "Demokratie als Gesellschaftsform heißt: Verschiedene Gruppen leben frei und friedlich nebeneinander, bringen ihre Interessen ein und tragen Streit fair aus.",
+      frage: "Haben alle Gruppen Platz – und eine Stimme?",
+      merkmale: "Vielfalt der Lebensweisen (Pluralismus), freie Medien und Öffentlichkeit, Vereine und Verbände, Engagement, friedlicher Streit zwischen Gruppen.",
+      kita: "In der Kita begegnen sich verschiedene Familienformen, Sprachen, Religionen und Lebenslagen. Erleben Kinder das als normal? Kommen alle vor – in Büchern, Liedern, Festen?" },
+    { f: "l", name: "Lebensform", ort: "im Alltag, von Mensch zu Mensch",
+      def: "Demokratie als Lebensform zeigt sich darin, wie Menschen im Alltag miteinander umgehen: ob sie einander achten, zuhören und beteiligen.",
+      frage: "Wie gehen wir hier und jetzt miteinander um?",
+      merkmale: "Zuhören, Würde achten, Toleranz, Fairness, Kompromisse aushandeln, Solidarität, Ungerechtigkeit widersprechen.",
+      kita: "Wird mir zugehört? Darf ich Nein sagen? Wird meine Beschwerde ernst genommen? Kinder erleben das beim Essen, beim Wickeln, im Morgenkreis, im Streit." }
+  ],
+  /* Legen: je Begriff der Schwerpunkt (kern) und Formen, zu denen er begründet auch passt (auch) */
   begriffe: [
-    { id: "b1", name: "Gewaltenteilung", kern: "h", auch: "", grund: "Macht wird auf Parlament, Regierung und Gerichte verteilt, damit sie sich gegenseitig kontrollieren." },
-    { id: "b2", name: "einander zuhören", kern: "l", auch: "g", grund: "Das ist Umgang im Alltag. Es trägt auch das Zusammenleben verschiedener Gruppen." },
-    { id: "b3", name: "freie Wahlen", kern: "h", auch: "g", grund: "Mit Wahlen vergibt das Volk Macht auf Zeit. Sie brauchen eine offene Gesellschaft, in der man sich frei eine Meinung bilden kann." },
-    { id: "b4", name: "gesellschaftliche Vielfalt", kern: "g", auch: "l", grund: "Es geht um das Zusammenleben verschiedener Gruppen. Im Alltag zeigt sich, ob Vielfalt anerkannt wird." },
-    { id: "b5", name: "Schutz von Minderheiten", kern: "h", auch: "gl", grund: "Das sind Rechte, die keine Mehrheit abschaffen kann. Sie wirken auch im Zusammenleben und im Alltag." },
-    { id: "b6", name: "Kompromisse aushandeln", kern: "l", auch: "g", grund: "So gehen Menschen im Alltag mit Streit um. Auch Gruppen und Verbände handeln Kompromisse aus." },
-    { id: "b7", name: "freie Medien", kern: "g", auch: "h", grund: "Medien schaffen Öffentlichkeit. Zugleich kontrollieren sie die Mächtigen." },
-    { id: "b8", name: "Verantwortung übernehmen", kern: "l", auch: "g", grund: "Das ist eine Haltung im Alltag. Sie trägt auch Vereine und Initiativen." },
-    { id: "b9", name: "Beschwerderechte", kern: "h", auch: "l", grund: "Ein verbindliches Verfahren begrenzt Macht. Im Alltag zeigt sich, ob eine Beschwerde ernst genommen wird." },
-    { id: "b10", name: "Diskriminierung widersprechen", kern: "l", auch: "gh", grund: "Wer widerspricht, handelt im Alltag. Es schützt das Zusammenleben und stützt sich auf Rechte." },
-    { id: "b11", name: "Interessenvertretungen", kern: "g", auch: "h", grund: "Verbände, Gewerkschaften oder ein Elternbeirat bündeln Interessen. Sie wirken auf Entscheidungen ein." },
-    { id: "b12", name: "Kinder an Entscheidungen beteiligen", kern: "l", auch: "h", grund: "Beteiligung beginnt im Alltag. Mit festen Verfahren wie der Kinderkonferenz wird daraus Herrschaftsform im Kleinen." }
+    { id: "n1", name: "Gewaltenteilung", kern: "h", auch: "", grund: "Macht wird auf Parlament, Regierung und Gerichte verteilt, damit sie sich gegenseitig kontrollieren." },
+    { id: "n2", name: "freie und gleiche Wahlen", kern: "h", auch: "", grund: "Mit Wahlen vergibt das Volk Macht auf Zeit – und kann sie wieder entziehen." },
+    { id: "n3", name: "Rechtsstaat", kern: "h", auch: "", grund: "Auch wer regiert, ist an Gesetze gebunden. Gerichte können das prüfen – so wird Macht begrenzt." },
+    { id: "n4", name: "Mehrheitsprinzip und Minderheitenschutz", kern: "h", auch: "l", grund: "Die Mehrheit entscheidet – aber nicht über die Grundrechte der Minderheit. Das ist eine Regel für die Macht. Im Alltag zeigt es sich, wenn auf die Wenigen Rücksicht genommen wird." },
+    { id: "n5", name: "Vielfalt der Lebensweisen (Pluralismus)", kern: "g", auch: "l", grund: "Verschiedene Gruppen, Familienformen, Religionen und Meinungen haben nebeneinander Platz. Im Alltag zeigt sich, ob diese Vielfalt anerkannt wird." },
+    { id: "n6", name: "freie Medien und Öffentlichkeit", kern: "g", auch: "h", grund: "Medien schaffen eine Öffentlichkeit, in der sich alle informieren und streiten können. Zugleich kontrollieren sie die Mächtigen." },
+    { id: "n7", name: "Vereine, Verbände, Gewerkschaften", kern: "g", auch: "h", grund: "Menschen schließen sich zusammen und vertreten gemeinsam ihre Interessen. Sie wirken auch auf politische Entscheidungen ein." },
+    { id: "n8", name: "Bürgerinitiativen und Ehrenamt", kern: "g", auch: "l", grund: "Menschen engagieren sich öffentlich für eine Sache – das trägt die Gesellschaft. Oft beginnt es damit, dass jemand im Alltag Verantwortung übernimmt." },
+    { id: "n9", name: "einander zuhören", kern: "l", auch: "", grund: "Das geschieht von Mensch zu Mensch, im Alltag." },
+    { id: "n10", name: "Kompromisse aushandeln", kern: "l", auch: "g", grund: "So gehen Menschen im Alltag mit Streit um. Auch Gruppen und Verbände handeln Kompromisse aus." },
+    { id: "n11", name: "andere Meinungen aushalten (Toleranz)", kern: "l", auch: "g", grund: "Eine Haltung im Umgang miteinander. Sie trägt auch das Zusammenleben verschiedener Gruppen." },
+    { id: "n12", name: "Diskriminierung widersprechen", kern: "l", auch: "g", grund: "Wer widerspricht, handelt im Alltag – im Gespräch, auf dem Spielplatz, im Team. Das schützt auch das Zusammenleben der Gruppen." }
   ],
-  rel: ["braucht", "schützt", "ermöglicht", "zeigt sich in", "steht in Spannung zu"],
+  /* Sechs Prinzipien aus der Sicht des Kindes (nach den Leitfragen der Lehrkraft, 09.12.2026) */
+  prinzipien: [
+    { id: "p1", name: "Kinderrechte", frage: "Werden meine Rechte geachtet – auch mein Nein?" },
+    { id: "p2", name: "Partizipation", frage: "Darf ich mitentscheiden, wenn es mich betrifft?" },
+    { id: "p3", name: "Begründung", frage: "Werden Regeln und Verbote begründet?" },
+    { id: "p4", name: "Beschwerde", frage: "Darf ich mich beschweren – und passiert dann etwas?" },
+    { id: "p5", name: "Minderheitenschutz", frage: "Wird auf die geachtet, die wenige oder anders sind?" },
+    { id: "p6", name: "Verantwortung", frage: "Traut man mir zu, Verantwortung zu übernehmen?" }
+  ],
+  /* Fälle: art »struktur« = eine feste Form (Gremium, Teambeschluss) ist im Spiel · »alltag« = Alltagssituation.
+     vor: Vorschlag je Prinzip – "v" verletzt · "b" beachtet – mit Begründung. */
   faelle: [
-    { id: "A", titel: "Die neue Regel", text: "In der Kita wird entschieden, dass Kinder den Bauraum am Nachmittag nicht mehr nutzen dürfen. Die Regel wurde von den pädagogischen Fachkräften beschlossen. Eine Begründung erhalten die Kinder nicht.",
-      fragen: ["Wer besitzt Entscheidungsmacht?", "Welche Rechte und Interessen werden berührt?", "Wie könnte das Verfahren demokratischer gestaltet werden?"],
-      urteil: { h: ["zentral", "Es geht darum, wer entscheidet und ob Macht begründet und begrenzt wird."], g: ["kaum", "Verschiedene Gruppen oder Lebensweisen spielen hier keine Rolle. Fragen Sie: Wer hat entschieden – und wie?"], l: ["begruendbar", "Stimmt: Transparenz und respektvoller Umgang fehlen. Der Kern ist aber die Frage, wer entscheidet – Herrschaftsform."] } },
-    { id: "B", titel: "Der Familienbaum", text: "Für ein Gruppenprojekt sollen alle Kinder »Mama und Papa« in einen Familienbaum malen. Ein Kind sagt: »Ich habe aber zwei Mamas.« Ein anderes Kind ruft: »Das ist keine richtige Familie!«",
-      fragen: ["Wer wird als »normal« dargestellt?", "Wie sollte die Fachkraft unmittelbar reagieren?", "Wie können Materialien und Routinen verändert werden?"],
-      urteil: { g: ["zentral", "Es geht darum, ob verschiedene Familienformen als normal gelten."], l: ["begruendbar", "Stimmt: Wie die Fachkraft im Moment reagiert, ist Lebensform. Der Auslöser ist aber ein enges Bild von Familie – Gesellschaftsform."], h: ["kaum", "Hier wird nichts beschlossen oder abgestimmt. Schauen Sie auf das Bild von Familie, das die Aufgabe vorgibt."] } },
-    { id: "C", titel: "Das Nein beim Wickeln", text: "Ein Kind sagt beim Wickeln deutlich »Nein« und dreht sich weg. Die Fachkraft antwortet: »Stell dich nicht so an, das muss jetzt sein.«",
-      fragen: ["Welche Rechte des Kindes sind berührt?", "Wie zeigt sich das Machtgefälle?", "Was wäre eine schützende und respektvolle Reaktion?"],
-      urteil: { l: ["zentral", "Es geht um den Umgang im Alltag: Wird das Nein gehört und die Würde geachtet?"], h: ["begruendbar", "Stimmt: Das Machtgefälle und die Rechte des Kindes gehören dazu. Erlebt wird die Situation aber im Alltag – Lebensform."], g: ["kaum", "Gruppen und Vielfalt sind hier nicht das Thema. Schauen Sie auf den Umgang zwischen Fachkraft und Kind."] } },
-    { id: "D", titel: "Die Kinderkonferenz", text: "Die Kinder dürfen in einer Kinderkonferenz über das Thema des Sommerfestes abstimmen. Anschließend entscheidet das Team ohne weitere Erklärung über ein anderes Thema.",
-      fragen: ["Ist das Beteiligung oder Scheinbeteiligung?", "Welche Wirkung kann das auf die Selbstwirksamkeit der Kinder haben?", "Wie müsste die Entscheidung transparent gemacht werden?"],
-      urteil: { h: ["zentral", "Ein Verfahren wird eingesetzt und dann übergangen: Die Macht des Teams ist nicht begrenzt."], l: ["zentral", "Auch das trifft: Die Kinder erleben, dass ihre Stimme nicht zählt. Herrschafts- und Lebensform greifen hier ineinander."], g: ["kaum", "Vielfalt und Gruppen sind hier nicht berührt. Schauen Sie auf das Verfahren und auf das, was die Kinder dabei erleben."] } },
-    { id: "E", titel: "Die Beschwerde", text: "Ein Kind erzählt, dass es von anderen Kindern wiederholt wegen seiner Sprache ausgelacht wird. Die Fachkraft sagt: »Versuch einfach, das nicht so ernst zu nehmen.«",
-      fragen: ["Warum reicht Neutralität hier nicht aus?", "Wie kann das betroffene Kind geschützt und gestärkt werden?", "Wie kann die Gruppe einbezogen werden, ohne das Kind bloßzustellen?"],
-      urteil: { g: ["zentral", "Ein Kind wird wegen seiner Sprache ausgegrenzt: Es geht um Schutz vor Diskriminierung."], l: ["zentral", "Auch das trifft: Die Fachkraft hört nicht zu und widerspricht nicht. Gesellschafts- und Lebensform greifen ineinander."], h: ["begruendbar", "Stimmt: Das Kind beschwert sich, und die Beschwerde bleibt folgenlos. Der Anlass ist aber Ausgrenzung – Gesellschafts- und Lebensform."] } },
-    { id: "F", titel: "Der Elternbeirat", text: "Der Elternbeirat fordert, dass in der Einrichtung nur noch Deutsch gesprochen wird. Mehrsprachige Aushänge sollen entfernt werden, weil sie angeblich »die Integration verhindern«.",
-      fragen: ["Welche Kinder und Familien wären betroffen?", "Welche Position sollte die Einrichtung vertreten?", "Wo liegen Gesprächsmöglichkeiten, wo sind Grenzen zu setzen?"],
-      urteil: { g: ["zentral", "Es geht darum, ob verschiedene Sprachen in der Einrichtung Platz haben."], h: ["begruendbar", "Stimmt: Ein Gremium will eine Regel setzen, und die Einrichtung muss sich auf Rechte berufen. Der Konflikt selbst ist einer um Vielfalt – Gesellschaftsform."], l: ["begruendbar", "Stimmt: Wie das Gespräch mit dem Elternbeirat geführt wird, ist Lebensform. Der Konflikt selbst ist einer um Vielfalt – Gesellschaftsform."] } }
+    { id: "A", titel: "Die neue Regel", ort: "Teamregel", art: "struktur",
+      text: "In der Kita wird entschieden, dass Kinder den Bauraum am Nachmittag nicht mehr nutzen dürfen. Die Regel haben die pädagogischen Fachkräfte beschlossen. Eine Begründung erhalten die Kinder nicht.",
+      vor: { p3: ["v", "Die Kinder erfahren nicht, warum der Bauraum zu ist. Eine Regel ohne Grund erleben sie als Willkür."], p2: ["v", "Die Kinder, die dort spielen, wurden weder gefragt noch angehört."] },
+      merke: "Erwachsene dürfen Regeln setzen. Demokratisch wird es, wenn sie die Kinder vorher anhören und die Regel begründen." },
+    { id: "B", titel: "Der Familienbaum", ort: "Gruppenprojekt", art: "alltag",
+      text: "Für ein Gruppenprojekt sollen alle Kinder »Mama und Papa« in einen Familienbaum malen. Ein Kind sagt: »Ich habe aber zwei Mamas.« Ein anderes Kind ruft: »Das ist keine richtige Familie!«",
+      vor: { p5: ["v", "Die Aufgabe kennt nur eine Familienform. Das Kind mit zwei Mamas kommt darin nicht vor – und wird dann abgewertet."], p1: ["v", "Kein Kind darf wegen seiner Familie benachteiligt werden (Art. 2 UN-Kinderrechtskonvention)."] },
+      merke: "Minderheitenschutz beginnt bei den Materialien: Wer in der Aufgabe nicht vorkommt, ist schon ausgeschlossen." },
+    { id: "C", titel: "Das Nein beim Wickeln", ort: "Wickeltisch", art: "alltag",
+      text: "Ein Kind sagt beim Wickeln deutlich »Nein« und dreht sich weg. Die Fachkraft antwortet: »Stell dich nicht so an, das muss jetzt sein.«",
+      vor: { p1: ["v", "Das Kind bestimmt über seinen Körper mit. Sein Nein wird übergangen und abgewertet: »Stell dich nicht so an.«"], p3: ["v", "»Das muss jetzt sein« ist keine Erklärung. Wenn Wickeln nötig ist, lässt sich sagen, warum – und das Kind kann wählen, wann oder von wem."] },
+      merke: "Die Verantwortung für die Gesundheit bleibt bei der Fachkraft. Wie sie damit umgeht, entscheidet, ob das Kind lernt: Mein Nein zählt." },
+    { id: "D", titel: "Die Kinderkonferenz", ort: "Kinderkonferenz", art: "struktur",
+      text: "Die Kinder dürfen in einer Kinderkonferenz über das Thema des Sommerfestes abstimmen. Anschließend entscheidet das Team ohne weitere Erklärung über ein anderes Thema.",
+      vor: { p2: ["v", "Die Kinder stimmen ab, aber ihre Stimme ändert nichts. Das ist Scheinbeteiligung."], p3: ["v", "Das Team entscheidet anders – und erklärt nicht, warum."] },
+      merke: "Die Kinderkonferenz gibt es – und trotzdem erleben die Kinder hier keine Demokratie. Eine feste Form ohne gelebte Haltung wird zum Deckmantel." },
+    { id: "E", titel: "Die Beschwerde", ort: "Gespräch", art: "alltag",
+      text: "Ein Kind erzählt, dass es von anderen Kindern wiederholt wegen seiner Sprache ausgelacht wird. Die Fachkraft sagt: »Versuch einfach, das nicht so ernst zu nehmen.«",
+      vor: { p4: ["v", "Das Kind beschwert sich, und die Beschwerde bleibt folgenlos. Es lernt: Sich beschweren bringt nichts."], p5: ["v", "Das Kind wird wegen seiner Sprache ausgegrenzt. Wer zu einer kleinen Gruppe gehört, braucht Schutz – Neutralität lässt es allein."] },
+      merke: "Jede Beschwerde braucht eine Antwort. Wer Ausgrenzung überhört, schützt die Lauten, nicht das Kind." },
+    { id: "F", titel: "Der Elternbeirat", ort: "Elternbeirat", art: "struktur",
+      text: "Der Elternbeirat fordert, dass in der Einrichtung nur noch Deutsch gesprochen wird. Mehrsprachige Aushänge sollen entfernt werden, weil sie angeblich »die Integration verhindern«.",
+      vor: { p5: ["v", "Eine Mehrheit will die Sprachen einer Minderheit aus der Kita verbannen. Demokratie ist mehr als der Wille der Mehrheit."], p1: ["v", "Die Familiensprache gehört zum Kind. Kein Kind darf wegen seiner Herkunft benachteiligt werden (Art. 2 UN-Kinderrechtskonvention)."], p2: ["b", "Dass Eltern sich im Beirat einbringen, ist selbst Beteiligung. Die Grenze liegt dort, wo sie die Rechte anderer beschneiden wollen."] },
+      merke: "Ein Gremium darf fordern – aber nicht über die Rechte einer Minderheit abstimmen. Hier braucht es eine klare Position der Einrichtung." },
+    { id: "G", titel: "Der Mittagstisch", ort: "Mittagstisch", art: "alltag", quelle: "Angelehnt an die Szene »Erbsen esse ich nicht!« im Impulsvortrag (nach Doll, Herrmann u. a. 2020, S. 25 f.) – Fundstelle noch zu prüfen.",
+      text: "Diese Kita hat keine Kinderkonferenz und keine Kita-Verfassung. Beim Mittagessen schöpfen sich die Kinder selbst. Ein Mädchen sagt: »Erbsen will ich nicht.« Die Fachkraft: »In Ordnung. Magst du einen Löffel probieren – oder heute nicht?« Ein Kind fragt, warum es den Nachtisch erst nach dem Essen gibt. Die Fachkraft erklärt es. Als Saft umkippt, holt ein Kind selbst den Lappen. Das jüngste Kind spricht noch wenig Deutsch und zeigt auf die Schüssel. Die anderen warten, bis es sich genommen hat.",
+      vor: { p1: ["b", "Das Nein zu den Erbsen gilt – Probieren ist ein Angebot, kein Zwang."], p2: ["b", "Die Kinder entscheiden selbst, was und wie viel auf ihren Teller kommt."], p3: ["b", "Die Regel zum Nachtisch wird erklärt, als ein Kind fragt."], p5: ["b", "Das jüngste Kind bekommt Zeit und wird nicht übergangen."], p6: ["b", "Die Kinder schöpfen selbst und wischen selbst auf – man traut ihnen etwas zu."] },
+      merke: "Keine Konferenz, keine Verfassung – und trotzdem erleben die Kinder hier jeden Tag Demokratie. Sie findet am Esstisch statt." }
   ],
-  zusatzfrage: "Wer gehört in dieser Situation dazu – und wer entscheidet das?",
-  kriterien: [
-    { id: "h1", form: "h", text: "Ist klar und begründet, wer hier entscheidet?" },
-    { id: "h2", form: "h", text: "Können die Kinder die Entscheidung beeinflussen oder sich beschweren?" },
-    { id: "g1", form: "g", text: "Kommen alle Kinder und Familien mit ihren Sprachen und Lebensweisen vor?" },
-    { id: "g2", form: "g", text: "Wird Ausgrenzung bemerkt und gestoppt?" },
-    { id: "l1", form: "l", text: "Wird dem Kind zugehört – auch seinem Nein?" },
-    { id: "l2", form: "l", text: "Bleibt der Umgang respektvoll, auch im Konflikt?" }
-  ],
-  stufen: [[2, "ja"], [1, "teils"], [0, "nein"], [3, "nicht berührt"]],
-  beinName: { h: "Herrschaft", g: "Gesellschaft", l: "Leben" }
+  faelleZiel: 5,
+  form: {
+    frage: "Welche Form der Demokratie ist für die Kita entscheidend?",
+    optionen: [
+      ["Vor allem die Herrschaftsform: Ohne Kinderkonferenz, Kita-Verfassung und feste Verfahren bleibt Demokratie in der Kita Zufall.", "begruendbar", "Stimmt zum Teil: Feste Verfahren schützen Kinder vor den Launen einzelner Erwachsener, und Verfahren der Beteiligung und Beschwerde gehören zur Betriebserlaubnis (§ 45 SGB VIII). Aber Fall D zeigt: Eine Konferenz, die übergangen wird, ist ein Deckmantel. Und Fall G zeigt: Auch ohne Konferenz kann der Alltag demokratisch sein."],
+      ["Vor allem die Lebensform: Ob Kinder Demokratie erleben, entscheidet sich jeden Tag beim Essen, beim Wickeln und im Streit.", "zentral", "Ihre Fälle zeigen es: Die meisten Prinzipien wurden im Alltag beachtet oder verletzt – am Wickeltisch, am Mittagstisch, bei einer Beschwerde. Feste Verfahren helfen, wenn sie gelebt werden. Ersetzen können sie den Alltag nicht."],
+      ["Vor allem die Gesellschaftsform: In der Kita treffen verschiedene Familien, Sprachen und Religionen aufeinander, und alle sollen vorkommen.", "begruendbar", "Vielfalt ist in jeder Kita Alltag (Fälle B, E, F). Ob sie anerkannt wird, entscheidet sich aber im Umgang miteinander – am Familienbaum, beim Auslachen. Das führt zur Lebensform."]]
+  }
 };
 
 blatt({
   id: "e1", etappe: 1, art: "doppelstunde", dauer: 90, titel: "Drei Formen – ein Ganzes",
   frage: "Was ist Demokratie – und wo beginnt sie?",
-  karte: "Sieben Aufträge · 90 Minuten · Begriffsnetz, Kita-Fall mit dem Dreibein · am Ende steht Ihr eigener Satz, wann Demokratie in der Kita beginnt.",
-  darum: "Drei Kinder schauen von einer Windmühle auf ihren Ort – und erklären sich das Rathaus mit dem Kinderparlament ihrer Kita. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz: Demokratie beginnt in der Kita. Heute klären Sie, was Demokratie überhaupt ist, legen ein Begriffsnetz und prüfen einen Kita-Fall mit einem Modell.",
-  ziele: ["die drei Formen der Demokratie unterscheiden – Herrschaftsform, Gesellschaftsform, Lebensform,", "begründen, warum Demokratie mehr ist als der Wille der Mehrheit,", "eine Kita-Situation daraufhin prüfen, welche Form zu kurz kommt."],
+  karte: "Sechs Aufträge · 90 Minuten · Herrschaft und Demokratie klären, zwölf Begriffe legen, sieben Kita-Fälle prüfen · am Ende steht Ihr eigener Satz, wann Demokratie in der Kita beginnt.",
+  darum: "Drei Kinder schauen von einer Windmühle auf ihren Ort – und erklären sich das Rathaus mit dem Kinderparlament ihrer Kita. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz: Demokratie beginnt in der Kita. Heute klären Sie, was Herrschaft und Demokratie sind und was die drei Formen der Demokratie unterscheidet. Dann prüfen Sie sieben Fälle aus Kitas: Welche demokratischen Prinzipien werden beachtet, welche verletzt? Daraus leiten Sie ab, welche Form in der Kita entscheidet.",
+  ziele: ["erklären, was Herrschaft ist und was Demokratie daraus macht,", "die drei Formen der Demokratie unterscheiden – Herrschaftsform, Gesellschaftsform, Lebensform,", "in Kita-Situationen erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden,", "begründen, warum Demokratie in der Kita vor allem im Alltag entschieden wird."],
   hinweis: "Der Lesetext in Auftrag 2 liegt auch auf Papier bereit. Der Blick in die eigene Praxisstelle am Ende ist freiwillig und bleibt auf Ihrem Gerät – ohne Namen.",
   spur: "e1.spur", spurAnfang: "Demokratie beginnt in der Kita, wenn …",
-  kann: ["Ich kann die drei Formen der Demokratie unterscheiden.", "Ich kann begründen, warum Demokratie mehr ist als der Wille der Mehrheit.", "Ich kann eine Kita-Situation mit dem Dreibein prüfen."],
-  papier: "Digital ist der Kern dort, wo das Gerät verdeckt, aufdeckt und erklärt: die Szene vor der Festlegung, das Begriffsnetz mit Rückmeldung, das Dreibein. Der Lesetext liegt auch auf Papier; den eigenen Satz schreiben die Lernenden auch von Hand (Schreibblatt).",
+  kann: ["Ich kann erklären, was Herrschaft ist und was Demokratie daraus macht.", "Ich kann die drei Formen der Demokratie unterscheiden.", "Ich kann in einer Kita-Situation erkennen, welche demokratischen Prinzipien beachtet oder verletzt werden.", "Ich kann begründen, warum Demokratie in der Kita vor allem Lebensform ist."],
+  papier: "Digital ist der Kern dort, wo das Gerät verdeckt, aufdeckt und erklärt: die Szene vor der Festlegung, die Matte mit Rückmeldung, die Fälle mit dem Vorschlag und das Bild, das aus Ihren Fällen entsteht. Der Lesetext liegt auch auf Papier; den eigenen Satz schreiben die Lernenden auch von Hand (Schreibblatt).",
   lk: [
-    ["Vor der Stunde", ["Lesetext (Arbeitsblatt 1 aus DS 1) als Kopie bereitlegen.", "Am Gerät vorne »Alle Aufträge auf diesem Gerät freigeben« – für das Smartboard."]],
-    ["Plenumsstellen", ["Nach Auftrag 1: Positionslinie 0–10, zwei bis drei Begründungen.", "Nach Auftrag 3: Eine Gruppe zeigt ihr Netz am Smartboard.", "Auftrag 4: Jede Gruppe stellt ihre Karte in höchstens 90 Sekunden vor.", "Auftrag 5: Zwei oder drei Sätze vorlesen.", "Auftrag 6: Positionslinie noch einmal; Stimmkarte zählen."]],
-    ["Wenn die Zeit knapp wird", ["K1 · Verbindungen im Begriffsnetz (zweiter Teil von Auftrag 3) als Zusatz für Schnelle (– 7 Min.). Auftrag 3 gilt dann als fertig, wenn alle zwölf Karten liegen und der Zwischenstand angesehen ist.", "K2 · Auftrag 4 mit drei statt sechs Karten; jede Karte zwei Gruppen (– 5 Min.)."]],
-    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Rückmeldungen zu den zwölf Begriffen und den Karten A–F, die sechs Prüffragen des Dreibeins: Vorschlag.", "Das Dreibein ist ein Modell – es misst nichts."]]
+    ["Vor der Stunde", ["Lesetext (Arbeitsblatt 1 aus DS 1) als Kopie bereitlegen.", "Am Gerät vorne mit dem Passwort die Lehrkraftansicht öffnen: Alle Aufträge sind dann offen, und an jedem Auftrag steht oben eingeklappt der Erwartungshorizont."]],
+    ["Plenumsstellen", ["Nach Auftrag 1: Positionslinie 0–10, zwei bis drei Begründungen.", "Nach Auftrag 2: kurz klären – Herrschaft gibt es auch in der Kita. Die drei Leitfragen an die Tafel.", "Nach Auftrag 3: Eine Gruppe zeigt ihre Matte am Smartboard. Bei welcher Karte waren Sie sich uneinig?", "Auftrag 4: Das Bild aus den Fällen am Smartboard; dann die Frage nach der Form per Handzeichen. Kernsatz: Demokratie findet am Esstisch statt.", "Auftrag 5: Zwei oder drei Sätze vorlesen, dann den Vorschlag der Lehrkraft zeigen (Erwartungshorizont).", "Auftrag 6: Positionslinie noch einmal; Stimmkarte zählen."]],
+    ["Wenn die Zeit knapp wird", ["K1 · Auftrag 4: Paare teilen die Fälle – A bis D und D bis G; Fall D (die Kinderkonferenz) und G (der Mittagstisch) sollten alle haben (– 6 Min.). Fertig ist Auftrag 4 ab fünf verglichenen Fällen.", "K2 · Auftrag 3 ohne Zwischenstand: alle zwölf Karten legen, dann einmal vergleichen (– 3 Min.)."]],
+    ["Status der Inhalte", ["Bürgermeister-Szene: nach dem Impulsvortrag, Fundstelle noch zu prüfen.", "Herrschaft: sinngemäß nach Max Weber (1922). Demokratie: Wortherkunft aus dem Griechischen.", "Lesetext aus dem Arbeitsblatt der ersten Stunde; die Angaben dort (Schmidt 2010, Schultze 2015) sind noch am Original zu prüfen.", "Merkmale der drei Formen: nach Himmelmann (2016, Demokratie-Lernen, DeGeDe), mit dem Text abgeglichen am 09.12.2026; Seitenangaben ungefähr. Im Vortrag nach Himmelmann (2004).", "Fälle A–F aus den Arbeitsblättern der ersten Stunde, Fall G ausgedacht. Die Vorschläge zu den Prinzipien und die Rückmeldungen: Vorschlag der Lehrkraft.", "§ 45 SGB VIII: wie in Etappe 3, am Gesetzestext geprüft (01.11.2026). Art. 2 UN-KRK (Diskriminierungsverbot): am Original noch zu prüfen."]]
   ],
   auftraege: [
     { id: "a1", nr: "1", kurz: "Die Szene", phase: "Einstieg", name: "Drei Kinder am Fenster", form: "allein, dann Linie im Raum", min: 10, frei: "offen", prinzip: "Verdecken – erst festlegen, dann deuten", raum: "Positionslinie 0–10",
@@ -1862,7 +2130,7 @@ blatt({
         box.appendChild(p("Max erklärt das Rathaus mit dem, was er aus seiner Kita kennt. Der Vortrag, dem dieses Wahlfach folgt, zieht daraus einen Satz. Stimmt er?", "lauf"));
         box.appendChild(kasten("auftrag", null, p("Legen Sie sich fest, bevor wir darüber sprechen: Wie sehr stimmen Sie zu? Begründen Sie in einem Satz.")));
         var danach = h("div", { class: "fluss" });
-        skala(box, "e1.vor", { satz: D.e1.these, danach: function (w, ref) {
+        skala(box, "e1.vor", { satz: D.e1.these, danach: function () {
           setTimeout(function () { if (!danach.firstChild) maxWahl(danach); }, 0);
           return kasten("raum", null, p("Stellen Sie sich auf die Linie im Raum von 0 bis 10. Am Ende der Stunde kommen Sie auf diesen Satz zurück."));
         } });
@@ -1873,25 +2141,27 @@ blatt({
         }
       } },
 
-    { id: "a2", nr: "2", kurz: "Lesen", phase: "Erarbeitung", name: "Was ist überhaupt Demokratie?", form: "allein · Text auch auf Papier", min: 15, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Rückmelden – Vergleich nach dem eigenen Markieren", raum: "–",
+    { id: "a2", nr: "2", kurz: "Klären", phase: "Erarbeitung", name: "Was ist überhaupt Demokratie?", form: "allein · Text auch auf Papier", min: 15, frei: "antwort", nach: "a1", fehlt: "Legen Sie sich zuerst in Auftrag 1 fest.", prinzip: "Verdecken · Rückmelden – erst festlegen, dann der Vergleich", raum: "Die drei Leitfragen an die Tafel",
       fertig: function () { return !!(S.w["e1.lese"] && S.w["e1.lese"].zu); },
-      seite: lesenSeite },
+      seite: klaerenSeite },
 
-    { id: "a3", nr: "3", kurz: "Legen", phase: "Erarbeitung", name: "Das Begriffsnetz legen", form: "zu zweit an einem Gerät", min: 20, frei: "ansage", gleich: "Sie legen zwölf Begriffe zu den drei Formen und verbinden sie zu einem Netz.", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Eine Gruppe zeigt ihr Netz am Smartboard",
-      fertig: function () { var w = S.w["e1.netz"]; return !!(w && w.geprueft && ((w.links || []).length >= 2 || Object.keys(w.lage || {}).length >= 12)); },
-      seite: netzSeite },
+    { id: "a3", nr: "3", kurz: "Legen", phase: "Erarbeitung", name: "Zwölf Begriffe legen", form: "zu zweit an einem Gerät", min: 15, frei: "ansage", gleich: "Sie legen zwölf Begriffe zu den drei Formen der Demokratie.", breit: true, prinzip: "Rückmelden – Zwischenstand ab fünf Karten", raum: "Eine Gruppe zeigt ihre Matte am Smartboard",
+      fertig: function () { var w = S.w["e1.legen"]; return !!(w && w.geprueft && Object.keys(w.lage || {}).length >= D.e1.begriffe.length); },
+      seite: legenSeite },
 
-    { id: "a4", nr: "4", kurz: "Kita-Fall", breit: true, phase: "Sichern und üben", name: "Trägt die Situation?", form: "in Gruppen · jede Gruppe eine Karte", min: 20, frei: "ansage", gleich: "Sie prüfen einen Kita-Fall mit einem Modell: dem Dreibein der Demokratie.", prinzip: "Variieren – sechs Antworten, ein Brett", raum: "Jede Gruppe stellt ihre Karte in 90 Sekunden vor",
-      fertig: function () { var w = S.w["e1.fall"]; return !!(w && w.geprueft && Object.keys(w.geprueft).length); },
-      seite: fallSeite },
+    { id: "a4", nr: "4", kurz: "Kita-Fälle", breit: true, phase: "Sichern und üben", name: "Was zählt in der Kita?", form: "zu zweit · sieben kurze Fälle", min: 25, frei: "ansage", gleich: "Sie prüfen sieben Fälle aus Kitas: Welche demokratischen Prinzipien werden beachtet, welche verletzt? Daraus leiten Sie ab, welche Form in der Kita entscheidet.", prinzip: "Bündeln – aus sieben Fällen ein Bild", raum: "Das Bild aus den Fällen am Smartboard; Handzeichen zur Form",
+      fertig: function () { return faelleVerglichen() >= D.e1.faelleZiel && !!(S.w["e1.form"] && S.w["e1.form"].fest); },
+      seite: faelleSeite },
 
-    { id: "a5", nr: "5", kurz: "Ihr Satz", schreib: true, phase: "Übertragen und Ausblick", name: "Ihr Satz", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
+    { id: "a5", nr: "5", kurz: "Ihr Satz", schreib: true, phase: "Übertragen und Ausblick", name: "Demokratie beginnt in der Kita, wenn …", form: "allein, dann Plenum", min: 12, frei: "ansage", gleich: "Sie schreiben Ihren eigenen Satz: Demokratie beginnt in der Kita, wenn …", prinzip: "keines der sechs – Kriterien erst nach dem eigenen Text", raum: "Zwei oder drei Sätze vorlesen",
       fertig: function () { return !!(S.w["e1.spur"] && S.w["e1.spur"].zu); },
       seite: function (box) {
-        box.appendChild(kasten("auftrag", null, p("Schreiben Sie Ihren eigenen Satz – so, dass er für <b>jedes Kind in der Kita</b> stimmt. Begründen Sie ihn mit einer der drei Formen. Ihr Satz geht in Ihre Lernspur.")));
-        produkt(box, "e1.spur", { label: "Demokratie beginnt in der Kita, wenn …", platz: "Demokratie beginnt in der Kita, wenn …, weil … Das ist Demokratie als …", min: 15,
-          kriterien: [["Grundlegend", "Der Satz nennt etwas, das Kinder im Kita-Alltag wirklich erleben können."], ["Sicher", "Der Satz meint jedes Kind – nicht nur die Mehrheit oder die Lauten."], ["Souverän", "Der Satz ist mit einer der drei Formen begründet und nennt, was Erwachsene dafür tun müssen."]],
-          danach: function () { return [p("Überarbeiten Sie Ihren Satz, wenn etwas fehlt. Er erscheint im Kompass unter »Ihr roter Faden durch das Jahr«."), kasten("raum", null, p("Zwei oder drei Sätze werden im Plenum vorgelesen."))]; } });
+        box.appendChild(h("h2", { class: "abschnitt", text: "Was Ihre Fälle gezeigt haben" }));
+        bildAusFaellen(box, { klein: true });
+        box.appendChild(kasten("auftrag", null, p("Was muss zusammenkommen, damit Demokratie in der Kita beginnt? Schreiben Sie Ihren eigenen Satz – so, dass er für <b>jedes Kind</b> stimmt. Nehmen Sie die Prinzipien aus Ihren Fällen auf und sagen Sie, welche Form dabei entscheidet. Ihr Satz geht in Ihre Lernspur.")));
+        produkt(box, "e1.spur", { label: "Demokratie beginnt in der Kita, wenn …", platz: "Demokratie beginnt in der Kita, wenn Kinder erleben, dass … Feste Formen wie … helfen dabei, aber …", min: 20, rows: 5,
+          kriterien: [["Grundlegend", "Der Satz nennt mindestens drei Prinzipien, die Kinder im Kita-Alltag wirklich erleben können."], ["Sicher", "Der Satz meint jedes Kind – auch die Wenigen, die Leisen und die Jüngsten."], ["Souverän", "Der Satz sagt, welche Form entscheidet, und ordnet feste Formen wie die Kinderkonferenz ein: als Hilfe, nicht als Ersatz für den Alltag."]],
+          danach: function () { return [p("Überarbeiten Sie Ihren Satz, wenn etwas fehlt. Er erscheint im Kompass unter »Ihr roter Faden durch das Jahr«."), kasten("raum", null, p("Zwei oder drei Sätze werden im Plenum vorgelesen. Danach zeigt Ihre Lehrkraft einen Vorschlag."))]; } });
       } },
 
     { id: "a6", nr: "6", kurz: "Rückblick", phase: "Übertragen und Ausblick", name: "Rückblick", form: "allein, dann Linie im Raum", min: 10, frei: "antwort", nach: "a5", fehlt: "Der Rückblick öffnet sich, wenn Sie Ihren Satz verglichen haben (Auftrag 5).", prinzip: "Verdecken – Rückkehr zur ersten Festlegung", raum: "Positionslinie; Stimmkarte zählen",
@@ -1902,14 +2172,14 @@ blatt({
         box.appendChild(h("h2", { class: "abschnitt", text: "Was können Sie jetzt?" }));
         selbst(box, "e1.selbst", BLAETTER.e1.kann);
         box.appendChild(h("details", { class: "mehr praxis" }, h("summary", {}, h("b", { text: "Freiwillig:" }), "Und in Ihrer Praxisstelle?"),
-          p("Denken Sie an eine Situation aus dieser Woche – ohne Namen. Stellen Sie die sechs Fragen ein und sehen Sie, worauf die Situation steht. Alles bleibt auf Ihrem Gerät.", "lauf"),
-          (function () { var b = h("div"); instrument(b, "praxis", {}); return b; })(),
+          p("Denken Sie an eine Situation aus dieser Woche – ohne Namen. Welche der sechs Prinzipien wurden beachtet, welche verletzt? Alles bleibt auf Ihrem Gerät.", "lauf"),
+          (function () { var b = h("div"); prinzipMarken(b, W("e1.praxis", { m: {} })); return b; })(),
           feld("e1.praxis.schritt", { label: "Ein kleiner Schritt, den ich nächste Woche ausprobiere:", platz: "Ich könnte …", rows: 2 }),
-          kasten("hinweis", "Praxisauftrag bis zur nächsten Stunde", p("Beobachten Sie eine Situation in Ihrer Praxisstelle und notieren Sie ohne Namen: Wer hat entschieden? Wer wurde gehört? Wer gehörte dazu, wer nicht?"))));
+          kasten("hinweis", "Praxisauftrag bis zur nächsten Stunde", p("Beobachten Sie eine Mahlzeit in Ihrer Praxisstelle und notieren Sie ohne Namen: Wer hat entschieden? Wurde ein Nein gehört? Wurde eine Regel begründet?"))));
         box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
         stimmkarte(box, "e1.stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
-        box.appendChild(feld("e1.rueck", { label: "Was hat beim Legen und Verbinden geholfen – was war zu viel? (freiwillig)", platz: "Geholfen hat … Zu viel war …", rows: 2 }));
-        box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+        box.appendChild(feld("e1.rueck", { label: "Was hat beim Legen und bei den Fällen geholfen – was war zu viel? (freiwillig)", platz: "Geholfen hat … Zu viel war …", rows: 2 }));
+        ende(box);
       } },
 
     { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a6", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 6).", prinzip: "–", raum: "–",
@@ -1918,13 +2188,45 @@ blatt({
     { id: "aX", nr: "＋", kurz: "Extra", name: "Nachgefragt in Ihrer Praxisstelle", form: "freiwillig · in Ihrer Praxisstelle", min: 0, frei: "offen", zusatz: true, schreib: true, phase: "Übertragen und Ausblick", prinzip: "–", raum: "im Gespräch zeigen",
       seite: function (box) { extraSeite(box, "e1.extra", {
         auftrag: "Freiwillig – nur wenn Sie möchten. Fragen Sie in Ihrer Praxisstelle eine Fachkraft: »Wo erleben Kinder bei uns, dass sie mitbestimmen?« Notieren Sie die Antwort in Stichworten – ohne Namen von Kindern, Eltern oder Kolleginnen und Kollegen.",
-        felder: [["antwort", "Die Antwort in Stichworten", "Bei uns …"], ["form", "Welche Form nach Himmelmann zeigt sich darin? Nennen Sie die Stelle im Lesetext aus Auftrag 2.", "Lebensform, weil … (Lesetext: …)"], ["urteil", "Ein Satz: Hält Ihr Satz aus Auftrag 5 dieser Antwort stand?", "Mein Satz hält (nicht), weil …"]],
+        felder: [["antwort", "Die Antwort in Stichworten", "Bei uns …"], ["form", "Ist das eher eine feste Form (Kinderkonferenz, Verfassung) oder Alltag? Welche Prinzipien aus Auftrag 4 zeigen sich darin?", "Eher …, weil … (Prinzipien: …)"], ["urteil", "Ein Satz: Hält Ihr Satz aus Auftrag 5 dieser Antwort stand?", "Mein Satz hält (nicht), weil …"]],
         schluss: "Bringen Sie Ihre Notizen ins Gespräch mit. Das Extra zählt nicht zur Zeit und nicht zum Stand des Blatts." }); } }
   ]
 });
 
-/* ---------- Auftrag 2: Lesen und markieren, danach die drei Formen ---------- */
-function lesenSeite(box) {
+/* ---------- Die drei Formen: als Karten (Auftrag 2) oder als schmale Leiste (Auftrag 3) ---------- */
+function formenKarten(kompakt) {
+  return h("div", { class: "drei" + (kompakt ? " drei--knapp" : "") }, D.e1.formDef.map(function (f) {
+    var a = h("article", { class: "form form--" + f.f },
+      h("p", { class: "form__marke", text: f.name }),
+      h("p", { class: "form__ort", text: "Wo? " + f.ort }),
+      h("p", { class: "form__def", text: f.def }),
+      h("p", { class: "form__frage", text: "Leitfrage: " + f.frage }));
+    if (!kompakt) { a.appendChild(p("<b>Woran man sie erkennt:</b> " + f.merkmale)); a.appendChild(h("details", {}, h("summary", { text: "In der Kita" }), p(f.kita))); }
+    return a;
+  }));
+}
+
+/* ---------- Auftrag 2: Herrschaft klären, Demokratie klären, lesen und markieren, dann die drei Formen ---------- */
+function klaerenSeite(box) {
+  box.appendChild(kasten("wissen", "Herrschaft", p("<b>Herrschaft</b> heißt: Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Herrschaft gibt es überall, wo Menschen zusammenleben: im Staat, im Betrieb, in der Familie, in der Kita."), p("Sinngemäß nach Max Weber (1922).", "quelle")));
+  box.appendChild(kasten("auftrag", null, p("Prüfen Sie die Definition an einem Beispiel. Legen Sie sich fest und begründen Sie in einem Satz.")));
+  var weiter = h("div", { class: "fluss" });
+  wahl(box, "e1.herrschaft", { frage: D.e1.herrschaft.frage, optionen: D.e1.herrschaft.optionen, danach: function (neu) {
+    setTimeout(function () { if (!weiter.firstChild) lesen(weiter, neu); }, 0);
+    return null;
+  } });
+  box.appendChild(weiter);
+  /* alter Stand: wer schon gelesen hat, sieht den Text auch ohne die neue Festlegung */
+  if (!(S.w["e1.herrschaft"] && S.w["e1.herrschaft"].fest) && S.w["e1.lese"] && S.w["e1.lese"].zu) lesen(weiter, false);
+
+  function lesen(ziel, neu) {
+    ziel.appendChild(kasten("wissen", "Demokratie", p("<b>Demokratie</b> kommt aus dem Griechischen: <i>dēmos</i> = Volk, <i>kratein</i> = herrschen. Demokratie ist eine Antwort auf die Frage nach der Herrschaft: Die Macht geht von allen aus. Sie wird auf Zeit vergeben, ist an Rechte gebunden und lässt sich kontrollieren – und sie schützt auch die, die überstimmt wurden.")));
+    lesenTeil(ziel);
+    if (neu) einblenden(ziel, 240);
+    frisch();
+  }
+}
+function lesenTeil(box) {
   var w = W("e1.lese", { sel: [] }); w.sel = w.sel || [];
   box.appendChild(kasten("auftrag", null, p("Lesen Sie den Text. Tippen Sie dann auf zwei oder drei Sätze, die zeigen: <b>Demokratie ist mehr als die Mehrheit.</b> Schreiben Sie in einem Satz auf, warum Sie diese Stellen gewählt haben.")));
   var text = h("div", { class: "lesetext", "aria-label": "Lesetext mit antippbaren Sätzen" });
@@ -1949,7 +2251,7 @@ function lesenSeite(box) {
     [["unveräußerlich", "kann einem Menschen nicht weggenommen und nicht abgegeben werden"], ["Volkssouveränität", "Das Volk ist die höchste Quelle aller staatlichen Macht."], ["Willkür", "Entscheiden nach Laune, ohne Regel und ohne Begründung"], ["Konfession", "Zugehörigkeit zu einer Glaubensgemeinschaft"]].map(function (x) { return h("div", {}, h("dt", { text: x[0] }), h("dd", { text: x[1] })); }))));
   var stand = h("p", { class: "meta", "aria-live": "polite" });
   var kn = knopf("Mit dem Vorschlag der Lehrkraft vergleichen", { art: "primaer", aus: true, klick: function () { w.zu = true; speichere(); zeige(true); } });
-  box.appendChild(feld("e1.lese.warum", { label: "Warum diese Stellen?", platz: "Diese Sätze zeigen, dass …", rows: 2, bei: pruefe }));
+  box.appendChild(feld("e1.lese.warum", { label: "Warum diese Stellen?", platz: "Diese Sätze zeigen, dass …", rows: 2, bei: pruefe, nurLesen: w.zu }));
   box.appendChild(h("div", { class: "reihe" }, kn, stand));
   var rueck = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(rueck);
   function pruefe() {
@@ -1964,31 +2266,33 @@ function lesenSeite(box) {
     rueck.textContent = "";
     rueck.appendChild(kasten("erklaerung", "Der Vorschlag der Lehrkraft", p(D.e1.leseRueck), p(gleich + " Ihrer " + w.sel.length + " Stellen decken sich mit dem Vorschlag. Welche Stelle würden Sie jetzt noch dazunehmen – oder verteidigen?")));
     rueck.appendChild(h("h2", { class: "abschnitt", text: "Drei Formen – ein Ganzes" }));
-    rueck.appendChild(p("Der Politikdidaktiker Gerhard Himmelmann unterscheidet drei Formen von Demokratie. Es sind keine getrennten Arten: Jede braucht die anderen.", "lauf"));
-    rueck.appendChild(h("div", { class: "drei" }, [
-      ["h", "Herrschaftsform", "Wie wird Macht begründet, kontrolliert und begrenzt?", "Wahlen, Gewaltenteilung, Rechtsstaat, Grundrechte, Mehrheit <b>und</b> Schutz von Minderheiten.", "Eine Kita ist kein Staat. Trotzdem: Wer darf was entscheiden? Welche Rechte der Kinder sind verbindlich? Gibt es einen Weg für Beschwerden?"],
-      ["g", "Gesellschaftsform", "Wie leben verschiedene Menschen und Gruppen zusammen?", "Vielfalt, freie Medien und Öffentlichkeit, Vereine und Verbände, friedlicher Streit, Schutz vor Ausgrenzung.", "Hier begegnen sich verschiedene Familienformen, Sprachen, Religionen und Lebenslagen. Erleben Kinder das als normal?"],
-      ["l", "Lebensform", "Wie gehen Menschen im Alltag miteinander um?", "Zuhören, Würde achten, fair streiten, Kompromisse aushandeln, andere beteiligen, Ungerechtigkeit widersprechen.", "Wird mir zugehört? Darf ich Nein sagen? Wird meine Beschwerde ernst genommen? Kinder erleben Demokratie im Morgenkreis, beim Essen, beim Wickeln, im Streit."]
-    ].map(function (f) { return h("article", { class: "form form--" + f[0] }, h("p", { class: "form__marke", text: f[1] }), h("p", { class: "form__frage", text: f[2] }), p(f[3]), h("details", {}, h("summary", { text: "In der Kita" }), p(f[4]))); })));
-    rueck.appendChild(p("Nach Gerhard Himmelmann (2004). Kita-Beispiele nach Hansen und Knauer (2015), wie im Impulsvortrag wiedergegeben – Fundstellen noch zu prüfen.", "quelle"));
+    rueck.appendChild(p("Der Lesetext beschreibt vor allem die Demokratie im Staat. Der Politikdidaktiker Gerhard Himmelmann sieht Demokratie auf drei Ebenen: im Staat, zwischen den Gruppen der Gesellschaft und im Alltag zwischen Menschen. Jede Ebene hat ihre eigene Leitfrage.", "lauf"));
+    rueck.appendChild(formenKarten(false));
+    rueck.appendChild(kasten("erklaerung", "So unterscheiden Sie die drei", liste([
+      "Geht es um <b>Macht und Regeln, die für alle gelten</b> – wer entscheidet, wer kontrolliert? → <b>Herrschaftsform</b>",
+      "Geht es darum, <b>wie Gruppen nebeneinander leben</b> – ob alle vorkommen und sich einbringen können? → <b>Gesellschaftsform</b>",
+      "Geht es darum, <b>wie Menschen sich im direkten Kontakt behandeln</b> – hier und jetzt? → <b>Lebensform</b>"]),
+      p("Es sind keine drei Arten von Demokratie, sondern drei Ebenen derselben Demokratie. Demokratische Einrichtungen brauchen eine demokratische Gesellschaft. Eine demokratische Gesellschaft braucht Menschen, die Verschiedenheit anerkennen. Und demokratischer Alltag braucht verlässliche Rechte.")));
+    rueck.appendChild(p("Nach Gerhard Himmelmann (2004; 2016). Kita-Beispiele nach Hansen und Knauer (2015), wie im Impulsvortrag wiedergegeben – Fundstellen noch zu prüfen.", "quelle"));
     if (neu) einblenden(rueck, 240);
     pruefe(); frisch();
   }
   pruefe(); if (w.zu) zeige(false);
 }
 
-/* ---------- Auftrag 3: Begriffsnetz legen und verbinden ---------- */
-function netzSeite(box) {
-  var w = W("e1.netz", { lage: {}, links: [] }); w.lage = w.lage || {}; w.links = w.links || [];
+/* ---------- Auftrag 3: Zwölf Begriffe legen – die Definitionen stehen darüber ---------- */
+function legenSeite(box) {
+  var w = W("e1.legen", { lage: {} }); w.lage = w.lage || {};
   var B = {}; D.e1.begriffe.forEach(function (b) { B[b.id] = b; });
-  var gewaehlt = null, modus = false, paar = [], knoepfe = {};
-  box.appendChild(kasten("auftrag", null, p("Tippen Sie eine Karte an und dann das Feld, in das sie gehört. Felder zwischen zwei Formen bedeuten: gehört zu beiden. Sprechen Sie über jede Karte. Ab fünf Karten können Sie einen Zwischenstand ansehen.")));
+  var gewaehlt = null, knoepfe = {};
+  box.appendChild(h("h2", { class: "abschnitt", text: "Die drei Formen" }));
+  box.appendChild(formenKarten(true));
+  box.appendChild(kasten("auftrag", null, p("Tippen Sie eine Karte an und dann das Feld, in das sie gehört. Fragen Sie bei jeder Karte mit den Leitfragen oben: <b>Wo ist dieser Begriff zu Hause?</b> Die Felder dazwischen nehmen Sie nur, wenn Sie begründen können, dass er zu zwei Formen gleich stark gehört. Sprechen Sie über jede Karte. Ab fünf Karten können Sie einen Zwischenstand ansehen.")));
   var stapel = h("div", { class: "stapel", role: "group", "aria-label": "Stapel: noch nicht gelegte Karten" });
   var zahl = h("span", { class: "meta" });
   var ansage = h("p", { class: "meta", "aria-live": "polite", text: "Tippen Sie eine Karte an." });
-  var svg = document.createElementNS(NS_SVG, "svg"); svg.setAttribute("class", "matte__linien"); svg.setAttribute("aria-hidden", "true");
-  var matte = h("div", { class: "matte" }); matte.appendChild(svg);
-  var ZONEN = [["h", "Herrschaftsform"], ["hg", "beides"], ["g", "Gesellschaftsform"], ["hl", "beides"], ["hgl", "alle drei"], ["gl", "beides"], ["l", "Lebensform"]];
+  var matte = h("div", { class: "matte" });
+  var ZONEN = [["h", "Herrschaftsform"], ["hg", "Herrschaft + Gesellschaft"], ["g", "Gesellschaftsform"], ["hl", "Herrschaft + Leben"], ["hgl", "alle drei"], ["gl", "Gesellschaft + Leben"], ["l", "Lebensform"]];
   var LANG = { h: "Herrschaftsform", g: "Gesellschaftsform", l: "Lebensform", hg: "Herrschafts- und Gesellschaftsform", hl: "Herrschafts- und Lebensform", gl: "Gesellschafts- und Lebensform", hgl: "alle drei Formen" };
   var felder = {};
   ZONEN.forEach(function (z) {
@@ -2002,11 +2306,11 @@ function netzSeite(box) {
   zur.hidden = true;
   box.appendChild(h("div", { class: "reihe" }, zw, zur));
   var rueck = h("div", { class: "fluss", "aria-live": "polite" }); box.appendChild(rueck);
-  var verbBox = h("div", { class: "fluss" }); box.appendChild(verbBox);
+  var schluss = h("div", { class: "fluss" }); box.appendChild(schluss);
 
   D.e1.begriffe.forEach(function (b) {
     var k = h("span", { class: "kartez", role: "button", tabindex: "0", "data-id": b.id, "aria-pressed": "false", text: b.name });
-    function tipp(e) { e.stopPropagation(); karteTipp(b.id); }
+    function tipp(e) { e.stopPropagation(); waehle(gewaehlt === b.id ? null : b.id); if (!gewaehlt) ansage.textContent = "Tippen Sie eine Karte an."; }
     k.addEventListener("click", tipp);
     k.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tipp(e); } });
     knoepfe[b.id] = k;
@@ -2020,36 +2324,30 @@ function netzSeite(box) {
     matte.toggleAttribute("data-ziel", !!id); stapel.toggleAttribute("data-ziel", !!id);
     if (id) ansage.textContent = "»" + B[id].name + "« gewählt. Tippen Sie jetzt ein Feld an.";
   }
-  function karteTipp(id) {
-    if (modus) { paarTipp(id); return; }
-    waehle(gewaehlt === id ? null : id);
-    if (!gewaehlt) ansage.textContent = "Tippen Sie eine Karte an.";
-  }
   function legeIn(z) {
-    if (!gewaehlt || modus) return;
+    if (!gewaehlt) return;
     var id = gewaehlt;
-    if (z === "stapel") { delete w.lage[id]; w.links = w.links.filter(function (l) { return l.a !== id && l.b !== id; }); }
-    else w.lage[id] = z;
+    if (z === "stapel") delete w.lage[id]; else w.lage[id] = z;
     (z === "stapel" ? stapel : felder[z]).appendChild(knoepfe[id]);
     knoepfe[id].removeAttribute("data-urteil"); knoepfe[id].removeAttribute("data-wort");
     ansage.textContent = z === "stapel" ? "»" + B[id].name + "« liegt wieder im Stapel." : "»" + B[id].name + "« liegt bei: " + LANG[z] + ".";
-    waehle(null); speichere(); stand(); zeichne(); verbListe(); frisch();
+    waehle(null); speichere(); stand(); frisch();
   }
   function gelegt() { return Object.keys(w.lage).length; }
   function stand() {
     var n = gelegt(), rest = D.e1.begriffe.length - n;
     zahl.textContent = rest ? "· noch " + rest + (rest === 1 ? " Karte" : " Karten") : "· leer";
-    zw.disabled = n < 5; zw.textContent = n < 5 ? "Zwischenstand ansehen (ab 5 Karten)" : "Zwischenstand ansehen";
+    zw.disabled = n < 5; zw.textContent = n < 5 ? "Zwischenstand ansehen (ab 5 Karten)" : (rest ? "Zwischenstand ansehen" : "Mit dem Vorschlag vergleichen");
   }
   function formenText(z) { return z.split("").map(function (c) { return D.e1.formen[c]; }).join(" und "); }
   function urteile(b, z) {
     var hatKern = z.indexOf(b.kern) >= 0;
     var extra = z.split("").filter(function (c) { return c !== b.kern && b.auch.indexOf(c) < 0; });
     var auchDabei = z.split("").some(function (c) { return b.auch.indexOf(c) >= 0; });
-    if (hatKern && !extra.length) return ["zentral", b.auch && !auchDabei ? "Denkbar wäre auch ein Feld mit " + formenText(b.auch) + " – begründen Sie, wenn Sie umlegen." : ""];
+    if (hatKern && !extra.length) return ["zentral", b.grund + (b.auch && !auchDabei ? " Auch ein Feld mit " + formenText(b.auch) + " lässt sich begründen." : "")];
     if (hatKern) return ["begruendbar", "Der Schwerpunkt " + D.e1.formen[b.kern] + " ist dabei. Für " + formenText(extra.join("")) + " brauchen Sie eine eigene Begründung."];
     if (auchDabei) return ["begruendbar", "Das lässt sich begründen. Der Schwerpunkt liegt aber bei " + D.e1.formen[b.kern] + ": " + b.grund];
-    return ["kaum", "Der Schwerpunkt liegt bei " + D.e1.formen[b.kern] + ": " + b.grund + " Legen Sie die Karte neu."];
+    return ["kaum", "Der Schwerpunkt liegt bei " + D.e1.formen[b.kern] + ": " + b.grund + " Prüfen Sie mit der Leitfrage oben und legen Sie die Karte neu."];
   }
   function zwischenstand(ev, still) {
     var ul = h("ul", { class: "rm-liste" }), kaum = 0;
@@ -2061,267 +2359,170 @@ function netzSeite(box) {
       if (u[0] === "kaum") kaum++;
     });
     rueck.textContent = "";
-    rueck.appendChild(kasten("erklaerung", "Zwischenstand – " + gelegt() + " von " + D.e1.begriffe.length + " Karten", p("Die Zuordnungen sind nicht immer eindeutig. Gerade die begründete Lage zwischen zwei Formen zeigt, wie die Formen zusammenhängen."), ul));
+    rueck.appendChild(kasten("erklaerung", (gelegt() < D.e1.begriffe.length ? "Zwischenstand – " : "Vergleich – ") + gelegt() + " von " + D.e1.begriffe.length + " Karten", p("Jede Karte hat einen Schwerpunkt. Manche wirken auch auf einer zweiten Ebene – gerade daran sehen Sie, wie die Formen zusammenhängen."), ul));
     zur.hidden = kaum === 0;
-    w.geprueft = true; speichere(); zeichne(); verbinden(); frisch();
+    w.geprueft = true; speichere(); schlussZeigen(); frisch();
     if (!still) einblenden(rueck);
   }
   function zuruecklegen() {
     D.e1.begriffe.forEach(function (b) {
       if (knoepfe[b.id].getAttribute("data-urteil") === "kaum") {
-        delete w.lage[b.id]; w.links = w.links.filter(function (l) { return l.a !== b.id && l.b !== b.id; });
+        delete w.lage[b.id];
         knoepfe[b.id].removeAttribute("data-urteil"); knoepfe[b.id].removeAttribute("data-wort"); stapel.appendChild(knoepfe[b.id]);
       }
     });
-    zur.hidden = true; speichere(); stand(); zeichne(); verbListe(); frisch();
+    zur.hidden = true; speichere(); stand(); frisch();
     ansage.textContent = "Die Karten liegen wieder im Stapel.";
   }
-
-  /* zweiter Teil: verbinden – zwei Karten, eine Beziehung, ein Weil-Satz */
-  var verbKn, form, vliste, netzSatz, beispiele, selRel, weil, okKn;
-  function verbinden() {
-    if (verbKn) return;
-    verbKn = knopf("Verbindung legen", { gedrueckt: "false", klick: function () { setzeModus(!modus); } });
-    selRel = h("select", { id: "verb-rel" }, D.e1.rel.map(function (r) { return h("option", { text: r }); }));
-    weil = h("textarea", { id: "verb-weil", rows: 2, placeholder: "weil …" });
-    okKn = knopf("Verbindung festhalten", { art: "primaer", aus: true, klick: festhalten });
-    form = h("div", { class: "verb", hidden: true }, h("p", {}, h("strong", { id: "verb-a" }), h("label", { class: "sr", for: "verb-rel", text: "Art der Verbindung" }), selRel, h("strong", { id: "verb-b" })),
-      h("div", { class: "feld" }, h("label", { for: "verb-weil", text: "weil …" }), weil), h("div", { class: "reihe" }, okKn, knopf("Abbrechen", { art: "still", klick: function () { setzeModus(true); } })));
-    vliste = h("ol", { class: "verb-liste" });
-    netzSatz = h("p", { class: "hinweis", "aria-live": "polite" });
-    beispiele = h("details", { class: "mehr", hidden: true }, h("summary", { text: "Beispiele der Lehrkraft – keine Musterlösung" }), liste_beispiele());
-    weil.addEventListener("input", function () { okKn.disabled = weil.value.trim().length < 8; });
-    verbBox.appendChild(h("h2", { class: "abschnitt", text: "Begriffe verbinden" }));
-    verbBox.appendChild(kasten("auftrag", null, p("Die drei Formen brauchen einander. Zeigen Sie das: Legen Sie mindestens zwei Verbindungen zwischen Karten und begründen Sie jede mit »weil …«.")));
-    verbBox.appendChild(h("div", { class: "reihe" }, verbKn));
-    verbBox.appendChild(form); verbBox.appendChild(vliste); verbBox.appendChild(netzSatz); verbBox.appendChild(beispiele);
-    verbBox.appendChild(kasten("raum", null, p("Danach im Plenum: Eine Gruppe zeigt ihr Netz am Smartboard. Welcher Begriff ist am stärksten vernetzt – und warum?")));
-    verbListe();
+  function schlussZeigen() {
+    schluss.textContent = "";
+    if (gelegt() < D.e1.begriffe.length) return;
+    schluss.appendChild(kasten("sicherung", null, p("Herrschaftsform, Gesellschaftsform, Lebensform: Jeder Begriff hat einen Schwerpunkt – und viele wirken auf mehreren Ebenen. Die drei Formen sind ein Ganzes.")));
+    schluss.appendChild(kasten("raum", null, p("Eine Gruppe zeigt ihre Matte am Smartboard. Bei welcher Karte waren Sie sich uneinig – und warum?")));
   }
-  function liste_beispiele() { return liste(["freie Wahlen → <b>braucht</b> → freie Medien, weil man nur wählen kann, worüber man sich informieren konnte.", "Schutz von Minderheiten → <b>ermöglicht</b> → gesellschaftliche Vielfalt, weil niemand sich anpassen muss, um seine Rechte zu behalten."]); }
-  function setzeModus(an) {
-    modus = an; paar = []; waehle(null);
-    verbKn.setAttribute("aria-pressed", String(an)); verbKn.textContent = an ? "Verbinden beenden" : "Verbindung legen";
-    D.e1.begriffe.forEach(function (b) { knoepfe[b.id].removeAttribute("data-verb"); });
-    form.hidden = true;
-    ansage.textContent = an ? "Verbinden: Tippen Sie zwei gelegte Karten nacheinander an." : "Tippen Sie eine Karte an.";
-  }
-  function paarTipp(id) {
-    if (!w.lage[id]) { ansage.textContent = "Diese Karte liegt noch im Stapel. Legen Sie sie zuerst."; return; }
-    if (paar.indexOf(id) >= 0 || paar.length >= 2) return;
-    paar.push(id); knoepfe[id].setAttribute("data-verb", "");
-    if (paar.length === 2) {
-      $("#verb-a").textContent = B[paar[0]].name; $("#verb-b").textContent = B[paar[1]].name;
-      weil.value = ""; okKn.disabled = true; form.hidden = false; form.scrollIntoView({ block: "nearest" }); weil.focus();
-    } else ansage.textContent = "»" + B[id].name + "« – tippen Sie jetzt die zweite Karte an.";
-  }
-  function festhalten() {
-    var l = { a: paar[0], b: paar[1], r: selRel.selectedIndex, n: Date.now() % 1e9 };
-    w.links.push(l); setTxt("e1.netz.weil." + l.n, weil.value.trim().replace(/^weil\s+/i, ""));
-    speichere(); setzeModus(true); zeichne(); verbListe(); frisch();
-  }
-  function verbListe() {
-    if (!vliste) return;
-    vliste.textContent = "";
-    var grad = {};
-    w.links.forEach(function (l, i) {
-      if (!B[l.a] || !B[l.b]) return;
-      grad[l.a] = (grad[l.a] || 0) + 1; grad[l.b] = (grad[l.b] || 0) + 1;
-      var weilT = txt("e1.netz.weil." + l.n);
-      vliste.appendChild(h("li", {}, B[l.a].name + " → " + D.e1.rel[l.r] + " → " + B[l.b].name + (weilT ? ", " : ""), weilT ? h("span", { text: "weil " + weilT }) : null,
-        knopf("entfernen", { art: "still", label: "Verbindung " + (i + 1) + " entfernen", klick: function () { w.links.splice(i, 1); speichere(); zeichne(); verbListe(); frisch(); } })));
-    });
-    var ids = Object.keys(grad).sort(function (a, b) { return grad[b] - grad[a]; });
-    if (w.links.length < 2) netzSatz.textContent = w.links.length ? "Noch eine Verbindung bis zu Ihrem Netz." : "";
-    else { var top = ids.filter(function (i) { return grad[i] === grad[ids[0]]; }).map(function (i) { return "»" + B[i].name + "«"; });
-      netzSatz.textContent = "Am stärksten vernetzt " + (top.length === 1 ? "ist " : "sind ") + top.join(" und ") + " (" + grad[ids[0]] + (grad[ids[0]] === 1 ? " Verbindung" : " Verbindungen") + "). Warum gerade " + (top.length === 1 ? "dieser Begriff" : "diese Begriffe") + "?"; }
-    beispiele.hidden = w.links.length < 2;
-  }
-  /* Linien enden am Rand der Karten, nicht in ihrer Mitte (Line-to-Target) */
-  function rand(c, hw, hh, dx, dy) { var t = Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity); return [c[0] + dx * t, c[1] + dy * t]; }
-  function zeichne() {
-    var m = matte.getBoundingClientRect();
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    if (!m.width) return;
-    svg.setAttribute("viewBox", "0 0 " + m.width + " " + m.height);
-    w.links.forEach(function (l) {
-      if (!w.lage[l.a] || !w.lage[l.b]) return;
-      var a = knoepfe[l.a].getBoundingClientRect(), b = knoepfe[l.b].getBoundingClientRect();
-      var ca = [a.left + a.width / 2 - m.left, a.top + a.height / 2 - m.top], cb = [b.left + b.width / 2 - m.left, b.top + b.height / 2 - m.top];
-      var dx = cb[0] - ca[0], dy = cb[1] - ca[1], len = Math.sqrt(dx * dx + dy * dy) || 1; dx /= len; dy /= len;
-      var s = rand(ca, a.width / 2 + 3, a.height / 2 + 3, dx, dy), e = rand(cb, b.width / 2 + 3, b.height / 2 + 3, -dx, -dy);
-      svg.appendChild(sv("line", { x1: s[0], y1: s[1], x2: e[0], y2: e[1] }));
-      var wort = D.e1.rel[l.r], bw = wort.length * 8.6 + 18, mx = (s[0] + e[0]) / 2, my = (s[1] + e[1]) / 2;
-      svg.appendChild(sv("rect", { x: mx - bw / 2, y: my - 14, width: bw, height: 28, rx: 5 }));
-      svg.appendChild(sv("text", { x: mx, y: my }, wort));
-    });
-  }
-  window.addEventListener("resize", bald(zeichne, 120));
   stand();
   if (w.geprueft && gelegt() >= 5) zwischenstand(null, true);
-  requestAnimationFrame(zeichne);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeichne);
 }
 
-/* ---------- Dreibein: sechs Fragen, drei Beine, ein Brett (Modell – es misst nichts) ---------- */
-function beinWerte(z) {
-  var r = {};
-  ["h", "g", "l"].forEach(function (f) {
-    var werte = D.e1.kriterien.filter(function (k) { return k.form === f; }).map(function (k) { return z[k.id]; });
-    var gez = werte.filter(function (x) { return x === 0 || x === 1 || x === 2; });
-    r[f] = { wert: gez.length ? gez.reduce(function (a, b) { return a + b; }, 0) / gez.length : null, offen: werte.every(function (x) { return x === undefined; }), frei: werte.every(function (x) { return x === 3; }) };
-  });
-  return r;
-}
-function beantwortet(z) { return D.e1.kriterien.filter(function (k) { return z[k.id] !== undefined; }).length; }
-function instrument(box, key, opt) {
-  opt = opt || {};
-  var fw = W("e1.fall", {}); fw.inst = fw.inst || {};
-  var z = fw.inst[key] = fw.inst[key] || {};
-  var X = { h: 140, g: 300, l: 460 }, BODEN = 250, VOLL = 160, lang = { h: VOLL, g: VOLL, l: VOLL }, ziel = {}, raf = 0;
-  var wrap = h("div", { class: "dreibein" });
-  var svgB = sv("svg", { viewBox: "0 0 600 344", role: "img", "aria-label": "Modell: ein Brett auf drei Beinen – Herrschaft, Gesellschaft, Leben" });
-  svgB.appendChild(sv("rect", { x: 20, y: 288, width: 560, height: 48, rx: 12, "class": "db-fund" }));
-  svgB.appendChild(sv("text", { x: 300, y: 319, "class": "db-fundtext" }, "Kinderrechte: Schutz · Förderung · Beteiligung"));
-  svgB.appendChild(sv("line", { x1: 40, y1: BODEN, x2: 560, y2: BODEN, "class": "db-boden" }));
-  var geist = sv("polyline", { "class": "db-geist" }); svgB.appendChild(geist);
-  var beine = {};
-  ["h", "g", "l"].forEach(function (f) {
-    beine[f] = sv("line", { x1: X[f], x2: X[f], y1: BODEN, y2: BODEN - VOLL, "class": "db-bein db-bein--" + f }); svgB.appendChild(beine[f]);
-    svgB.appendChild(sv("text", { x: X[f], y: BODEN + 27, "class": "db-name" }, D.e1.beinName[f]));
-  });
-  var brett = sv("polyline", { "class": "db-brett" }); svgB.appendChild(brett);
-  var kugel = sv("circle", { r: 15, "class": "db-kugel" }); svgB.appendChild(kugel);
-  var wort = h("p", { class: "dreibein__wort", "aria-live": "polite" });
-  wrap.appendChild(h("figure", { class: "dreibein__bild" }, svgB, wort, h("figcaption", { class: "meta", text: "Modell – es misst nichts. Es zeigt, wie Ihre sechs Antworten zusammenwirken." })));
-  var fragen = h("div", { class: "dreibein__fragen" });
-  ["h", "g", "l"].forEach(function (f) {
-    var gruppe = h("div", { class: "kgruppe kgruppe--" + f }, h("p", { class: "kgruppe__kopf", text: D.e1.formen[f] }));
-    D.e1.kriterien.filter(function (k) { return k.form === f; }).forEach(function (k) {
-      var reihe = h("div", { class: "kwahl" });
-      D.e1.stufen.forEach(function (st) {
-        var inp = h("input", { type: "radio", name: key + "-" + k.id, value: st[0], checked: z[k.id] === st[0] || null });
-        inp.addEventListener("change", function () { z[k.id] = st[0]; speichere(); zeige(true); if (opt.aendern) opt.aendern(z); });
-        reihe.appendChild(h("label", {}, inp, h("span", { text: st[1] })));
-      });
-      gruppe.appendChild(h("fieldset", { class: "kfrage" }, h("legend", { text: k.text }), reihe));
+/* ---------- Prinzipien markieren: je Prinzip »beachtet« oder »verletzt« (noch einmal tippen = zurücknehmen) ---------- */
+function prinzipMarken(box, w, opt) {
+  opt = opt || {}; w.m = w.m || {};
+  var wrap = h("div", { class: "pm" + (opt.nurLesen ? " pm--fest" : "") });
+  D.e1.prinzipien.forEach(function (pr) {
+    var g = h("div", { class: "pm__wahl", role: "group", "aria-label": pr.name + ": " + pr.frage });
+    [["b", "beachtet"], ["v", "verletzt"]].forEach(function (x) {
+      g.appendChild(knopf(x[1], { art: "klein", gedrueckt: String(w.m[pr.id] === x[0]), klick: function () {
+        if (opt.nurLesen) return;
+        if (w.m[pr.id] === x[0]) delete w.m[pr.id]; else w.m[pr.id] = x[0];
+        $$("button", g).forEach(function (b, j) { b.setAttribute("aria-pressed", String(w.m[pr.id] === ["b", "v"][j])); b.classList.toggle("pm--b", j === 0); b.classList.toggle("pm--v", j === 1); });
+        speichereBald(); if (opt.aendern) opt.aendern();
+      } }));
     });
-    fragen.appendChild(gruppe);
+    $$("button", g).forEach(function (b, j) { b.classList.add(j === 0 ? "pm--b" : "pm--v"); if (opt.nurLesen) b.disabled = true; });
+    wrap.appendChild(h("div", { class: "pm__zeile" }, h("span", { class: "pm__text" }, h("b", { text: pr.name }), h("span", { text: pr.frage })), g));
   });
-  wrap.appendChild(fragen);
   box.appendChild(wrap);
-  function laenge(v) { return v === null ? VOLL : 70 + 45 * v; }
-  function punkte(L) { return [[78, BODEN - L.h], [X.h, BODEN - L.h], [X.g, BODEN - L.g], [X.l, BODEN - L.l], [522, BODEN - L.l]]; }
-  function male(L) {
-    ["h", "g", "l"].forEach(function (f) { beine[f].setAttribute("y2", BODEN - L[f]); });
-    brett.setAttribute("points", punkte(L).map(function (q) { return q.join(","); }).join(" "));
-    var min = Math.min(L.h, L.g, L.l), tief = ["h", "g", "l"].filter(function (f) { return L[f] - min < 1; });
-    var kx = tief.length === 3 ? X.g : tief.map(function (f) { return X[f]; }).reduce(function (a, b) { return a + b; }, 0) / tief.length;
-    var ky = BODEN - (kx <= X.g ? L.h + (L.g - L.h) * (kx - X.h) / (X.g - X.h) : L.g + (L.l - L.g) * (kx - X.g) / (X.l - X.g));
-    kugel.setAttribute("cx", kx); kugel.setAttribute("cy", ky - 8 - 15);
+}
+function markZahl(w) { return Object.keys((w && w.m) || {}).length; }
+function faelleVerglichen() { return D.e1.faelle.filter(function (f) { var w = S.w["e1.f." + f.id]; return w && w.zu; }).length; }
+
+/* ---------- Auftrag 4: sieben Fälle → Prinzipien → welche Form entscheidet ---------- */
+function faelleSeite(box) {
+  box.appendChild(p("Demokratie hat Grundsätze – Prinzipien. Ob sie in einer Kita gelten, sehen Sie nicht im Konzept, sondern in Situationen. Prüfen Sie sieben kurze Fälle.", "lauf"));
+  box.appendChild(kasten("auftrag", null, p("Wählen Sie links einen Fall. Markieren Sie für jedes Prinzip, das berührt ist: <b>beachtet</b> oder <b>verletzt</b>. Nicht jedes Prinzip kommt in jedem Fall vor. Vergleichen Sie dann mit dem Vorschlag."), p("<b>Fertig sind Sie mit mindestens fünf Fällen und der Frage unten.</b> Fall D und Fall G sollten dabei sein.")));
+  box.appendChild(h("details", { class: "mehr" }, h("summary", { text: "Die sechs Prinzipien – aus der Sicht des Kindes" }), h("ul", { class: "pm-liste" }, D.e1.prinzipien.map(function (pr) { return h("li", {}, h("b", { text: pr.name + ": " }), document.createTextNode(pr.frage)); }))));
+  var standZeile = h("p", { class: "meta rund-stand", "aria-live": "polite" });
+  box.appendChild(standZeile);
+  var nachher = h("div", { class: "fluss" });
+  var wk = wahlKarte(box, "e1.f.runde", D.e1.faelle.map(function (f) {
+    return { id: f.id, nr: f.id, titel: f.titel, unter: f.ort,
+      stand: function () { var w = S.w["e1.f." + f.id]; return w && w.zu ? "verglichen" : ""; },
+      bau: function (karte, frischListe) { fallKarte(karte, f, function () { frischListe(); standText(); zeigeNachher(true); frisch(); }); } };
+  }), { titel: "Fälle", klasse: "wk--faelle" });
+  box.appendChild(nachher);
+  function standText() { var n = faelleVerglichen(); standZeile.textContent = (n >= D.e1.faelle.length ? "✓ " : "") + n + " von " + D.e1.faelle.length + " Fällen verglichen" + (n < D.e1.faelleZiel ? " – ab " + D.e1.faelleZiel + " erscheint Ihr Bild aus den Fällen." : "."); }
+  function zeigeNachher(neu) {
+    if (faelleVerglichen() < D.e1.faelleZiel) return;
+    if (nachher.firstChild) { var alt = $(".pmx-rahmen", nachher); if (alt) { var neuB = h("div"); bildAusFaellen(neuB, {}); alt.replaceWith(neuB.firstChild); } return; }
+    nachher.appendChild(h("h2", { class: "abschnitt", text: "Ihr Bild aus den Fällen" }));
+    bildAusFaellen(nachher, {});
+    nachher.appendChild(kasten("auftrag", null, p("Schauen Sie auf Ihr Bild: In welchen Situationen wurden die Prinzipien beachtet oder verletzt – in festen Formen oder im Alltag? Beantworten Sie dann die Frage.")));
+    wahl(nachher, "e1.form", { frage: D.e1.form.frage, optionen: D.e1.form.optionen, warumLabel: "Ein Satz, warum – mit einem Fall als Beleg:", platz: "Ich wähle das, weil Fall … zeigt, dass …", danach: function () {
+      return [kasten("sicherung", null,
+        p("Demokratie in der Kita ist vor allem <b>Lebensform</b>: Sie wird am Esstisch, beim Wickeln und im Streit gelernt."),
+        p("Kinderkonferenz, Kita-Verfassung und Beschwerdeverfahren sichern sie ab – gegen die Launen der Erwachsenen. Ohne gelebten Alltag werden sie zum Deckmantel."),
+        p("Die Prinzipien selbst stammen aus der Herrschaftsform: Rechte, Beteiligung, Begründung, Beschwerde, Minderheitenschutz. Ob sie gelten, entscheidet sich aber im Alltag.")),
+        kasten("erklaerung", "Feste Formen und Alltag brauchen einander", liste([
+          "<b>Formell ohne informell ist Fassade:</b> ein Kinderrat, der einmal im Monat tagt, während im Alltag die Erwachsenen entscheiden.",
+          "<b>Informell ohne formell wird Willkür:</b> heute darf ich, morgen nicht – je nach Fachkraft.",
+          "Darum verlangt das Gesetz Verfahren der Beteiligung und der Beschwerde (§ 45 SGB VIII). Ob sie wirken, entscheidet die Haltung im Alltag."]),
+          p("Impulsvortrag, Kapitel 9 bis 12, nach Hansen, Knauer und Sturzenhecker sowie der BilDe-Studie (Nentwig-Gesemann u. a. 2024). Himmelmann (2016) betont: Erfahrungen mit Demokratie als Lebensform sollen früh beginnen – sonst fehlt Gesellschafts- und Herrschaftsform später der Boden (sinngemäß; Stelle noch zu prüfen).", "quelle")),
+        kasten("raum", null, p("Handzeichen: Wer hat welche Form gewählt? Zwei Begründungen hören – dann der Kernsatz an die Tafel: <b>Demokratie findet am Esstisch statt.</b>"))];
+    } });
+    if (neu) einblenden(nachher, 240);
   }
-  function mittelLaenge(werte) { var mit = ["h", "g", "l"].filter(function (f) { return werte[f].wert !== null; }); return mit.length ? mit.map(function (f) { return laenge(werte[f].wert); }).reduce(function (x, y) { return x + y; }, 0) / mit.length : VOLL; }
-  function zeige(bewegt) {
-    var bw = beinWerte(z), mittel = mittelLaenge(bw);
-    ["h", "g", "l"].forEach(function (f) { ziel[f] = bw[f].wert === null ? mittel : laenge(bw[f].wert); beine[f].setAttribute("data-art", bw[f].frei ? "frei" : (bw[f].offen ? "offen" : "fest")); });
-    var n = beantwortet(z), werte = ["h", "g", "l"].filter(function (f) { return bw[f].wert !== null; });
-    var min = werte.length ? Math.min.apply(null, werte.map(function (f) { return bw[f].wert; })) : null;
-    var kurz = werte.filter(function (f) { return bw[f].wert === min && min < 2; }).map(function (f) { return D.e1.formen[f]; });
-    var st = min === null ? "offen" : (min >= 2 ? "stabil" : (min >= 1 ? "wackelt" : "kippt"));
-    wrap.setAttribute("data-stand", st);
-    wort.textContent = st === "offen" ? "Noch offen – beantworten Sie die Fragen." : (st === "stabil" ? "Steht stabil." : (st === "wackelt" ? "Wackelt. " : "Kippt. ") + (kurz.length ? "Am kürzesten: " + kurz.join(" und ") + "." : "")) + (n < 6 && st !== "offen" ? " (" + n + " von 6 Fragen beantwortet)" : "");
-    if (opt.geist) { var g = beinWerte(fw.inst[opt.geist] || {}), gm = mittelLaenge(g); geist.setAttribute("points", punkte({ h: g.h.wert === null ? gm : laenge(g.h.wert), g: g.g.wert === null ? gm : laenge(g.g.wert), l: g.l.wert === null ? gm : laenge(g.l.wert) }).map(function (q) { return q.join(","); }).join(" ")); }
-    cancelAnimationFrame(raf);
-    if (!bewegt || ruhig()) { lang = { h: ziel.h, g: ziel.g, l: ziel.l }; male(lang); return; }
-    var von = { h: lang.h, g: lang.g, l: lang.l }, t0 = null;
-    (function schritt(t) { if (t0 === null) t0 = t; var q = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - q, 3); ["h", "g", "l"].forEach(function (f) { lang[f] = von[f] + (ziel[f] - von[f]) * e; }); male(lang); if (q < 1) raf = requestAnimationFrame(schritt); })(performance.now());
+  standText(); zeigeNachher(false);
+}
+function fallKarte(karte, f, nachVergleich) {
+  var w = W("e1.f." + f.id, { m: {} }); w.m = w.m || {};
+  karte.appendChild(etikett("ausgedachter Fall · Karte " + f.id + " · " + f.ort));
+  karte.appendChild(h("h3", { class: "karte__titel", text: f.titel }));
+  karte.appendChild(p(esc(f.text), "falltext__text"));
+  if (f.quelle) karte.appendChild(p(f.quelle, "quelle"));
+  var teil = h("div", { class: "teil" }); karte.appendChild(teil);
+  teil.appendChild(h("p", { class: "teil__kopf", text: "Welche Prinzipien werden hier beachtet, welche verletzt?" }));
+  var marken = h("div"); teil.appendChild(marken);
+  var kn = knopf("Festlegen und vergleichen", { art: "primaer", aus: true, klick: function () { w.zu = true; speichere(); zeige(true); nachVergleich(); } });
+  var hin = h("span", { class: "meta hinweis-zeile", text: "Markieren Sie mindestens ein Prinzip." });
+  var reihe = h("div", { class: "reihe" }, kn, hin); teil.appendChild(reihe);
+  var rueck = h("div", { class: "fluss", "aria-live": "polite" }); teil.appendChild(rueck);
+  function baueMarken() { marken.textContent = ""; prinzipMarken(marken, w, { nurLesen: w.zu, aendern: pruefe }); }
+  function pruefe() { kn.disabled = markZahl(w) < 1; }
+  function zeige(neu) {
+    baueMarken(); kn.hidden = true; hin.remove(); reihe.appendChild(stempel(neu));
+    var P = {}; D.e1.prinzipien.forEach(function (x) { P[x.id] = x; });
+    var ids = D.e1.prinzipien.map(function (x) { return x.id; }).filter(function (id) { return w.m[id] || f.vor[id]; });
+    var gleich = ids.filter(function (id) { return w.m[id] && f.vor[id] && w.m[id] === f.vor[id][0]; }).length;
+    var wort = { b: "beachtet", v: "verletzt" };
+    rueck.textContent = "";
+    rueck.appendChild(h("h4", { class: "abschnitt-klein", text: "Der Vorschlag – mit Begründung" }));
+    rueck.appendChild(p(gleich + " von " + ids.length + " Markierungen wie im Vorschlag. Gute Gründe für eine andere Markierung zählen – besprechen Sie sie zu zweit.", "meta"));
+    rueck.appendChild(h("ul", { class: "vorschlag" }, ids.map(function (id) {
+      var eig = w.m[id], v = f.vor[id], ok = eig && v && eig === v[0];
+      var wo = "Sie: " + (eig ? wort[eig] : "nicht markiert") + " · Vorschlag: " + (v ? wort[v[0]] : "steht hier nicht im Mittelpunkt");
+      return h("li", { "data-gleich": String(!!ok), "data-art": v ? v[0] : (eig || "") }, h("b", { text: P[id].name }), h("span", { class: "vorschlag__wo", text: wo }), h("span", { text: v ? v[1] : "Lässt sich vertreten, wenn Sie es am Fall zeigen können." }));
+    })));
+    rueck.appendChild(kasten("sicherung", null, p(esc(f.merke))));
+    if (neu) einblenden(rueck, 220);
   }
-  zeige(false);
+  baueMarken(); pruefe();
+  if (w.zu) zeige(false);
 }
 
-/* ---------- Auftrag 4: Kita-Fall – vermuten, prüfen, umbauen ---------- */
-function fallSeite(box) {
-  var w = W("e1.fall", {}); ["wahl", "fest", "geprueft", "inst"].forEach(function (k) { w[k] = w[k] || {}; });
-  box.appendChild(p("Demokratie steht auf drei Beinen. Ist eines zu kurz, gerät alles ins Wanken – auch in der Kita. Prüfen Sie das an einem Fall.", "lauf"));
-  box.appendChild(kasten("auftrag", null, p("Wählen Sie die Karte Ihrer Gruppe. Vermuten Sie zuerst, welches Bein zu kurz ist. Prüfen Sie dann mit den sechs Fragen – und bauen Sie die Situation um. Sie stellen Ihre Karte in höchstens 90 Sekunden vor.")));
-  var chips = h("div", { class: "chips", role: "group", "aria-label": "Karte wählen" });
-  var fbox = h("div", { class: "fluss" });
-  D.e1.faelle.forEach(function (f) {
-    chips.appendChild(knopf(f.id + " · " + f.titel, { art: "chip", gedrueckt: String(w.akt === f.id), klick: function () { w.akt = f.id; speichere(); $$("button", chips).forEach(function (b) { b.setAttribute("aria-pressed", String(b.textContent.indexOf(f.id + " ·") === 0)); }); zeigeFall(f); } }));
-  });
-  box.appendChild(chips); box.appendChild(fbox);
-  function zeigeFall(f) {
-    fbox.textContent = "";
-    var vor = "fall-" + f.id + "-vor", nach = "fall-" + f.id + "-nach";
-    fbox.appendChild(h("div", { class: "falltext" }, etikett("ausgedachter Fall · Karte " + f.id), h("h2", { class: "falltext__titel", text: f.titel }), p(esc(f.text), "falltext__text"), liste(f.fragen.map(esc))));
-    var a = h("div", { class: "teil" }, h("h3", { class: "teil__kopf", text: "1 · Vermuten" }));
-    var reihe = h("div", { class: "wahl__opt wahl__opt--reihe" });
-    ["h", "g", "l"].forEach(function (k) {
-      var inp = h("input", { type: "radio", name: "fall-" + f.id, value: k, checked: w.wahl[f.id] === k || null, disabled: w.fest[f.id] || null });
-      inp.addEventListener("change", function () { if (w.fest[f.id]) return; w.wahl[f.id] = k; speichereBald(); pruefeA(); });
-      reihe.appendChild(h("label", { class: "option" }, inp, h("span", { text: D.e1.formen[k] })));
-    });
-    a.appendChild(h("fieldset", { class: "wahl" }, h("legend", { text: "Welches Bein ist hier zu kurz?" }), reihe));
-    var warum = feld("e1.fall.warum." + f.id, { label: "Ein Satz, warum:", platz: "Zu kurz ist …, weil …", rows: 2, bei: pruefeA, nurLesen: w.fest[f.id] });
-    a.appendChild(warum);
-    var kA = knopf("Festlegen", { art: "primaer", aus: true, klick: function () { w.fest[f.id] = true; speichere(); festA(true); } });
-    var rA = h("div", { class: "reihe" }, kA); a.appendChild(rA);
-    fbox.appendChild(a);
-    var b = h("div", { class: "teil" }); fbox.appendChild(b);
-    var c = h("div", { class: "teil" }); fbox.appendChild(c);
-    function pruefeA() { kA.disabled = !(w.wahl[f.id] && txt("e1.fall.warum." + f.id).trim().length >= 12); }
-    function festA(neu) {
-      kA.hidden = true; rA.appendChild(stempel(neu)); $("textarea", warum).readOnly = true; $$("input", reihe).forEach(function (x) { x.disabled = true; });
-      b.textContent = "";
-      b.appendChild(h("h3", { class: "teil__kopf", text: "2 · Prüfen" }));
-      b.appendChild(p("Beantworten Sie die Fragen für die Situation, wie sie auf der Karte steht. Beobachten Sie, was mit dem Brett passiert.", "lauf"));
-      var ib = h("div"); b.appendChild(ib);
-      var kB = knopf("Mit meiner Vermutung vergleichen", { art: "primaer", aus: true, klick: function () { w.geprueft[f.id] = true; speichere(); zeigeB(true); } });
-      var sB = h("p", { class: "meta", "aria-live": "polite" });
-      b.appendChild(h("div", { class: "reihe" }, kB, sB));
-      var rueck = h("div", { class: "fluss", "aria-live": "polite" }); b.appendChild(rueck);
-      function pruefeB() { var n = beantwortet(w.inst[vor] || {}); kB.disabled = n < 4; sB.textContent = w.geprueft[f.id] ? "" : (n < 4 ? "Beantworten Sie mindestens vier Fragen – bisher " + n + "." : n + " von 6 beantwortet."); }
-      instrument(ib, vor, { aendern: pruefeB });
-      function zeigeB(neu2) {
-        var u = f.urteil[w.wahl[f.id]];
-        kB.hidden = true; sB.textContent = ""; rueck.textContent = "";
-        rueck.appendChild(rm(u[0], u[1], "Ihre Vermutung: " + D.e1.formen[w.wahl[f.id]]));
-        if (!w.inst[nach]) { w.inst[nach] = JSON.parse(JSON.stringify(w.inst[vor] || {})); speichere(); }
-        c.textContent = "";
-        c.appendChild(h("h3", { class: "teil__kopf", text: "3 · Umbauen" }));
-        c.appendChild(h("p", { class: "leitfrage leitfrage--klein", text: D.e1.zusatzfrage }));
-        c.appendChild(feld("e1.fall.weg." + f.id, { label: "So ginge es demokratischer:", platz: "Die Fachkraft könnte … Die Kinder könnten …", rows: 3 }));
-        c.appendChild(p("Stellen Sie die Fragen jetzt so ein, wie es nach Ihrem Vorschlag wäre. Die gestrichelte Linie zeigt, wie es vorher war.", "lauf"));
-        var ic = h("div"); c.appendChild(ic); instrument(ic, nach, { geist: vor });
-        c.appendChild(kasten("raum", null, p("Was lässt dieses Modell weg? Halten Sie einen Gedanken für das Plenum bereit – und stellen Sie Ihre Karte in höchstens 90 Sekunden vor.")));
-        if (neu2) einblenden(rueck);
-        frisch();
-      }
-      pruefeB(); if (w.geprueft[f.id]) zeigeB(false);
-      if (neu) einblenden(b);
-    }
-    pruefeA(); if (w.fest[f.id]) festA(false);
+/* ---------- Das Bild aus den Fällen: Prinzipien × Fälle, getrennt nach Alltag und fester Form ---------- */
+function bildAusFaellen(box, opt) {
+  opt = opt || {};
+  var reihenfolge = D.e1.faelle.filter(function (f) { return f.art === "alltag"; }).concat(D.e1.faelle.filter(function (f) { return f.art === "struktur"; }));
+  var nAlltag = reihenfolge.filter(function (f) { return f.art === "alltag"; }).length;
+  var gemacht = faelleVerglichen();
+  var rahmen = h("div", { class: "pmx-rahmen" });
+  if (!gemacht) {
+    rahmen.appendChild(kasten("hinweis", null, p("Hier erscheint Ihr Bild aus Auftrag 4, sobald Sie dort Fälle verglichen haben. Haben Sie auf einem anderen Gerät gearbeitet? Dann laden Sie Ihren Stand (»Sichern · Laden · Ansicht« im Register)."), p("Die sechs Prinzipien: " + D.e1.prinzipien.map(function (x) { return "<b>" + x.name + "</b>"; }).join(" · ") + ".")));
+    box.appendChild(rahmen); return;
   }
-  if (w.akt) D.e1.faelle.forEach(function (f) { if (f.id === w.akt) zeigeFall(f); });
+  var kopf1 = h("tr", {}, h("td"), h("th", { scope: "colgroup", colspan: String(nAlltag), class: "pmx__gruppe", text: "Alltag" }), h("th", { scope: "colgroup", colspan: String(reihenfolge.length - nAlltag), class: "pmx__gruppe pmx__gruppe--s", text: "feste Form im Spiel" }));
+  var kopf2 = h("tr", {}, h("th", { scope: "col", class: "pmx__ecke", text: "Prinzip" }), reihenfolge.map(function (f, i) { return h("th", { scope: "col", class: i === nAlltag ? "pmx__trenn" : null }, h("b", { text: f.id }), h("span", { text: f.ort })); }));
+  var zeilen = D.e1.prinzipien.map(function (pr) {
+    var zB = 0, zV = 0;
+    var zellen = reihenfolge.map(function (f, i) {
+      var w = S.w["e1.f." + f.id], m = w && w.zu && w.m ? w.m[pr.id] : null;
+      if (m === "b") zB++; if (m === "v") zV++;
+      return h("td", { class: (i === nAlltag ? "pmx__trenn " : "") + (m ? "pmx--" + m : (w && w.zu ? "" : "pmx--offen")), "aria-label": f.id + ": " + (m === "b" ? "beachtet" : (m === "v" ? "verletzt" : (w && w.zu ? "nicht markiert" : "noch nicht bearbeitet"))) }, m === "b" ? "✓" : (m === "v" ? "✗" : (w && w.zu ? "" : "·")));
+    });
+    return h("tr", {}, h("th", { scope: "row" }, h("b", { text: pr.name }), opt.klein ? null : h("span", { text: pr.frage })), zellen);
+  });
+  rahmen.appendChild(h("div", { class: "tabelle-rahmen" }, h("table", { class: "pmx" + (opt.klein ? " pmx--klein" : "") }, h("caption", { class: "sr", text: "Ihre Markierungen: Prinzipien in den Fällen, links Alltagssituationen, rechts Fälle mit einer festen Form" }), h("thead", {}, kopf1, kopf2), h("tbody", {}, zeilen))));
+  rahmen.appendChild(p("✓ beachtet · ✗ verletzt · leer: nicht markiert · Punkt: Fall noch nicht verglichen. " + gemacht + " von " + D.e1.faelle.length + " Fällen verglichen. Es sind Ihre Markierungen, nicht der Vorschlag.", "meta"));
+  var fw = S.w["e1.form"];
+  if (opt.klein && fw && fw.fest && D.e1.form.optionen[fw.i]) rahmen.appendChild(p("<b>Ihre Antwort auf die Frage nach der Form:</b> " + esc(D.e1.form.optionen[fw.i][0]), "lauf"));
+  box.appendChild(rahmen);
 }
 
 /* ---------- Zusammenfassung ---------- */
 function zfE1(box) {
-  var vor = S.w["e1.vor"] || {}, nach = S.w["e1.nach"] || {}, netz = S.w["e1.netz"] || { links: [] };
-  var B = {}; D.e1.begriffe.forEach(function (b) { B[b.id] = b; });
+  var vor = S.w["e1.vor"] || {}, nach = S.w["e1.nach"] || {}, fw = S.w["e1.form"] || {};
   zusammenfassung(box, { kopf: "Etappe 1 · Drei Formen – ein Ganzes", frage: "Was ist Demokratie – und wo beginnt sie?",
-    kern: "Demokratie ist mehr als Wählen und mehr als Mehrheit. Sie schützt die gleiche Würde und die gleichen Rechte jedes Menschen – in der Kita die jedes Kindes. Kinder lernen sie, indem sie sie erleben.",
+    kern: "Demokratie ist eine Antwort auf die Frage nach der Herrschaft: Macht geht von allen aus, ist begrenzt und schützt die Rechte jedes Menschen. In der Kita entscheidet sich Demokratie vor allem im Alltag – am Esstisch, beim Wickeln, im Streit.",
     wissen: function () {
-      return [h("div", { class: "tabelle-rahmen" }, h("table", { class: "zf-pruef" }, h("thead", {}, h("tr", {}, h("td"), ["Herrschaftsform", "Gesellschaftsform", "Lebensform"].map(function (x) { return h("th", { scope: "col", text: x }); }))),
-        h("tbody", {}, [["Leitfrage", "Wie wird Macht begründet, kontrolliert, begrenzt?", "Wie leben Verschiedene zusammen?", "Wie gehen wir im Alltag miteinander um?"], ["Kinder erleben sie, wenn …", "sie abstimmen – und wenn auch die zählen, die überstimmt wurden.", "verschiedene Familien, Sprachen und Fähigkeiten normal sind.", "ihnen zugehört wird – auch ihrem Nein."], ["In der Kita", "Kinderkonferenz, Gruppenrat, Beschwerdeweg", "Familienwand, Mehrsprachigkeit", "Morgenkreis, Essen, Wickeln, Konflikt"]].map(function (r) { return h("tr", {}, h("th", { scope: "row", text: r[0] }), r.slice(1).map(function (x) { return h("td", { text: x }); })); })))),
-        h("h3", { text: "Begriffe" }), h("dl", { class: "zf-begriffe" }, [["Volkssouveränität", "Die Herrschaft geht vom Volk aus, wird durch das Volk oder gewählte Vertretungen ausgeübt und zu seinem Nutzen eingesetzt."], ["Politische Gleichheit", "Gleiche Wahl- und Beteiligungsrechte für alle – unabhängig von Geschlecht, Herkunft oder Konfession."], ["Minderheitenschutz", "Rechte, die keine Mehrheit wegstimmen kann."], ["Selbstwirksamkeit", "Die Erfahrung: Meine Stimme zählt. Was ich tue, verändert etwas."]].map(function (b) { return h("div", {}, h("dt", { text: b[0] }), h("dd", { text: b[1] })); }))];
+      return [h("div", { class: "tabelle-rahmen" }, h("table", { class: "zf-pruef" }, h("thead", {}, h("tr", {}, h("td"), D.e1.formDef.map(function (f) { return h("th", { scope: "col", text: f.name }); }))),
+        h("tbody", {}, [["Wo?"].concat(D.e1.formDef.map(function (f) { return f.ort; })), ["Leitfrage"].concat(D.e1.formDef.map(function (f) { return f.frage; })), ["Woran man sie erkennt", "Wahlen, Gewaltenteilung, Rechtsstaat, Minderheitenschutz", "Vielfalt, freie Medien, Vereine, Engagement", "Zuhören, Toleranz, Fairness, Widerspruch"], ["In der Kita", "Kinderkonferenz, Kita-Verfassung, Beschwerdeverfahren", "Familien, Sprachen, Religionen kommen vor", "Essen, Wickeln, Morgenkreis, Streit"]].map(function (r) { return h("tr", {}, h("th", { scope: "row", text: r[0] }), r.slice(1).map(function (x) { return h("td", { text: x }); })); })))),
+        h("h3", { text: "Begriffe" }), h("dl", { class: "zf-begriffe" }, [["Herrschaft", "Einige entscheiden verbindlich für andere – und die anderen halten sich daran. Es gibt sie auch in der Kita."], ["Demokratie", "Herrschaft, die von allen ausgeht, auf Zeit vergeben wird, an Rechte gebunden ist und kontrolliert werden kann."], ["Minderheitenschutz", "Rechte, die keine Mehrheit wegstimmen kann."], ["Deckmantel (Fassade)", "Eine feste Form wie die Kinderkonferenz, hinter der im Alltag trotzdem die Erwachsenen allein entscheiden."]].map(function (b) { return h("div", {}, h("dt", { text: b[0] }), h("dd", { text: b[1] })); }))];
     },
     koennen: function () {
-      return [h("div", { class: "werk" }, h("b", { text: "Denkwerkzeug: Wer entscheidet? Wer wird gehört? Wer gehört dazu?" }), p("Mit dem Dreibein prüfen: Welches Bein ist in einer Situation zu kurz – Herrschaft, Gesellschaft oder Leben? Das Fundament sind die Kinderrechte. Ein Modell – es misst nichts.")),
+      return [h("div", { class: "werk" }, h("b", { text: "Denkwerkzeug: sechs Fragen aus der Sicht des Kindes" }), liste(D.e1.prinzipien.map(function (x) { return "<b>" + x.name + ":</b> " + esc(x.frage); }))),
         h("h3", { text: "Mein Satz" }), mein(txt("e1.spur"), "noch offen – Auftrag 5"),
+        h("h3", { text: "Welche Form in der Kita entscheidet – meine Antwort" }), mein(fw.fest && D.e1.form.optionen[fw.i] ? D.e1.form.optionen[fw.i][0] : "", "noch offen – Auftrag 4"),
         h("h3", { text: "Meine Position" }), p(typeof vor.wert === "number" ? "Am Anfang: " + vor.wert + " von 10" + (typeof nach.wert === "number" ? " · am Ende: " + nach.wert + " von 10" : "") : "noch offen – Auftrag 1", "mein"),
-        h("h3", { text: "Mein Netz" }), (netz.links || []).length ? h("ul", { class: "zf-liste" }, netz.links.map(function (l) { return B[l.a] && B[l.b] ? h("li", { text: B[l.a].name + " → " + D.e1.rel[l.r] + " → " + B[l.b].name + (txt("e1.netz.weil." + l.n) ? ", weil " + txt("e1.netz.weil." + l.n) : "") }) : null; })) : mein("", "noch offen – Auftrag 3"),
-        (function () { var f = (S.w["e1.fall"] || {}).akt, weg = f ? txt("e1.fall.weg." + f) : ""; return weg ? h("div", {}, h("h3", { text: "Mein Kita-Fall · Karte " + f }), mein(weg)) : null; })(),
         txt("e1.praxis.schritt") ? h("div", {}, h("h3", { text: "Mein nächster Schritt in der Praxisstelle" }), mein(txt("e1.praxis.schritt"))) : null];
     } });
 }
@@ -2529,7 +2730,7 @@ blatt({
         box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
         stimmkarte(box, "e3.stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
         box.appendChild(feld("e3.rueck", { label: "Was würden Sie an diesem Blatt ändern? (freiwillig)", platz: "Mehr …, weniger …", rows: 2 }));
-        box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+        ende(box);
       } },
 
     { id: "aZ", nr: "Z", kurz: "Zusammenfassung", phase: "Sichern und üben", name: "Zusammenfassung zum Abheften", kopf: "Zusammenfassung", form: "zum Abheften", min: 3, frei: "antwort", nach: "a8", fehlt: "Die Zusammenfassung öffnet sich nach Ihrem Rückblick (Auftrag 8). So verrät sie vorher nichts.", prinzip: "–", raum: "–",
@@ -2872,7 +3073,7 @@ function aufRueckblick(id, nr, these, nach, c) {
       box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
       stimmkarte(box, id + ".stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
       box.appendChild(feld(id + ".rueck", { label: "Was würden Sie an diesem Blatt ändern? (freiwillig)", platz: "Mehr …, weniger …", rows: 2 }));
-      box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+      ende(box);
     } };
 }
 function aufZf(id, nach, bau) {
@@ -3446,7 +3647,7 @@ function rueckblickE5(box) {
   box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
   stimmkarte(box, "e5.stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
   box.appendChild(feld("e5.rueck", { label: "Was würden Sie an diesem Blatt ändern? (freiwillig)", platz: "Mehr …, weniger …", rows: 2 }));
-  box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+  ende(box);
 }
 function ampelWort(key, n) {
   var w = S.w[key]; if (!w || !w.a || Object.keys(w.a).length < n) return null;
@@ -4102,7 +4303,7 @@ function sichernBauen() {
       var x = null; try { x = JSON.parse(r.result); } catch (e) { x = null; }
       if (!x || x.art !== "wpb-demokratie-lernspur" || !x.stand) { status.textContent = "Diese Datei passt nicht. Laden Sie eine Datei, die Sie hier gesichert haben."; return; }
       var frage = $("#laden-frage"); frage.hidden = false;
-      $("#laden-ja").onclick = function () { S = norm(x.stand); speichere(); frage.hidden = true; status.textContent = "Geladen: Ihr Stand vom " + new Date(x.gesichert).toLocaleDateString("de-DE") + "."; zeigeKompass(); };
+      $("#laden-ja").onclick = function () { S = norm(x.stand); S.gfp = fingerabdruck(); speichere(); frage.hidden = true; status.textContent = "Geladen: Ihr Stand vom " + new Date(x.gesichert).toLocaleDateString("de-DE") + "."; zeigeKompass(); };
       $("#laden-nein").onclick = function () { frage.hidden = true; status.textContent = "Nichts geändert."; };
       $("#laden-ja").focus();
     };
@@ -4140,6 +4341,9 @@ function sichernBauen() {
   window.addEventListener("hashchange", ansicht);
   sichernBauen();
   ansicht();
+  kopfStatus();
+  lkStart();
+  sicherStart();
 })();
 </script>
 </body>

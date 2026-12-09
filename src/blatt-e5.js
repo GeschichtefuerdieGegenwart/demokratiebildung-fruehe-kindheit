@@ -68,7 +68,7 @@ function rueckblickE5(box) {
   box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
   stimmkarte(box, "e5.stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
   box.appendChild(feld("e5.rueck", { label: "Was würden Sie an diesem Blatt ändern? (freiwillig)", platz: "Mehr …, weniger …", rows: 2 }));
-  box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+  ende(box);
 }
 function ampelWort(key, n) {
   var w = S.w[key]; if (!w || !w.a || Object.keys(w.a).length < n) return null;

@@ -51,7 +51,7 @@ function aufRueckblick(id, nr, these, nach, c) {
       box.appendChild(h("h2", { class: "abschnitt", text: "Ihre Rückmeldung zum Blatt" }));
       stimmkarte(box, id + ".stimme", { frage: "Wie hat Ihnen dieses Arbeitsblatt beim Lernen geholfen?", optionen: [["A", "sehr"], ["B", "teils"], ["C", "kaum"]], unter: "Halten Sie Ihre Karte hoch, wenn Ihre Lehrkraft fragt. Ihre Wahl bleibt auf diesem Gerät." });
       box.appendChild(feld(id + ".rueck", { label: "Was würden Sie an diesem Blatt ändern? (freiwillig)", platz: "Mehr …, weniger …", rows: 2 }));
-      box.appendChild(p("Fertig? Dann drehen Sie Ihr Tablet um.", "ende"));
+      ende(box);
     } };
 }
 function aufZf(id, nach, bau) {

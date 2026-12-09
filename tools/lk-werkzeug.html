@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erwartungshorizonte ver- und entschlüsseln</title>
+<style>
+  :root{--papier:#F5F2EA;--tinte:#17292C;--petrol:#1B3A3F;--leise:#566466;--kuli:#2B4FA8}
+  body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.05rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:52rem;margin:0 auto;padding:24px 16px 48px;display:grid;gap:16px}
+  h1{font:600 1.6rem/1.2 Georgia,serif;color:var(--petrol);margin:0}
+  p{margin:0}
+  label{font-weight:600}
+  textarea,input{font:400 .95rem/1.45 ui-monospace,Menlo,monospace;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #8B979A;border-radius:8px;background:#fff}
+  textarea{min-height:16rem}
+  .reihe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--petrol);background:var(--petrol);color:#fff;font:600 1rem/1 system-ui,sans-serif;cursor:pointer}
+  button.hell{background:#fff;color:var(--petrol)}
+  .meta{color:var(--leise)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Erwartungshorizonte ver- und entschlüsseln</h1>
+  <p class="meta">Für die Lehrkraftansicht des Leitfadens. Alles geschieht in diesem Browser – nichts wird übertragen. Groß- und Kleinschreibung des Passworts zählen nicht.</p>
+  <label for="pw">Passwort</label>
+  <input id="pw" type="password" autocomplete="off">
+  <label for="kiste">Verschlüsselt (Inhalt von <code>src/lk-kiste.js</code>)</label>
+  <textarea id="kiste" spellcheck="false"></textarea>
+  <div class="reihe"><button type="button" id="auf">Entschlüsseln ↓</button><button type="button" id="zu" class="hell">↑ Verschlüsseln</button><span class="meta" id="status" role="status" aria-live="polite"></span></div>
+  <label for="klar">Klartext (JSON: Blatt → Auftrag → [[Überschrift, [Punkte] oder Absatz], …])</label>
+  <textarea id="klar" spellcheck="false"></textarea>
+  <p class="meta">Nach dem Verschlüsseln den oberen Text als <code>src/lk-kiste.js</code> speichern und <code>python3 build.py</code> laufen lassen. Den Klartext nur in <code>privat/</code> aufbewahren – nie ins Repository.</p>
+</main>
+<script>
+"use strict";
+var $ = function (id) { return document.getElementById(id); };
+var enc = new TextEncoder(), dec = new TextDecoder();
+function zuB64(u) { var s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+function vonB64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function schluessel(pw, salt, iter, art) {
+  return crypto.subtle.importKey("raw", enc.encode(pw.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"])
+    .then(function (b) { return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, b, { name: "AES-GCM", length: 256 }, false, [art]); });
+}
+$("auf").onclick = function () {
+  var m = /var LK_KISTE = (\{[\s\S]*\});/.exec($("kiste").value), k;
+  try { k = JSON.parse(m ? m[1] : $("kiste").value); } catch (e) { $("status").textContent = "Oben steht keine gültige Kiste."; return; }
+  $("status").textContent = "Entschlüssle …";
+  schluessel($("pw").value, vonB64(k.salt), k.iter, "decrypt")
+    .then(function (s) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: vonB64(k.iv) }, s, vonB64(k.daten)); })
+    .then(function (buf) { $("klar").value = JSON.stringify(JSON.parse(dec.decode(buf)), null, 2); $("status").textContent = "Entschlüsselt."; })
+    .catch(function () { $("status").textContent = "Das Passwort passt nicht."; });
+};
+$("zu").onclick = function () {
+  var klar = $("klar").value;
+  try { JSON.parse(klar); } catch (e) { $("status").textContent = "Der Klartext ist kein gültiges JSON: " + e.message; return; }
+  if (!$("pw").value.trim()) { $("status").textContent = "Bitte ein Passwort eingeben."; return; }
+  var iter = 600000, salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  $("status").textContent = "Verschlüssle …";
+  schluessel($("pw").value, salt, iter, "encrypt")
+    .then(function (s) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, s, enc.encode(klar)); })
+    .then(function (buf) {
+      var kiste = { v: 1, iter: iter, salt: zuB64(salt), iv: zuB64(iv), daten: zuB64(new Uint8Array(buf)) };
+      $("kiste").value = "/* Erwartungshorizonte, verschlüsselt (AES-GCM 256, PBKDF2-SHA-256). Erzeugt mit tools/lk-werkzeug.html am " + new Date().toISOString().slice(0, 10) + ". Klartext liegt nicht im Repository. */\nvar LK_KISTE = " + JSON.stringify(kiste) + ";\n";
+      $("status").textContent = "Verschlüsselt – oben als src/lk-kiste.js speichern.";
+    });
+};
+</script>
+</body>
+</html>

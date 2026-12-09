@@ -153,7 +153,7 @@ function sichernBauen() {
       var x = null; try { x = JSON.parse(r.result); } catch (e) { x = null; }
       if (!x || x.art !== "wpb-demokratie-lernspur" || !x.stand) { status.textContent = "Diese Datei passt nicht. Laden Sie eine Datei, die Sie hier gesichert haben."; return; }
       var frage = $("#laden-frage"); frage.hidden = false;
-      $("#laden-ja").onclick = function () { S = norm(x.stand); speichere(); frage.hidden = true; status.textContent = "Geladen: Ihr Stand vom " + new Date(x.gesichert).toLocaleDateString("de-DE") + "."; zeigeKompass(); };
+      $("#laden-ja").onclick = function () { S = norm(x.stand); S.gfp = fingerabdruck(); speichere(); frage.hidden = true; status.textContent = "Geladen: Ihr Stand vom " + new Date(x.gesichert).toLocaleDateString("de-DE") + "."; zeigeKompass(); };
       $("#laden-nein").onclick = function () { frage.hidden = true; status.textContent = "Nichts geändert."; };
       $("#laden-ja").focus();
     };

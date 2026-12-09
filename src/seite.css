@@ -819,3 +819,76 @@ table.zf-pruef{width:100%;table-layout:fixed}
   body[data-druck=sb] .feld{gap:2pt}
   body[data-druck=sb] .feld label{font-size:10.5pt;line-height:1.3}
 }
+/* ===== Fassung 5.1 · Etappe 1: Formen mit Definition, Prinzipien, Bild aus den Fällen, Lehrkraftansicht, Sichern ===== */
+.form__ort{font:600 1rem/1.35 var(--sans);color:var(--c)}
+.form--g .form__ort{color:var(--g)}
+.form__def{font:500 1.08rem/1.45 var(--serif)}
+.form__frage{font:italic 500 1.05rem/1.35 var(--serif);color:var(--leise)}
+.drei--knapp .form{padding:12px 14px;gap:5px}
+.drei--knapp .form__def{font-size:1rem}
+@media (min-width:640px){.drei--knapp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feldz--hg .feldz__name,.feldz--hl .feldz__name,.feldz--gl .feldz__name,.feldz--hgl .feldz__name{font-size:.95rem;line-height:1.2}
+/* Prinzipien markieren: Wort und Zeichen tragen die Bedeutung, die Farbe hilft nur */
+.pm{display:grid;gap:6px;max-width:52rem}
+.pm__zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:8px 12px;background:var(--papier);border-radius:var(--r-klein)}
+.pm__text{display:grid;gap:1px;min-width:0}
+.pm__text b{font:600 1.02rem/1.3 var(--sans)}
+.pm__text span{font-size:1rem;line-height:1.35;color:var(--leise)}
+.pm__wahl{display:flex;gap:6px;flex-wrap:wrap}
+.pm__wahl .btn{min-width:6.5rem}
+.pm__wahl .btn.pm--b[aria-pressed=true]{background:var(--gut);border-color:var(--gut)}
+.pm__wahl .btn.pm--v[aria-pressed=true]{background:var(--schwach);border-color:var(--schwach)}
+.pm__wahl .btn.pm--b[aria-pressed=true]::before{content:"✓ "}
+.pm__wahl .btn.pm--v[aria-pressed=true]::before{content:"✗ "}
+.pm--fest .btn:not([aria-pressed=true]){opacity:.55}
+@media (max-width:560px){.pm__zeile{grid-template-columns:1fr}}
+.pm-liste{list-style:none;padding:0!important}
+.abschnitt-klein{font:600 1.15rem/1.25 var(--serif);color:var(--petrol)}
+.vorschlag li[data-art=b] b{color:var(--gut)}.vorschlag li[data-art=v] b{color:var(--schwach)}
+/* Das Bild aus den Fällen */
+.pmx{border-collapse:separate;border-spacing:0;width:100%;font-size:1rem;line-height:1.3}
+.pmx th,.pmx td{padding:7px 8px;border-bottom:1px solid var(--linie);text-align:center;vertical-align:middle}
+.pmx tbody th{text-align:left;display:table-cell;min-width:9rem}
+.pmx tbody th span{display:block;font-weight:400;color:var(--leise);font-size:.95rem}
+.pmx thead th b{display:block;font:600 1.05rem/1.2 var(--serif)}
+.pmx thead th span{display:block;font-weight:400;font-size:.85rem;color:var(--leise);line-height:1.2;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:600px){.pmx tbody th span,.pmx thead th span{display:none}.pmx tbody th{min-width:0}.pmx td{min-width:2.2rem;padding:6px 2px}}
+.pmx--klein td{min-width:2.4rem;padding:6px 4px}.pmx--klein thead th{padding:6px 4px}
+.pmx__gruppe{font:600 .95rem/1.2 var(--sans);color:var(--petrol);background:var(--eis-hell);border-radius:var(--r-klein) var(--r-klein) 0 0}
+.pmx__gruppe--s{background:var(--sand);color:var(--leise)}
+.pmx__trenn{border-left:3px solid var(--petrol)}
+.pmx td{font:700 1.25rem/1 var(--sans);min-width:3rem}
+.pmx--b{color:var(--gut);background:var(--gut-hell)}
+.pmx--v{color:var(--schwach);background:var(--schwach-hell)}
+.pmx--offen{color:var(--rand)}
+.pmx--klein tbody th{min-width:7.5rem}
+.pmx-rahmen{display:grid;gap:8px}
+/* Lehrkraftansicht */
+.ewh{border:2px solid var(--kuli);border-radius:var(--r-klein);background:var(--kuli-hell);padding:4px 16px;max-width:52rem}
+.ewh>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--kuli);font:600 1rem/1.3 var(--sans)}
+.ewh__in{display:grid;gap:8px;padding:6px 0 14px}
+.ewh__in ul{padding-left:1.2em;display:grid;gap:6px}
+.ewh__h{font:600 1.05rem/1.3 var(--sans);color:var(--kuli);margin-top:4px}
+.lk-schloss{border:2px solid var(--kuli);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px;max-width:46rem;background:#fff}
+.lk-schloss h2{font:600 1.2rem/1.25 var(--serif);color:var(--kuli)}
+.lk-schloss input{font:400 1.1rem/1.4 var(--sans);padding:10px 14px;border:1.5px solid var(--rand);border-radius:var(--r-klein);min-height:48px;width:100%;max-width:22rem}
+.lk-alle{display:grid;gap:14px}
+.lk-alle>section{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--linie)}
+/* Kopf: Lehrkraftansicht und »nicht gesichert« */
+.kopf__status{display:flex;gap:8px;align-items:center;margin-left:auto}
+.kopf__status:empty{display:none}
+.kopf__status{flex-shrink:0}
+.kopf__marke{min-height:40px;padding:4px 12px;border-radius:999px;font:600 .95rem/1.2 var(--sans);border:1.5px solid currentColor;background:#fff;cursor:pointer;white-space:nowrap}
+.kopf__zurueck{white-space:nowrap}
+@media (max-width:1280px){.kopf:has(.kopf__status:not(:empty)) .marke span:last-child{display:none}}
+.kopf__marke--lk{color:var(--kuli)}
+.kopf__marke--sicher{color:var(--schwach)}
+.kopf__marke--sicher::before{content:"● "}
+@media (max-width:760px){.kopf__marke{font-size:.85rem;padding:4px 10px}}
+.sicher-dlg{max-width:34rem;width:calc(100% - 32px);border:0;border-radius:var(--r);padding:22px 24px;background:var(--flaeche);color:var(--tinte);box-shadow:0 20px 60px -20px rgba(23,41,44,.5)}
+.sicher-dlg::backdrop{background:rgba(23,41,44,.45)}
+.sicher-dlg h2{font:600 1.4rem/1.25 var(--serif);color:var(--petrol);margin-bottom:10px}
+.sicher-dlg ol{padding-left:1.3em;display:grid;gap:6px;margin:10px 0 16px}
+.sicher-dlg[open]:not([data-modal]){position:fixed;inset:10vh 16px auto;margin:auto;z-index:60}
+.ende-sichern{align-items:center}
+@media print{.ewh:not([open]),.lk-schloss,.kopf__status,.sicher-dlg,.ende-sichern{display:none!important}.pmx td{font-size:11pt}}
